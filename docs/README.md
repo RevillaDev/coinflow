@@ -10,6 +10,7 @@ Offline-first Android expense tracker built with Jetpack Compose, Navigation 3, 
 | [navigation.md](navigation.md) | Navigation 3: NavKeys, entry builders, Navigator, Hilt integration |
 | [testing.md](testing.md) | TDD workflow with checkpoints, test types and conventions |
 | [dependencies.md](dependencies.md) | Libraries in use, pending additions and the reason for each |
+| [build-logic.md](build-logic.md) | Convention plugins: what each applies and where to use it |
 | [git-workflow.md](git-workflow.md) | Branching model (main, feature, release, bugfix, hotfix), naming and merge flow |
 | [design/design-system.md](design/design-system.md) | Color tokens (light/dark), typography, components, motion |
 | [design/screens.md](design/screens.md) | Screen inventory and link to the design canvas |

@@ -8,4 +8,5 @@ One file per task or feature, created before work starts and updated until it is
 | Date | Change | Status |
 |---|---|---|
 | 2026-12-04 | [Project guidelines and documentation](2026-12-04-project-guidelines.md) | Done |
-| 2026-12-04 | [Add dependencies to the version catalog](2026-12-04-add-dependencies.md) | In progress |
+| 2026-12-04 | [Add dependencies to the version catalog](2026-12-04-add-dependencies.md) | Done |
+| 2026-12-04 | [Build logic convention plugins](2026-12-04-build-logic.md) | In progress |

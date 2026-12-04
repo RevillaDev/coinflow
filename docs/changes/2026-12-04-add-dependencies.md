@@ -1,7 +1,7 @@
 # Add dependencies to the version catalog
 
 - Date: 2026-12-04
-- Status: In progress
+- Status: Done
 - Branch: `feature/add-dependencies`
 - Modules: none (root build configuration only)
 - Related ADRs: 0003, 0004, 0005, 0006

@@ -57,5 +57,5 @@ All versions are declared only in `gradle/libs.versions.toml`. Declaring an entr
 ## Notes
 
 - **Room 2.8.x vs Room 3.0:** Room 3 (`androidx.room3`) is a new major version focused on Kotlin Multiplatform and drops the SupportSQLite APIs. This project uses Room 2.8.x because it fully supports `LiveData`/`Flow` on Android without migration work. Revisit in an ADR if needed.
-- **Pending for `build-logic`:** the convention plugins will need the Gradle plugin artifacts (AGP, Kotlin, Compose compiler, KSP, Hilt, Room) as `compileOnly` libraries; they are added to the catalog in that change.
+- **Build logic:** `android-gradlePlugin`, `kotlin-gradlePlugin` and `room-gradlePlugin` are `compileOnly` dependencies of `build-logic/convention`; the `coinflow-*` plugin aliases point to the convention plugins (see `build-logic.md`).
 - Versions were current on 2026-12-04; check the release notes before upgrading.

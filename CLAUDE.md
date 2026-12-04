@@ -173,7 +173,7 @@ Dependency rules:
 - `:feature:*:api` depends only on `navigation3-runtime` and `kotlinx-serialization`.
 - `:core:model` and `:core:domain` are pure Kotlin (JVM) modules.
 - Only `:app` depends on every `:impl` module.
-- Module build files apply convention plugins from `build-logic`; never duplicate Android configuration across modules.
+- Module build files apply convention plugins from `build-logic` (`coinflow.android.application`, `coinflow.android.library`, `coinflow.android.compose`, `coinflow.hilt`, `coinflow.android.room`, `coinflow.jvm.library`, `coinflow.feature.api`, `coinflow.android.feature`); never duplicate Android configuration across modules. See `docs/build-logic.md`.
 
 Package naming: `com.revilla.labs.coinflow.<core|feature>.<name>`, for example `com.revilla.labs.coinflow.feature.budgets`.
 
@@ -292,6 +292,7 @@ Commands:
 | `docs/navigation.md` | Navigation 3 setup, keys, entry builders, Navigator |
 | `docs/testing.md` | TDD workflow, test types, conventions |
 | `docs/dependencies.md` | Libraries in use and why |
+| `docs/build-logic.md` | Convention plugins and which module uses each |
 | `docs/design/design-system.md` | Colors (light/dark tokens), typography, components, motion |
 | `docs/design/screens.md` | Screen inventory and link to the design canvas |
 | `docs/adr/` | Architecture Decision Records (`NNNN-title.md`, template in `0000-template.md`) |

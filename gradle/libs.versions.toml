@@ -63,6 +63,10 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version.ref =
 androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "androidxTest" }
 androidx-arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCoreTesting" }
 
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
@@ -72,3 +76,12 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "dagger" }
 room = { id = "androidx.room", version.ref = "room" }
+
+coinflow-android-application = { id = "coinflow.android.application" }
+coinflow-android-library = { id = "coinflow.android.library" }
+coinflow-android-compose = { id = "coinflow.android.compose" }
+coinflow-hilt = { id = "coinflow.hilt" }
+coinflow-android-room = { id = "coinflow.android.room" }
+coinflow-jvm-library = { id = "coinflow.jvm.library" }
+coinflow-feature-api = { id = "coinflow.feature.api" }
+coinflow-android-feature = { id = "coinflow.android.feature" }
