@@ -1,0 +1,149 @@
+# Navigation
+
+Coinflow uses **Navigation 3** with modularized navigation code. The back stack is created in the root composable and is the origin of all UI state ([ADR-0010](adr/0010-ssot-root-composable-navigation.md)). Keys live in `:feature:<name>:api`, entries in `:feature:<name>:impl` as extension functions of `EntryProviderScope<NavKey>`, collected in `:app` through Hilt multibindings. Decision: [ADR-0003](adr/0003-navigation-3-modularized.md).
+
+## Keys (`:feature:<name>:api`)
+
+```kotlin
+@Serializable
+data object HomeKey : NavKey
+
+@Serializable
+data object AddExpenseKey : NavKey
+
+@Serializable
+data class EditExpenseKey(val expenseId: Long) : NavKey
+```
+
+Keys are `@Serializable` so the back stack can be saved. They carry only identifiers, never full objects.
+
+## Navigator and entry builder type (`:core:navigation`)
+
+The back stack is created in the root composable (`CoinflowApp`); the `Navigator` is a plain class that wraps it, so every navigation request ends up mutating that single source of truth.
+
+```kotlin
+typealias EntryBuilder = EntryProviderScope<NavKey>.(Navigator) -> Unit
+
+class Navigator(private val backStack: NavBackStack<NavKey>) {
+
+    fun navigate(key: NavKey) {
+        backStack.add(key)
+    }
+
+    fun navigateToTopLevel(key: NavKey) {
+        backStack.clear()
+        backStack.add(key)
+    }
+
+    fun goBack() {
+        if (backStack.size > 1) backStack.removeLastOrNull()
+    }
+}
+```
+
+## Entry builders (`:feature:<name>:impl`)
+
+```kotlin
+fun EntryProviderScope<NavKey>.expenseEntries(navigator: Navigator) {
+    entry<AddExpenseKey> {
+        val viewModel = hiltViewModel<AddExpenseViewModel>()
+        val uiState by viewModel.uiState.observeAsState(AddExpenseUiState())
+        ObserveEvents(viewModel.events) { event ->
+            when (event) {
+                AddExpenseEvent.NavigateBack -> navigator.goBack()
+            }
+        }
+        AddExpenseScreen(uiState = uiState, onAction = viewModel::onAction)
+    }
+    entry<EditExpenseKey> { key ->
+        val viewModel = hiltViewModel<EditExpenseViewModel, EditExpenseViewModel.Factory>(
+            creationCallback = { factory -> factory.create(key) },
+        )
+        val uiState by viewModel.uiState.observeAsState(EditExpenseUiState())
+        ObserveEvents(viewModel.events) { event ->
+            when (event) {
+                EditExpenseEvent.NavigateBack -> navigator.goBack()
+            }
+        }
+        EditExpenseScreen(uiState = uiState, onAction = viewModel::onAction)
+    }
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+object ExpenseNavigationModule {
+
+    @IntoSet
+    @Provides
+    fun provideExpenseEntryBuilder(): EntryBuilder = { navigator -> expenseEntries(navigator) }
+}
+```
+
+## Root composable (`:app`)
+
+`MainActivity` only injects the entry builders and calls `CoinflowApp`. The root composable owns the back stack and derives everything else from it.
+
+```kotlin
+@AndroidEntryPoint
+class MainActivity : ComponentActivity() {
+
+    @Inject lateinit var entryBuilders: Set<@JvmSuppressWildcards EntryBuilder>
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            CoinflowTheme {
+                CoinflowApp(entryBuilders = entryBuilders)
+            }
+        }
+    }
+}
+
+@Composable
+fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier) {
+    val backStack = rememberNavBackStack(HomeKey)
+    val navigator = remember(backStack) { Navigator(backStack) }
+    val selectedTab = TopLevelDestination.from(backStack.last())
+    var isQuickActionsMenuExpanded by rememberSaveable { mutableStateOf(false) }
+
+    Scaffold(
+        modifier = modifier,
+        bottomBar = {
+            LiquidBottomBar(
+                selectedTab = selectedTab,
+                isMenuExpanded = isQuickActionsMenuExpanded,
+                onTabSelected = { tab -> navigator.navigateToTopLevel(tab.key) },
+                onMenuToggle = { isQuickActionsMenuExpanded = !isQuickActionsMenuExpanded },
+                onQuickActionSelected = { action ->
+                    isQuickActionsMenuExpanded = false
+                    navigator.navigate(action.key)
+                },
+            )
+        },
+    ) { contentPadding ->
+        NavDisplay(
+            backStack = backStack,
+            onBack = navigator::goBack,
+            modifier = Modifier.padding(contentPadding),
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
+            entryProvider = entryProvider {
+                entryBuilders.forEach { builder -> builder(navigator) }
+            },
+        )
+    }
+}
+```
+
+`selectedTab` is derived from the back stack (`TopLevelDestination.from(...)` returns `null` for non-top-level keys), so the bottom bar can never disagree with the screen on display.
+
+## Rules
+
+- The back stack created in `CoinflowApp` is the single source of truth for navigation; nothing else stores the current screen or tab.
+- ViewModels never touch the Navigator. They emit navigation events; the `entry<Key> { }` block collects them and calls the Navigator.
+- The `entry<Key> { }` block is the only place that resolves a ViewModel; screens receive only `uiState` and `onAction`.
+- A feature navigates to another feature only through that feature's `:api` key.
+- Top-level destinations (Home, Transactions, Statistics, Budgets) use `navigateToTopLevel`; the quick actions of the liquid menu use `navigate`.
+- Each entry gets its own `ViewModelStore` through `rememberViewModelStoreNavEntryDecorator()`; the ViewModel is cleared when its entry leaves the back stack.

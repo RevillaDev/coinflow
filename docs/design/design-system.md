@@ -1,0 +1,92 @@
+# Design system — "Noche índigo"
+
+Source of truth for colors, typography, components and motion. Implemented in `:core:designsystem` as `CoinflowTheme` with `lightColorScheme` / `darkColorScheme`. Every text/background pair below meets WCAG AA (4.5:1).
+
+## Color tokens
+
+### Light
+
+| Token (Material 3) | Name | Hex | Check |
+|---|---|---|---|
+| `background` | Background | `#F3F5F9` | Ink on it 12.8:1 |
+| `surface` | Surface | `#FFFFFF` | Secondary text on it 5.8:1 |
+| `onSurface` / `onBackground` | Ink | `#242C3B` | 12.8:1 on background |
+| `onSurfaceVariant` | Secondary text | `#5D6678` | 5.3:1 on background |
+| `primary` | Indigo | `#4B4CED` | White on it 5.9:1 |
+| `onPrimary` | — | `#FFFFFF` | |
+| `primaryContainer` | Indigo container | `#E4E5FD` | Text `#3536B8` 7.1:1 |
+| `onPrimaryContainer` | — | `#3536B8` | |
+| `inverseSurface` | Navy card | `#242C3B` | Cyan on it 6.0:1 |
+| `tertiary` | Cyan accent | `#37B6E9` | Only on dark surfaces or with navy text (never white text) |
+| `error` | Error | `#C2261F` | 5.9:1 on white |
+| `outline` / `outlineVariant` | Borders / dividers | `#DFE3EC` / `#EDF0F5` | Decorative |
+| custom `warning` | Warning | `#B45309` | 5.0:1 on white |
+
+### Dark
+
+| Token (Material 3) | Name | Hex | Check |
+|---|---|---|---|
+| `background` | Background | `#222834` | Ink on it 12.6:1 |
+| `surface` | Surface (cards) | `#2A3242` | Secondary text 5.7:1 |
+| `surfaceContainerHigh` | Elevated | `#353F54` | White 10.5:1 |
+| `onSurface` | Ink | `#E9EDF5` | 11.0:1 on surface |
+| `onSurfaceVariant` | Secondary text | `#A3ADBF` | 5.7:1 on surface |
+| `primary` | Light indigo (text, icons) | `#8B93FF` | 4.7:1 on surface |
+| `primaryContainer` | Button indigo | `#4B4CED` | White 5.9:1 |
+| `secondaryContainer` | Indigo container | `#2F3266` | Text `#BFC1FF` 7.0:1 |
+| `tertiary` | Cyan accent | `#37B6E9` | 4.5:1 on elevated |
+| `error` | Error | `#FF8A84` | 5.7:1 on surface |
+| custom `warning` | Warning | `#F5B454` | 7.1:1 on surface |
+
+### Brand gradient
+
+`linear-gradient(135deg, #2A93E0 → #4B4CED)` for the liquid FAB, its quick-action bubbles and the active bottom-bar tab. White icons on it reach ≥ 3.3:1 (non-text minimum 3:1). Do not place body text on the gradient.
+
+### Category colors
+
+| Category | Light bg / icon | Dark bg / icon | Chart |
+|---|---|---|---|
+| Food | `#FFEFD2` / `#8A5300` | `#463519` / `#F7C46B` | `#F2A93B` |
+| Transport | `#D9F2FC` / `#0B6C93` | `#173B52` / `#7FD3F5` | `#37B6E9` |
+| Utilities | `#E4E5FD` / `#3536B8` | `#2F3266` / `#BFC1FF` | `#4B4CED` (dark `#7C7EF7`) |
+| Shopping | `#FFE2D6` / `#B23C12` | `#4A2A22` / `#FFA98A` | `#E8613C` |
+| Health | `#FFE0E6` / `#B0163E` | `#4A2232` / `#FF9DB4` | `#D9467A` |
+| Leisure | `#D4F3EC` / `#0D6B60` | `#173E3D` / `#7EDCCB` | `#1FA58F` |
+
+### Budget status
+
+| Status | Rule | Bar | Text (light / dark) |
+|---|---|---|---|
+| On track | < 85 % | primary | secondary text |
+| Near limit | ≥ 85 % and ≤ 100 % | `#F2A93B` | `#B45309` / `#F5B454` |
+| Over budget | > 100 % | `#E5484D` | `#C2261F` / `#FF8A84` |
+
+## Typography
+
+| Style | Font | Size / weight | Use |
+|---|---|---|---|
+| `displaySmall` | Space Grotesk | 38 / SemiBold | Large amounts |
+| `headlineSmall` | Space Grotesk | 24 / SemiBold | Screen titles |
+| `titleSmall` | Inter | 15 / SemiBold | Section headers |
+| `bodyMedium` | Inter | 14 / Regular–SemiBold | Lists, fields |
+| `labelMedium` | Inter | 12 / Regular | Secondary labels |
+| `labelSmall` | Inter | 11 / Medium | Chart axes |
+
+Amounts use tabular figures.
+
+## Components
+
+| Component | Spec |
+|---|---|
+| `LiquidBottomBar` | Floating bar: 16 dp from edges, 68 dp tall, 26 dp corners, shadow. Two icon tabs on each side (Home, Transactions · Statistics, Budgets) and a central 64 dp FAB. Active tab: gradient tile 52×44 dp with white icon, pop-in spring. |
+| Liquid quick-action menu | FAB tap reveals 3 bubbles in an arc (New expense, Recurring expense, Budget) with a gooey/metaball effect, staggered 70 ms, overshoot spring; labels above each bubble; scrim behind. The FAB icon rotates 135° from + to ×. Tapping the scrim or × closes it in reverse order. |
+| `AnimatedSegmentedControl` | Track with a sliding pill (spring with slight bounce, ~420 ms) and label color cross-fade (250 ms). Used for payment method and statistics period. |
+| Category selector | 3×2 grid of cards; selected card scales to 1.03 with a primary border and an icon pop. |
+| Summary card | Navy (light) / elevated (dark) card with amount, budget progress (cyan) and remaining amount. |
+
+## Motion (Compose)
+
+- Selection indicators: `animateDpAsState` / `animateFloatAsState` with `spring(dampingRatio = Spring.DampingRatioMediumBouncy)`.
+- Color changes: `animateColorAsState(tween(250))`.
+- Liquid effect: blur + alpha threshold (`RenderEffect` on API 31+, simple scale/fade fallback below), bubble offsets with a bouncy spring and per-item delay.
+- Respect the system "remove animations" setting.
