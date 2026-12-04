@@ -1,7 +1,7 @@
 # Core model
 
 - Date: 2026-12-04
-- Status: In progress
+- Status: Done
 - Branch: `feature/core-model`
 - Modules: `:core:model`
 - Related ADRs: 0001, 0011
@@ -28,10 +28,14 @@ Suggested commit: `test(core-model): add failing tests for domain models`
 
 ## Implementation (green)
 
-Pending.
+- `Money`: value class over `Long` minor units with `plus`, `minus`, natural ordering and `Iterable<Money>.sum()`.
+- `BudgetStatus.of`: integer percentage comparison (`spent × 100 ≥ limit × 85`), zero spending is always on track.
+- `Category` / `PaymentMethod`: persisted ids and `fromId` lookup.
+- `Expense`: `init` rejects non-positive amounts.
+- `.gitignore` with `/build` for `:core:model` and `build-logic/convention` (rule added to `CLAUDE.md` and `docs/build-logic.md`).
 
 Suggested commit: `feat(core-model): add money, categories, payment methods, expenses and budgets`
 
 ## Docs updated
 
-- [ ] architecture (domain conventions: persisted ids, budget status rule)
+- [x] architecture (domain conventions: persisted ids, budget status rule)

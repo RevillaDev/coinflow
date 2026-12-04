@@ -60,6 +60,7 @@ plugins {
 
 ## Rules
 
+- Every module has its own `.gitignore` with `/build` so generated outputs are never committed.
 - Do not repeat in a module what a convention plugin already configures (SDK levels, Java version, Compose setup, Hilt/Room/KSP setup, common test libraries).
 - A new cross-cutting setting goes into a convention plugin, not into individual modules.
 - Convention plugins read versions and plugin ids from the version catalog (`libs.library(...)`, `libs.pluginId(...)`); no hard-coded coordinates.

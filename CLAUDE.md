@@ -174,6 +174,7 @@ Dependency rules:
 - `:core:model` and `:core:domain` are pure Kotlin (JVM) modules.
 - Only `:app` depends on every `:impl` module.
 - Module build files apply convention plugins from `build-logic` (`coinflow.android.application`, `coinflow.android.library`, `coinflow.android.compose`, `coinflow.hilt`, `coinflow.android.room`, `coinflow.jvm.library`, `coinflow.feature.api`, `coinflow.android.feature`); never duplicate Android configuration across modules. See `docs/build-logic.md`.
+- Every new module includes its own `.gitignore` containing `/build`.
 
 Package naming: `com.revilla.labs.coinflow.<core|feature>.<name>`, for example `com.revilla.labs.coinflow.feature.budgets`.
 

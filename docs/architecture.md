@@ -219,7 +219,10 @@ fun <T> ObserveEvents(events: Flow<T>, onEvent: (T) -> Unit) {
 
 - Money: `Long` minor units (cents) with currency `PEN` (`S/`). Formatting happens in the UI layer.
 - Dates: `java.time.LocalDate` for expense dates, `Instant` for timestamps; stored as epoch values via Room `TypeConverter`s.
-- Categories and payment methods are domain enums/sealed types, mapped to stable string ids in the database.
+- Categories (`FOOD`, `TRANSPORT`, `UTILITIES`, `SHOPPING`, `HEALTH`, `LEISURE`) and payment methods (`CASH`, `CARD`, `MOBILE_WALLET` for Yape/Plin) are enums with a persisted `id` (`food`, `cash`, `mobile_wallet`…). Ids never change once released; tests guard them. Look them up with `fromId`.
+- An `Expense` amount is always positive (enforced in its `init`).
+- A `Budget` has a `BudgetScope`: `Overall` for the monthly total or `ForCategory(category)`.
+- Budget status comes from `BudgetStatus.of(spent, limit)`: over the limit → `OVER_BUDGET`; from 85 % up to 100 % → `NEAR_LIMIT`; otherwise `ON_TRACK`. Integer arithmetic only, no floating point.
 
 ## Modules
 
