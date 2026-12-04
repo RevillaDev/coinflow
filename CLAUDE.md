@@ -298,6 +298,7 @@ Commands:
 | `docs/adr/` | Architecture Decision Records (`NNNN-title.md`, template in `0000-template.md`) |
 | `docs/changes/` | One record per change (`YYYY-MM-DD-short-title.md`, template in `TEMPLATE.md`) |
 | `docs/git-workflow.md` | Branching model, branch naming and merge flow |
+| `docs/roadmap.md` | Phases and branches up to 1.0; update an item's status when its branch starts and when it is merged |
 
 Before starting a task: read the relevant docs, create the work branch (section 10) and create the change record. When a task changes architecture, dependencies or design tokens, update the matching document and add an ADR if a decision was made.
 

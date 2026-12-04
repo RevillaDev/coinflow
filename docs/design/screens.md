@@ -10,6 +10,6 @@ Design canvas (light and dark, interactive prototype): https://claude.ai/artifac
 | Statistics | `:feature:statistics` | `StatisticsKey` | Period selector (week/month/year), category donut with legend, 6-month bar chart, month-over-month insight |
 | Budgets | `:feature:budgets` | `BudgetsKey` | Monthly total progress, status summary chips, per-category budget rows with status |
 
-Global UI: `LiquidBottomBar` with the quick-action menu (New expense → `AddExpenseKey`, Recurring expense, Budget).
+Global UI: `LiquidBottomBar` with the quick-action menu (New expense → `AddExpenseKey`, Budget). Recurring expense is planned after 1.0 (ADR-0011).
 
 Every screen ships `@PreviewLightDark` previews of its stateless composable.

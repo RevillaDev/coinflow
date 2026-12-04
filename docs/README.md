@@ -16,6 +16,7 @@ Offline-first Android expense tracker built with Jetpack Compose, Navigation 3, 
 | [design/screens.md](design/screens.md) | Screen inventory and link to the design canvas |
 | [adr/](adr/README.md) | Architecture Decision Records |
 | [changes/](changes/README.md) | Change records, one per task |
+| [roadmap.md](roadmap.md) | Phases and branches up to release 1.0, with status |
 
 ## How to use these docs
 

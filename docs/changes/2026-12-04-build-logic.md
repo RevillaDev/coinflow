@@ -1,7 +1,7 @@
 # Build logic convention plugins
 
 - Date: 2026-12-04
-- Status: In progress
+- Status: Done
 - Branch: `feature/build-logic`
 - Modules: `build-logic` (included build), `:app`
 - Related ADRs: 0002

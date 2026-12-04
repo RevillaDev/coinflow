@@ -54,6 +54,13 @@ All versions are declared only in `gradle/libs.versions.toml`. Declaring an entr
 | `androidx-junit`, `androidx-espresso-core` | 1.3.0 / 3.7.0 | AndroidX JUnit and Espresso |
 | `androidx-compose-ui-test-junit4`, `-ui-test-manifest` | BOM | Compose UI tests |
 
+## Approved, added when first used
+
+| Library | Catalog alias | Added in | Purpose |
+|---|---|---|---|
+| `androidx.compose.ui:ui-text-google-fonts` | `androidx-compose-ui-text-google-fonts` (BOM) | `feature/core-designsystem` | Downloadable Space Grotesk and Inter (ADR-0011) |
+| `javax.inject:javax.inject:1` | `javax-inject` | `feature/core-data` | `@Inject` in pure Kotlin `:core:domain` (ADR-0011) |
+
 ## Notes
 
 - **Room 2.8.x vs Room 3.0:** Room 3 (`androidx.room3`) is a new major version focused on Kotlin Multiplatform and drops the SupportSQLite APIs. This project uses Room 2.8.x because it fully supports `LiveData`/`Flow` on Android without migration work. Revisit in an ADR if needed.
