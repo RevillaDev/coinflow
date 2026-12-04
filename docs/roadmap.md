@@ -11,7 +11,8 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 | 0.1 | — | `CLAUDE.md`, `docs/`, ADRs 0001–0010 | ✅ |
 | 0.2 | `feature/add-dependencies` | Version catalog and root plugins | ✅ |
 | 0.3 | `feature/build-logic` | Convention plugins, `:app` migrated | ✅ |
-| 0.4 | `feature/roadmap` | This roadmap and ADR-0011 | 🔄 |
+| 0.4 | `feature/roadmap` | This roadmap and ADR-0011 | ✅ |
+| 0.5 | `feature/git-attributes` | `.gitattributes` to normalize line endings | 🔄 |
 
 ## Phase 1 — Shared core (`:core:*`)
 

@@ -46,3 +46,7 @@ Use `fix(<scope>)` in `bugfix/` and `hotfix/` branches.
 |---|---|
 | `git status`, `git diff`, `git log`, `git branch --list`, `git branch --show-current` | `git commit`, `git push`, `git merge`, `git rebase`, `git reset`, `git stash`, `git tag` |
 | `git switch -c feature/...` from `main`, or `git switch -c bugfix/...` / `hotfix/...` from the right `release/x.x`, when starting a task | Creating `release/` branches, deleting branches, opening pull requests, switching branches with uncommitted changes without asking |
+
+## Line endings
+
+`.gitattributes` stores every text file with LF and checks it out with LF (`.bat`/`.cmd` use CRLF). Changes that only switch LF ↔ CRLF are not real changes; if they appear, run `git add --renormalize .` and check that `git status` is clean.
