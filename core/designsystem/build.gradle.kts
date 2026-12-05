@@ -6,3 +6,7 @@ plugins {
 android {
     namespace = "com.revilla.labs.coinflow.core.designsystem"
 }
+
+dependencies {
+    implementation(libs.androidx.compose.ui.text.google.fonts)
+}

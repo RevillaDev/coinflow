@@ -30,6 +30,7 @@ All versions are declared only in `gradle/libs.versions.toml`. Declaring an entr
 |---|---|---|---|
 | Compose | `androidx-compose-bom` + `ui`, `ui-graphics`, `ui-tooling(-preview)`, `material3` | BOM 2026.02.01 | UI toolkit and previews |
 | Compose ↔ LiveData | `androidx-compose-runtime-livedata` | BOM | `observeAsState()` |
+| Google Fonts | `androidx-compose-ui-text-google-fonts` | BOM | Downloadable Space Grotesk and Inter (ADR-0011) |
 | Activity | `androidx-activity-compose` | 1.13.0 | `setContent` in `MainActivity` |
 | Core | `androidx-core-ktx` | 1.19.1 | Android KTX |
 | Lifecycle | `androidx-lifecycle-runtime-ktx`, `-runtime-compose`, `-viewmodel-ktx`, `-livedata-ktx` | 2.11.0 | ViewModel, LiveData, `asLiveData()`, lifecycle-aware collection |
@@ -58,7 +59,6 @@ All versions are declared only in `gradle/libs.versions.toml`. Declaring an entr
 
 | Library | Catalog alias | Added in | Purpose |
 |---|---|---|---|
-| `androidx.compose.ui:ui-text-google-fonts` | `androidx-compose-ui-text-google-fonts` (BOM) | `feature/core-designsystem` | Downloadable Space Grotesk and Inter (ADR-0011) |
 | `javax.inject:javax.inject:1` | `javax-inject` | `feature/core-data` | `@Inject` in pure Kotlin `:core:domain` (ADR-0011) |
 
 ## Notes
