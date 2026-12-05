@@ -26,3 +26,4 @@ dependencyResolutionManagement {
 rootProject.name = "Coinflow"
 include(":app")
 include(":core:model")
+include(":core:navigation")

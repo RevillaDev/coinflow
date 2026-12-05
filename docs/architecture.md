@@ -253,7 +253,7 @@ build-logic/             → convention plugins used by every module
 | `:core:database` | `CoinflowDatabase`, entities, DAOs, converters, migrations, exported schemas |
 | `:core:designsystem` | `CoinflowTheme`, color tokens, typography, `LiquidBottomBar`, `AnimatedSegmentedControl`, category chips |
 | `:core:ui` | Shared composables (amount text, transaction row), `ObserveEvents`, preview sample data |
-| `:core:navigation` | `Navigator` (wraps the root back stack), `EntryBuilder` type, top-level destinations |
+| `:core:navigation` | `Navigator` (wraps the root back stack), `EntryBuilder` type, `currentTopLevelKey` helper (`TopLevelDestination` lives in `:app` because it references feature keys) |
 | `:core:testing` | `MainDispatcherRule`, fake repositories, test data builders |
 | `:feature:home` | Monthly summary, category breakdown, latest transactions |
 | `:feature:expense` | Add / edit expense |

@@ -24,22 +24,31 @@ The back stack is created in the root composable (`CoinflowApp`); the `Navigator
 ```kotlin
 typealias EntryBuilder = EntryProviderScope<NavKey>.(Navigator) -> Unit
 
-class Navigator(private val backStack: NavBackStack<NavKey>) {
+class Navigator(
+    private val backStack: MutableList<NavKey>,
+    private val startKey: NavKey,
+) {
 
     fun navigate(key: NavKey) {
-        backStack.add(key)
+        if (backStack.lastOrNull() != key) backStack.add(key)
     }
 
     fun navigateToTopLevel(key: NavKey) {
         backStack.clear()
-        backStack.add(key)
+        backStack.add(startKey)
+        if (key != startKey) backStack.add(key)
     }
 
     fun goBack() {
-        if (backStack.size > 1) backStack.removeLastOrNull()
+        if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 }
 ```
+
+- `NavBackStack` (from `rememberNavBackStack`) implements `MutableList<NavKey>`; tests use a plain `mutableListOf`.
+- Top-level navigation keeps the start destination at the bottom: system back from any tab returns to Home before leaving the app.
+- `List<NavKey>.currentTopLevelKey(topLevelKeys)` returns the closest top-level key from the top of the back stack; the bottom bar uses it to know which tab is selected.
+- `TopLevelDestination` (Home, Transactions, Statistics, Budgets with their keys and icons) lives in `:app`, because it references feature keys and `:core:navigation` must not depend on features.
 
 ## Entry builders (`:feature:<name>:impl`)
 
@@ -102,8 +111,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(HomeKey)
-    val navigator = remember(backStack) { Navigator(backStack) }
-    val selectedTab = TopLevelDestination.from(backStack.last())
+    val navigator = remember(backStack) { Navigator(backStack, startKey = HomeKey) }
+    val selectedTab = TopLevelDestination.from(backStack.currentTopLevelKey(TopLevelDestination.keys))
     var isQuickActionsMenuExpanded by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -137,7 +146,7 @@ fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier)
 }
 ```
 
-`selectedTab` is derived from the back stack (`TopLevelDestination.from(...)` returns `null` for non-top-level keys), so the bottom bar can never disagree with the screen on display.
+`selectedTab` is derived from the back stack (`currentTopLevelKey` finds the closest tab key; `TopLevelDestination.from` maps it to the tab, or `null`), so the bottom bar can never disagree with the screen on display.
 
 ## Rules
 

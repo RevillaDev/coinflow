@@ -18,8 +18,8 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 
 | # | Branch | Scope | Tests first | Done when | Status |
 |---|---|---|---|---|---|
-| 1.1 | `feature/core-model` | `:core:model` (`coinflow.jvm.library`): `Money` (minor units, PEN), fixed `Category` enum (Food, Transport, Utilities, Shopping, Health, Leisure), `PaymentMethod` (Cash, Card, Yape/Plin), `Expense`, `Budget`, `BudgetStatus` | `Money` arithmetic and comparison; budget status rule (< 85 % on track, 85–100 % near limit, > 100 % over budget) | Pure Kotlin models, all tests green | 🔄 |
-| 1.2 | `feature/core-navigation` | `:core:navigation`: `Navigator`, `EntryBuilder`, `TopLevelDestination` | `navigate`, `navigateToTopLevel`, `goBack`, top-level tab derived from a back stack | Navigator tested without Compose | ⬜ |
+| 1.1 | `feature/core-model` | `:core:model` (`coinflow.jvm.library`): `Money` (minor units, PEN), fixed `Category` enum (Food, Transport, Utilities, Shopping, Health, Leisure), `PaymentMethod` (Cash, Card, Yape/Plin), `Expense`, `Budget`, `BudgetStatus` | `Money` arithmetic and comparison; budget status rule (< 85 % on track, 85–100 % near limit, > 100 % over budget) | Pure Kotlin models, all tests green | ✅ |
+| 1.2 | `feature/core-navigation` | `:core:navigation`: `Navigator`, `EntryBuilder`, `currentTopLevelKey` (`TopLevelDestination` lives in `:app`) | `navigate`, `navigateToTopLevel`, `goBack`, top-level tab derived from a back stack | Navigator tested without Compose | 🔄 |
 | 1.3 | `feature/core-designsystem` | `:core:designsystem`: `CoinflowTheme` (light/dark "Noche índigo" tokens), typography with downloadable Google Fonts (Space Grotesk, Inter) and system fallback, category colors, `AnimatedSegmentedControl`, category chip, summary card, `LiquidBottomBar` with 2 quick actions (New expense, Budget) | Compose UI tests: segmented selection, quick-action menu open/close and action callbacks | Every component has `@PreviewLightDark` previews; adds `ui-text-google-fonts` | ⬜ |
 | 1.4 | `feature/core-ui` | `:core:ui`: `ObserveEvents`, `AmountText`, `TransactionRow`, preview sample data | Amount formatting (`S/ 1,234.50`) | Previews light and dark | ⬜ |
 | 1.5 | `feature/core-testing` | `:core:testing`: `MainDispatcherRule`, test data builders (`anExpense()`, `aBudget()`) | — (test utilities) | Usable from feature tests | ⬜ |
@@ -35,7 +35,7 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 
 | # | Branch | Scope | Tests first | Done when | Status |
 |---|---|---|---|---|---|
-| 3.1 | `feature/app-shell` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable with `rememberNavBackStack`, `LiquidBottomBar` wired, `:api` keys for all features, placeholder entries | Selected tab derived from the back stack; quick actions navigate to the right keys | App starts and navigates between placeholder screens | ⬜ |
+| 3.1 | `feature/app-shell` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable with `rememberNavBackStack`, `LiquidBottomBar` wired, `:api` keys for all features, `TopLevelDestination`, placeholder entries | Selected tab derived from the back stack; quick actions navigate to the right keys | App starts and navigates between placeholder screens | ⬜ |
 
 ## Phase 4 — Features (one branch per screen, in this order)
 

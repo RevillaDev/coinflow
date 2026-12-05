@@ -160,7 +160,7 @@ build-logic/                 included build with convention plugins (android lib
 :core:database               Room database, entities, DAOs, converters, migrations
 :core:designsystem           CoinflowTheme, colors, typography, shared components (liquid bottom bar, segmented control)
 :core:ui                     shared composables and preview helpers
-:core:navigation             Navigator (wraps the root back stack), EntryBuilder type, top-level destinations
+:core:navigation             Navigator (wraps the root back stack), EntryBuilder type, currentTopLevelKey helper
 :core:testing                fakes, test rules, test data builders
 :feature:<name>:api          NavKeys only (@Serializable data objects / classes)
 :feature:<name>:impl         Screen, ViewModel, UiState/Action/Event, use cases, entry builder (ViewModel ↔ Screen wiring), DI module
