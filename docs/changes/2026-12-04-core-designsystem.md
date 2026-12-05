@@ -58,6 +58,26 @@ Suggested commit: `test(core-designsystem): add failing tests for typography and
 
 Suggested commit: `feat(core-designsystem): add Coinflow typography and theme`
 
+## Cycle 3 — Components
+
+Instrumented Compose UI tests (`src/androidTest`), run with `./gradlew :core:designsystem:connectedDebugAndroidTest` on an emulator or device.
+
+### Tests first (red)
+
+- [x] `AnimatedSegmentedControlTest` — every label shown, only the selected option is selected, clicking reports its value
+- [x] `CategoryChipTest` — label shown, selected and unselected states, click reported
+- [x] `SummaryCardTest` — amounts and labels shown, progress exposed as `ProgressBarRangeInfo`, progress above the budget shown as full
+
+Components receive already formatted strings; formatting money and dates belongs to `:core:ui`. Stubs render nothing, so all 10 tests fail.
+
+Suggested commit: `test(core-designsystem): add failing UI tests for segmented control, category chip and summary card`
+
+### Implementation (green)
+
+Pending.
+
+Suggested commit: `feat(core-designsystem): add segmented control, category chip and summary card`
+
 ## Docs updated
 
 - [x] design-system (Compose token names)
