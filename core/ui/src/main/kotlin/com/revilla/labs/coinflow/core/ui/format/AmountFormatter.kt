@@ -15,17 +15,16 @@ object AmountFormatter {
 
     fun format(amount: Money): String {
         val sign = if (amount < Money.ZERO) MINUS_SIGN else ""
-        return sign + formatMagnitude(amount.minorUnits.absoluteValue)
+        return "$sign$CURRENCY_SYMBOL ${formatDigits(amount)}"
     }
 
-    fun formatAsExpense(amount: Money): String = MINUS_SIGN + formatMagnitude(amount.minorUnits.absoluteValue)
+    fun formatAsExpense(amount: Money): String = "$MINUS_SIGN$CURRENCY_SYMBOL ${formatDigits(amount)}"
 
-    fun formatDigits(amount: Money): String = ""
-
-    private fun formatMagnitude(minorUnits: Long): String {
-        val soles = minorUnits / MINOR_UNITS_PER_SOL
-        val cents = minorUnits % MINOR_UNITS_PER_SOL
-        return "$CURRENCY_SYMBOL ${groupThousands(soles)}$DECIMAL_SEPARATOR${cents.toString().padStart(CENT_DIGITS, '0')}"
+    fun formatDigits(amount: Money): String {
+        val magnitude = amount.minorUnits.absoluteValue
+        val soles = magnitude / MINOR_UNITS_PER_SOL
+        val cents = magnitude % MINOR_UNITS_PER_SOL
+        return "${groupThousands(soles)}$DECIMAL_SEPARATOR${cents.toString().padStart(CENT_DIGITS, '0')}"
     }
 
     private fun groupThousands(soles: Long): String =
