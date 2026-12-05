@@ -13,4 +13,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-04 | [Roadmap to 1.0](2026-12-04-roadmap.md) | Done |
 | 2026-12-04 | [Normalize line endings with .gitattributes](2026-12-04-git-attributes.md) | Done |
 | 2026-12-04 | [Core model](2026-12-04-core-model.md) | Done |
-| 2026-12-04 | [Core navigation](2026-12-04-core-navigation.md) | In progress |
+| 2026-12-04 | [Core navigation](2026-12-04-core-navigation.md) | Done |

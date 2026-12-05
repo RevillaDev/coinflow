@@ -1,7 +1,7 @@
 # Core navigation
 
 - Date: 2026-12-04
-- Status: In progress
+- Status: Done
 - Branch: `feature/core-navigation`
 - Modules: `:core:navigation`
 - Related ADRs: 0003, 0010
@@ -31,7 +31,10 @@ Suggested commit: `test(core-navigation): add failing tests for navigator and to
 
 ## Implementation (green)
 
-Pending.
+- `navigate` adds the key unless it is already on top.
+- `navigateToTopLevel` rebuilds the back stack as `[startKey]` or `[startKey, key]`.
+- `goBack` removes the top key only while more than one key remains.
+- `currentTopLevelKey` returns the last top-level key in the back stack.
 
 Suggested commit: `feat(core-navigation): add navigator and top-level selection`
 
