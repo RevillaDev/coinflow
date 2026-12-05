@@ -27,3 +27,4 @@ rootProject.name = "Coinflow"
 include(":app")
 include(":core:model")
 include(":core:navigation")
+include(":core:designsystem")
