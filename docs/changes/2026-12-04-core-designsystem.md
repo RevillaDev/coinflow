@@ -96,7 +96,13 @@ Suggested commit: `test(core-designsystem): add failing UI tests for liquid bott
 
 ### Implementation (green)
 
-Pending.
+- Layers: floating bar → scrim (dismisses, hidden from accessibility) → liquid layer (gradient blobs with a blur + alpha-threshold `RenderEffect` on API 31+, plain circles below) → crisp layer (icons, labels, click targets).
+- Menu progress is one spring (damping 0.6); quick actions stagger 0.12 each, move along an arc (225°–315°, 110 dp) and scale from 0.4; the `+` rotates 135° into `×`.
+- Selected tab: gradient tile with a bouncy pop; icon-only tabs expose their label as content description.
+- Quick actions are only composed while the menu is open or animating.
+- Usage: draw `LiquidBottomBar` as the last child of a full-screen `Box` and add `LiquidBottomBarDefaults.ContentBottomPadding` to scrollable content.
+- New icons: Home, Transactions, Statistics, Budgets, Plus, NewExpense, NewBudget.
+- Collapsed and expanded `@PreviewLightDark` previews.
 
 Suggested commit: `feat(core-designsystem): add liquid bottom bar with quick actions menu`
 
