@@ -84,6 +84,22 @@ Suggested commit: `test(core-designsystem): add failing UI tests for segmented c
 
 Suggested commit: `feat(core-designsystem): add segmented control, category chip and summary card`
 
+## Cycle 4 — Liquid bottom bar
+
+### Tests first (red)
+
+- [x] `LiquidBottomBarTest` — tabs shown with their label as content description, only the selected tab selected, no tab selected on non-tab screens, tab click reported, menu button offers to open while collapsed and to close while expanded, toggle reported, quick actions hidden while collapsed and shown while expanded, quick action click reported
+
+The bar is stateless: the selected tab (derived from the back stack) and the expanded flag come from `CoinflowApp`; every interaction is a callback. Labels arrive as parameters so the caller resolves string resources. Stub renders nothing: 9 of 10 tests fail (`quick actions hidden while collapsed` passes because nothing is drawn).
+
+Suggested commit: `test(core-designsystem): add failing UI tests for liquid bottom bar`
+
+### Implementation (green)
+
+Pending.
+
+Suggested commit: `feat(core-designsystem): add liquid bottom bar with quick actions menu`
+
 ## Docs updated
 
 - [x] design-system (Compose token names)
