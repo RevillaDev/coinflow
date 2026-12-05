@@ -7,14 +7,14 @@ import java.time.YearMonth
 class DateConverters {
 
     @TypeConverter
-    fun fromLocalDate(date: LocalDate): Long = 0
+    fun fromLocalDate(date: LocalDate): Long = date.toEpochDay()
 
     @TypeConverter
-    fun toLocalDate(epochDay: Long): LocalDate = LocalDate.EPOCH
+    fun toLocalDate(epochDay: Long): LocalDate = LocalDate.ofEpochDay(epochDay)
 
     @TypeConverter
-    fun fromYearMonth(month: YearMonth): String = ""
+    fun fromYearMonth(month: YearMonth): String = month.toString()
 
     @TypeConverter
-    fun toYearMonth(value: String): YearMonth = YearMonth.of(1970, 1)
+    fun toYearMonth(value: String): YearMonth = YearMonth.parse(value)
 }

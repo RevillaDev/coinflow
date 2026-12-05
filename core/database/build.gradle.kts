@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.coinflow.android.library)
     alias(libs.plugins.coinflow.android.room)
+    alias(libs.plugins.coinflow.hilt)
 }
 
 android {

@@ -11,12 +11,12 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface BudgetDao {
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun save(budget: BudgetEntity): Long
 
-    @Query("DELETE FROM budgets WHERE id = :id AND 0")
+    @Query("DELETE FROM budgets WHERE id = :id")
     suspend fun deleteById(id: Long)
 
-    @Query("SELECT * FROM budgets WHERE month = :month AND 0")
+    @Query("SELECT * FROM budgets WHERE month = :month ORDER BY id ASC")
     fun observeForMonth(month: YearMonth): Flow<List<BudgetEntity>>
 }

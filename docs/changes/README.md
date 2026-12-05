@@ -17,4 +17,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-04 | [Core design system](2026-12-04-core-designsystem.md) | Done |
 | 2026-12-04 | [Core UI](2026-12-04-core-ui.md) | Done |
 | 2026-12-05 | [Core testing](2026-12-05-core-testing.md) | Done |
-| 2026-12-05 | [Core database](2026-12-05-core-database.md) | In progress |
+| 2026-12-05 | [Core database](2026-12-05-core-database.md) | Done |

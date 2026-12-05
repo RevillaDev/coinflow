@@ -1,7 +1,7 @@
 # Core database
 
 - Date: 2026-12-05
-- Status: In progress
+- Status: Done
 - Branch: `feature/core-database`
 - Modules: `:core:database`
 - Related ADRs: 0005
@@ -45,11 +45,15 @@ Suggested commit: `test(core-database): add failing tests for converters and dao
 
 ## Implementation (green)
 
-- Pending.
+- Converters store dates as epoch days, months as ISO `yyyy-MM`, and categories, payment methods and budget scopes by persisted id; unknown ids throw `IllegalStateException`.
+- Expense lists are ordered by `date DESC, id DESC`, so expenses of the same day show the most recently added first.
+- `observeTotalsByCategory` groups the range by category, largest first; `observeMonthlyTotals` groups it by `strftime('%Y-%m', …)`, oldest month first. Months without expenses are left out; the statistics screen fills them with zero.
+- `BudgetDao.save` uses `REPLACE`, so saving a budget for an existing month and scope replaces it.
+- `DatabaseModule` (Hilt, `SingletonComponent`) provides the single `CoinflowDatabase` (`coinflow.db`) and both DAOs. The module applies `coinflow.hilt`.
 
 Suggested commit: `feat(core-database): store expenses and budgets with room`
 
 ## Docs updated
 
 - [x] roadmap
-- [ ] architecture
+- [x] architecture
