@@ -20,6 +20,8 @@ object AmountFormatter {
 
     fun formatAsExpense(amount: Money): String = MINUS_SIGN + formatMagnitude(amount.minorUnits.absoluteValue)
 
+    fun formatDigits(amount: Money): String = ""
+
     private fun formatMagnitude(minorUnits: Long): String {
         val soles = minorUnits / MINOR_UNITS_PER_SOL
         val cents = minorUnits % MINOR_UNITS_PER_SOL

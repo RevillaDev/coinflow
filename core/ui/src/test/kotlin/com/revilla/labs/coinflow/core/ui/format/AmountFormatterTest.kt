@@ -37,6 +37,12 @@ class AmountFormatterTest {
     }
 
     @Test
+    fun `digits show the magnitude without symbol or sign`() {
+        assertEquals("2,184.50", AmountFormatter.formatDigits(Money(218_450)))
+        assertEquals("12.00", AmountFormatter.formatDigits(Money(-1_200)))
+    }
+
+    @Test
     fun `an expense is always shown as an outgoing amount`() {
         assertEquals("\u2212S/ 21.00", AmountFormatter.formatAsExpense(Money(2_100)))
     }

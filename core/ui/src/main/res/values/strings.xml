@@ -10,4 +10,8 @@
     <string name="payment_method_cash">Efectivo</string>
     <string name="payment_method_card">Tarjeta</string>
     <string name="payment_method_mobile_wallet">Yape / Plin</string>
+
+    <string name="amount_spoken">%1$s soles</string>
+    <string name="amount_spoken_negative">menos %1$s soles</string>
+    <string name="transaction_details">%1$s · %2$s</string>
 </resources>
