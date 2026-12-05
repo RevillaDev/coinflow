@@ -6,10 +6,6 @@
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="LiquidBottomBarTest">
-        <option name="selectionMode" value="DROPDOWN" />
-        <DialogSelection />
-      </SelectionState>
       <SelectionState runConfigName="Tests in 'com.revilla.labs.coinflow.core.ui'">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
