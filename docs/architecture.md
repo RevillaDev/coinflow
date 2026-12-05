@@ -220,7 +220,7 @@ fun <T> ObserveEvents(events: Flow<T>, onEvent: (T) -> Unit) {
 ## Domain conventions
 
 - Money: `Long` minor units (cents) with currency `PEN` (`S/`). Formatting happens in the UI layer.
-- Dates: `java.time.LocalDate` for expense dates, `Instant` for timestamps; stored as epoch values via Room `TypeConverter`s.
+- Dates: `java.time.LocalDate` for expense dates and `YearMonth` for budget months. Room stores dates as epoch days and months as `yyyy-MM`; categories, payment methods and budget scopes as their persisted ids (`BudgetScope.Overall` is `overall`). Amounts are `INTEGER` minor units.
 - Categories (`FOOD`, `TRANSPORT`, `UTILITIES`, `SHOPPING`, `HEALTH`, `LEISURE`) and payment methods (`CASH`, `CARD`, `MOBILE_WALLET` for Yape/Plin) are enums with a persisted `id` (`food`, `cash`, `mobile_wallet`…). Ids never change once released; tests guard them. Look them up with `fromId`.
 - An `Expense` amount is always positive (enforced in its `init`).
 - A `Budget` has a `BudgetScope`: `Overall` for the monthly total or `ForCategory(category)`.
@@ -252,7 +252,7 @@ build-logic/             → convention plugins used by every module
 | `:core:model` | `Expense`, `Category`, `PaymentMethod`, `Budget`, `Money` |
 | `:core:domain` | `ExpenseRepository`, `BudgetRepository` interfaces; shared use cases |
 | `:core:data` | Repository implementations, entity ↔ domain mappers, `@Binds` module |
-| `:core:database` | `CoinflowDatabase`, entities, DAOs, converters, migrations, exported schemas |
+| `:core:database` | `CoinflowDatabase`, entities, DAOs (`ExpenseDao`, `BudgetDao`), query results (`CategoryTotal`, `MonthTotal`), converters, `DatabaseModule`, migrations, exported schemas |
 | `:core:designsystem` | `CoinflowTheme`, color tokens, typography, `LiquidBottomBar`, `AnimatedSegmentedControl`, category chips |
 | `:core:ui` | Shared composables (amount text, transaction row), `ObserveEvents`, preview sample data |
 | `:core:navigation` | `Navigator` (wraps the root back stack), `EntryBuilder` type, `currentTopLevelKey` helper (`TopLevelDestination` lives in `:app` because it references feature keys) |
