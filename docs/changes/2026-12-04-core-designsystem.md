@@ -52,7 +52,9 @@ Suggested commit: `test(core-designsystem): add failing tests for typography and
 
 ### Implementation (green)
 
-Pending.
+- `CoinflowTypography`: the six styles from the design spec; every other Material 3 style keeps its metrics with the brand font family (display/headline → Space Grotesk, the rest → Inter).
+- `themeColorsFor` returns the dark or light tokens.
+- `CoinflowTheme(darkTheme = isSystemInDarkTheme())` wraps `MaterialTheme` and provides `CoinflowTheme.extendedColors` through a `CompositionLocal`. No dynamic color: the brand palette is always used.
 
 Suggested commit: `feat(core-designsystem): add Coinflow typography and theme`
 

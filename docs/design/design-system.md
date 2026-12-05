@@ -86,7 +86,7 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 | `labelMedium` | Inter | 12 / Regular | Secondary labels |
 | `labelSmall` | Inter | 11 / Medium | Chart axes |
 
-Amounts use tabular figures. Fonts are downloadable Google Fonts with the system font as fallback (ADR-0011).
+Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are downloadable Google Fonts with the system font as fallback (ADR-0011); the provider certificates live in `:core:designsystem` `res/values/font_certs.xml`. Wrap every screen and preview in `CoinflowTheme { }` and read extended tokens with `CoinflowTheme.extendedColors`.
 
 ## Components
 

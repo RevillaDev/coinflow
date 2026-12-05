@@ -8,4 +8,8 @@ internal data class CoinflowThemeColors(
 )
 
 internal fun themeColorsFor(isDarkTheme: Boolean): CoinflowThemeColors =
-    CoinflowThemeColors(scheme = LightColorScheme, extended = LightExtendedColors)
+    if (isDarkTheme) {
+        CoinflowThemeColors(scheme = DarkColorScheme, extended = DarkExtendedColors)
+    } else {
+        CoinflowThemeColors(scheme = LightColorScheme, extended = LightExtendedColors)
+    }
