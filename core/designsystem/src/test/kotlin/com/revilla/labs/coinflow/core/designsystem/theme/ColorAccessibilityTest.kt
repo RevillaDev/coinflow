@@ -40,6 +40,7 @@ class ColorAccessibilityTest {
             ColorPair("onSurface on surface", scheme.onSurface, scheme.surface),
             ColorPair("onSurfaceVariant on surface", scheme.onSurfaceVariant, scheme.surface),
             ColorPair("onSurfaceVariant on background", scheme.onSurfaceVariant, scheme.background),
+            ColorPair("onSurfaceVariant on surfaceVariant", scheme.onSurfaceVariant, scheme.surfaceVariant),
             ColorPair("primary on surface", scheme.primary, scheme.surface),
             ColorPair("onPrimary on primary", scheme.onPrimary, scheme.primary),
             ColorPair("onPrimaryContainer on primaryContainer", scheme.onPrimaryContainer, scheme.primaryContainer),

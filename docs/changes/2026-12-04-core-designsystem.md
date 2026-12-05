@@ -74,7 +74,13 @@ Suggested commit: `test(core-designsystem): add failing UI tests for segmented c
 
 ### Implementation (green)
 
-Pending.
+- `AnimatedSegmentedControl`: sliding indicator with a bouncy spring (`animateDpAsState`), label color cross-fade (250 ms), each option `selectable` with `Role.Tab` inside a `selectableGroup`, 48 dp touch targets.
+- `CategoryChip`: selected scale 1.03 with a bouncy spring, primary border cross-fade (220 ms), `Role.RadioButton`, decorative icon (`contentDescription = null`, the label describes it).
+- `SummaryCard`: progress clamped to `0..1` and animated (600 ms), M3 `LinearProgressIndicator` without gap or stop indicator.
+- `CoinflowIcons`: the six category icons from the design as stroke `ImageVector`s.
+- `@PreviewLightDark` previews for the three components.
+- `coinflow.android.compose` now adds `espresso-core` 3.7.0 to `androidTestImplementation`: Compose UI tests pulled an older Espresso transitively that calls the removed `InputManager.getInstance` and fails on the Android 17 emulator.
+- `ColorAccessibilityTest` gained `onSurfaceVariant on surfaceVariant` (unselected segment label: 4.75:1 light, 6.88:1 dark).
 
 Suggested commit: `feat(core-designsystem): add segmented control, category chip and summary card`
 
