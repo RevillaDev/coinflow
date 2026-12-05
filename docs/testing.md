@@ -29,7 +29,9 @@ Claude never runs `git commit`. At each checkpoint it stops, shows the test outp
 
 - Test the public contract: `onAction` in, `uiState` / `events` out. Never test private functions.
 - Fakes live in `:core:testing` (`FakeExpenseRepository`, `FakeBudgetRepository`) and keep state in memory with `MutableStateFlow`.
-- Test data builders (`anExpense(amount = 3590)`) keep tests short and intention-revealing.
+- Test data builders from `:core:testing` (`anExpense(amount = 3_590)`, `aBudget(limit = 150_000)`) keep tests short and intention-revealing; amounts are minor units and dates default to `TestCalendar.today` / `TestCalendar.currentMonth`.
+- `MainDispatcherRule` replaces `Dispatchers.Main` with an `UnconfinedTestDispatcher`; pass a `StandardTestDispatcher` when a test must control timing.
+- A test only needs `testImplementation(project(":core:testing"))`: it brings JUnit, `kotlinx-coroutines-test` and `:core:model`. Feature modules get it from `coinflow.android.feature`.
 - One behaviour per test. Given / when / then separated by blank lines, no comments.
 - JVM test names are backtick sentences; instrumented test names are camelCase.
 

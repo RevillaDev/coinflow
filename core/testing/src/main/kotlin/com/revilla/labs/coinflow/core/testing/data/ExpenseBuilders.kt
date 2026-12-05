@@ -14,10 +14,10 @@ fun anExpense(
     date: LocalDate = TestCalendar.today,
     note: String = "",
 ): Expense = Expense(
-    id = 0,
-    amount = Money(1),
-    category = Category.FOOD,
-    paymentMethod = PaymentMethod.CASH,
-    date = LocalDate.MIN,
-    note = "",
+    id = id,
+    amount = Money(amount),
+    category = category,
+    paymentMethod = paymentMethod,
+    date = date,
+    note = note,
 )

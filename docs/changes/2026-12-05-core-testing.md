@@ -1,7 +1,7 @@
 # Core testing
 
 - Date: 2026-12-05
-- Status: In progress
+- Status: Done
 - Branch: `feature/core-testing`
 - Modules: `:core:testing`
 - Related ADRs: 0007
@@ -27,11 +27,13 @@ Suggested commit: `test(core-testing): add failing tests for main dispatcher rul
 
 ## Implementation (green)
 
-- Pending.
+- `MainDispatcherRule` sets `Dispatchers.Main` to its test dispatcher before each test and resets it after. The default `UnconfinedTestDispatcher` runs `viewModelScope` work right away; pass a `StandardTestDispatcher` to control timing with `testDispatcher.scheduler`.
+- `anExpense()` and `aBudget()` pass every parameter through; amounts are given in minor units (`anExpense(amount = 3_590)`).
+- `TestCalendar` fixes "today" so builders and future fakes agree on the current month.
 
 Suggested commit: `feat(core-testing): add main dispatcher rule and test data builders`
 
 ## Docs updated
 
 - [x] roadmap
-- [ ] testing
+- [x] testing
