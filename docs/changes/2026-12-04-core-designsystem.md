@@ -34,10 +34,11 @@ Suggested commit: `test(core-designsystem): add failing contrast tests for color
 
 ### Implementation (green)
 
-Pending.
+- `contrastRatioAgainst`: WCAG 2.x relative luminance (sRGB linearization, 0.2126/0.7152/0.0722 weights) and `(lighter + 0.05) / (darker + 0.05)`.
+- All palette pairs were pre-computed with the same formula; the tightest is the cyan accent on the dark summary card (4.54:1).
 
 Suggested commit: `feat(core-designsystem): compute WCAG contrast ratio for color tokens`
 
 ## Docs updated
 
-- [ ] design-system (Compose token names)
+- [x] design-system (Compose token names)

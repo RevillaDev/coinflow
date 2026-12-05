@@ -61,6 +61,20 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 | Near limit | ≥ 85 % and ≤ 100 % | `#F2A93B` | `#B45309` / `#F5B454` |
 | Over budget | > 100 % | `#E5484D` | `#C2261F` / `#FF8A84` |
 
+## Tokens in code
+
+| Doc token | Compose |
+|---|---|
+| Material 3 roles | `MaterialTheme.colorScheme` (`LightColorScheme` / `DarkColorScheme`) |
+| Summary card container, content, secondary, track, accent | `CoinflowTheme.extendedColors.summaryCard` |
+| Warning, warning container | `extendedColors.warning`, `warningContainer`, `onWarningContainer` |
+| Error chip | `extendedColors.errorContainer`, `onErrorContainer` |
+| Budget bars | `colorScheme.primary` (on track), `extendedColors.budgetNearLimit`, `budgetOverLimit` |
+| Brand gradient | `extendedColors.brandGradient.start` / `.end` |
+| Category colors | `extendedColors.categories.food` … `.leisure` (`container`, `content`, `chart`) |
+
+`ColorAccessibilityTest` checks every text pair (≥ 4.5:1) and white icons on the gradient (≥ 3:1) in both themes. A new color pair must be added to that test.
+
 ## Typography
 
 | Style | Font | Size / weight | Use |
