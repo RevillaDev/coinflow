@@ -1,7 +1,7 @@
 # Core design system
 
 - Date: 2026-12-04
-- Status: In progress
+- Status: Done
 - Branch: `feature/core-designsystem`
 - Modules: `:core:designsystem`
 - Related ADRs: 0008, 0011
