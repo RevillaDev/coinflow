@@ -1,0 +1,82 @@
+package com.revilla.labs.coinflow.core.designsystem.icon
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.unit.dp
+
+object CoinflowIcons {
+
+    val Food: ImageVector by lazy {
+        strokeIcon("Food", "M7 3v8a2 2 0 0 0 4 0V3M9 13v8M17 3c-2 1-3 3-3 6v3h3v9")
+    }
+
+    val Transport: ImageVector by lazy {
+        strokeIcon("Transport", "M5 16V9l2-4h10l2 4v7zM5 11h14M7 19v-3M17 19v-3")
+    }
+
+    val Utilities: ImageVector by lazy {
+        strokeIcon("Utilities", "M13 2 4 14h7l-1 8 9-12h-7z")
+    }
+
+    val Shopping: ImageVector by lazy {
+        strokeIcon("Shopping", "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2")
+    }
+
+    val Health: ImageVector by lazy {
+        strokeIcon("Health", "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z")
+    }
+
+    val Leisure: ImageVector by lazy {
+        strokeIcon("Leisure", "M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z")
+    }
+
+    val Home: ImageVector by lazy {
+        strokeIcon("Home", "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z")
+    }
+
+    val Transactions: ImageVector by lazy {
+        strokeIcon("Transactions", "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01")
+    }
+
+    val Statistics: ImageVector by lazy {
+        strokeIcon("Statistics", "M21 12A9 9 0 1 1 12 3v9zM15 3.5A9 9 0 0 1 20.5 9H15z")
+    }
+
+    val Budgets: ImageVector by lazy {
+        strokeIcon("Budgets", "M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M16 15h2")
+    }
+
+    val Plus: ImageVector by lazy {
+        strokeIcon("Plus", "M12 5v14M5 12h14")
+    }
+
+    val NewExpense: ImageVector by lazy {
+        strokeIcon("NewExpense", "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6")
+    }
+
+    val NewBudget: ImageVector by lazy {
+        strokeIcon("NewBudget", "M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8M16 4h4v4")
+    }
+}
+
+private const val ICON_SIZE = 24f
+private const val STROKE_WIDTH = 1.8f
+
+private fun strokeIcon(name: String, pathData: String): ImageVector =
+    ImageVector.Builder(
+        name = name,
+        defaultWidth = ICON_SIZE.dp,
+        defaultHeight = ICON_SIZE.dp,
+        viewportWidth = ICON_SIZE,
+        viewportHeight = ICON_SIZE,
+    ).addPath(
+        pathData = addPathNodes(pathData),
+        stroke = SolidColor(Color.Black),
+        strokeLineWidth = STROKE_WIDTH,
+        strokeLineCap = StrokeCap.Round,
+        strokeLineJoin = StrokeJoin.Round,
+    ).build()

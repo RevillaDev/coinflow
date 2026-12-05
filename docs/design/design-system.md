@@ -61,6 +61,20 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 | Near limit | ≥ 85 % and ≤ 100 % | `#F2A93B` | `#B45309` / `#F5B454` |
 | Over budget | > 100 % | `#E5484D` | `#C2261F` / `#FF8A84` |
 
+## Tokens in code
+
+| Doc token | Compose |
+|---|---|
+| Material 3 roles | `MaterialTheme.colorScheme` (`LightColorScheme` / `DarkColorScheme`) |
+| Summary card container, content, secondary, track, accent | `CoinflowTheme.extendedColors.summaryCard` |
+| Warning, warning container | `extendedColors.warning`, `warningContainer`, `onWarningContainer` |
+| Error chip | `extendedColors.errorContainer`, `onErrorContainer` |
+| Budget bars | `colorScheme.primary` (on track), `extendedColors.budgetNearLimit`, `budgetOverLimit` |
+| Brand gradient | `extendedColors.brandGradient.start` / `.end` |
+| Category colors | `extendedColors.categories.food` … `.leisure` (`container`, `content`, `chart`) |
+
+`ColorAccessibilityTest` checks every text pair (≥ 4.5:1) and white icons on the gradient (≥ 3:1) in both themes. A new color pair must be added to that test.
+
 ## Typography
 
 | Style | Font | Size / weight | Use |
@@ -72,13 +86,13 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 | `labelMedium` | Inter | 12 / Regular | Secondary labels |
 | `labelSmall` | Inter | 11 / Medium | Chart axes |
 
-Amounts use tabular figures. Fonts are downloadable Google Fonts with the system font as fallback (ADR-0011).
+Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are downloadable Google Fonts with the system font as fallback (ADR-0011); the provider certificates live in `:core:designsystem` `res/values/font_certs.xml`. Wrap every screen and preview in `CoinflowTheme { }` and read extended tokens with `CoinflowTheme.extendedColors`.
 
 ## Components
 
 | Component | Spec |
 |---|---|
-| `LiquidBottomBar` | Floating bar: 16 dp from edges, 68 dp tall, 26 dp corners, shadow. Two icon tabs on each side (Home, Transactions · Statistics, Budgets) and a central 64 dp FAB. Active tab: gradient tile 52×44 dp with white icon, pop-in spring. |
+| `LiquidBottomBar` | Stateless overlay: draw it as the last child of a full-screen `Box`; scrollable content adds `LiquidBottomBarDefaults.ContentBottomPadding`. Floating bar: 16 dp from edges, 68 dp tall, 26 dp corners, shadow. Two icon tabs on each side (Home, Transactions · Statistics, Budgets) and a central 64 dp FAB. Active tab: gradient tile 52×44 dp with white icon, pop-in spring. |
 | Liquid quick-action menu | FAB tap reveals bubbles in an arc — 1.0: New expense and Budget; Recurring expense after 1.0 (ADR-0011) — with a gooey/metaball effect, staggered 70 ms, overshoot spring; labels above each bubble; scrim behind. The FAB icon rotates 135° from + to ×. Tapping the scrim or × closes it in reverse order. |
 | `AnimatedSegmentedControl` | Track with a sliding pill (spring with slight bounce, ~420 ms) and label color cross-fade (250 ms). Used for payment method and statistics period. |
 | Category selector | 3×2 grid of cards; selected card scales to 1.03 with a primary border and an icon pop. |
