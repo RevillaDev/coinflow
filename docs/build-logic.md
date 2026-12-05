@@ -8,7 +8,7 @@ Shared Gradle configuration lives in the included build `build-logic/` as conven
 |---|---|---|---|
 | `coinflow.android.application` | `com.android.application`, SDK and Java levels | JUnit, AndroidX JUnit, test runner, Espresso | `:app` |
 | `coinflow.android.library` | `com.android.library`, SDK and Java levels | JUnit, coroutines-test, AndroidX JUnit, test runner | Every Android library module |
-| `coinflow.android.compose` | Compose compiler, `buildFeatures.compose` | Compose BOM, UI, graphics, tooling preview, Material 3, UI test libraries | `:app`, `:core:designsystem`, `:core:ui` (included in `coinflow.android.feature`) |
+| `coinflow.android.compose` | Compose compiler, `buildFeatures.compose` | Compose BOM, UI, graphics, tooling preview, Material 3, UI test libraries, Espresso 3.7.0 (Compose UI tests pull an older Espresso transitively that fails on recent Android versions) | `:app`, `:core:designsystem`, `:core:ui` (included in `coinflow.android.feature`) |
 | `coinflow.hilt` | KSP, Hilt Gradle plugin | `hilt-android`, `hilt-compiler`, `hilt-android-testing` | `:app`, `:core:data`, `:core:database` (included in `coinflow.android.feature`) |
 | `coinflow.android.room` | KSP, Room Gradle plugin, schema export to `schemas/` | Room runtime, ktx, compiler, testing | `:core:database` |
 | `coinflow.jvm.library` | `org.jetbrains.kotlin.jvm`, Java 11 | Coroutines core, JUnit, coroutines-test | `:core:model`, `:core:domain` |

@@ -31,6 +31,7 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                 add("debugImplementation", libs.library("androidx-compose-ui-tooling"))
                 add("debugImplementation", libs.library("androidx-compose-ui-test-manifest"))
                 add("androidTestImplementation", libs.library("androidx-compose-ui-test-junit4"))
+                add("androidTestImplementation", libs.library("androidx-espresso-core"))
             }
         }
     }
