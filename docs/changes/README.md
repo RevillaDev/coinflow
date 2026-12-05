@@ -14,4 +14,5 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-04 | [Normalize line endings with .gitattributes](2026-12-04-git-attributes.md) | Done |
 | 2026-12-04 | [Core model](2026-12-04-core-model.md) | Done |
 | 2026-12-04 | [Core navigation](2026-12-04-core-navigation.md) | Done |
-| 2026-12-04 | [Core design system](2026-12-04-core-designsystem.md) | In progress |
+| 2026-12-04 | [Core design system](2026-12-04-core-designsystem.md) | Done |
+| 2026-12-04 | [Core UI](2026-12-04-core-ui.md) | Done |

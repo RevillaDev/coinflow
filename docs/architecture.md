@@ -208,7 +208,9 @@ fun <T> ObserveEvents(events: Flow<T>, onEvent: (T) -> Unit) {
     val currentOnEvent by rememberUpdatedState(onEvent)
     LaunchedEffect(events, lifecycleOwner) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            events.collect { event -> currentOnEvent(event) }
+            withContext(Dispatchers.Main.immediate) {
+                events.collect { event -> currentOnEvent(event) }
+            }
         }
     }
 }
