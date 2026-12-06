@@ -100,6 +100,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
             CoinflowTheme {
                 CoinflowApp(entryBuilders = entryBuilders)
@@ -113,27 +114,21 @@ fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier)
     val backStack = rememberNavBackStack(HomeKey)
     val navigator = remember(backStack) { Navigator(backStack, startKey = HomeKey) }
     val selectedTab = TopLevelDestination.from(backStack.currentTopLevelKey(TopLevelDestination.keys))
+    val isOnTab = backStack.lastOrNull() in TopLevelDestination.keys
     var isQuickActionsMenuExpanded by rememberSaveable { mutableStateOf(false) }
 
-    Scaffold(
-        modifier = modifier,
-        bottomBar = {
-            LiquidBottomBar(
-                selectedTab = selectedTab,
-                isMenuExpanded = isQuickActionsMenuExpanded,
-                onTabSelected = { tab -> navigator.navigateToTopLevel(tab.key) },
-                onMenuToggle = { isQuickActionsMenuExpanded = !isQuickActionsMenuExpanded },
-                onQuickActionSelected = { action ->
-                    isQuickActionsMenuExpanded = false
-                    navigator.navigate(action.key)
-                },
-            )
-        },
-    ) { contentPadding ->
+    val closeMenuOrGoBack: () -> Unit = {
+        if (isQuickActionsMenuExpanded) {
+            isQuickActionsMenuExpanded = false
+        } else {
+            navigator.goBack()
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
         NavDisplay(
             backStack = backStack,
-            onBack = navigator::goBack,
-            modifier = Modifier.padding(contentPadding),
+            onBack = closeMenuOrGoBack,
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(),
@@ -142,6 +137,29 @@ fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier)
                 entryBuilders.forEach { builder -> builder(navigator) }
             },
         )
+        if (isOnTab) {
+            LiquidBottomBar(
+                tabs = TopLevelDestination.entries.map { destination ->
+                    BottomBarItem(destination, stringResource(destination.labelRes), destination.icon)
+                },
+                selectedTab = selectedTab,
+                onTabSelected = { destination -> navigator.navigateToTopLevel(destination.key) },
+                quickActions = QuickAction.entries.map { action ->
+                    BottomBarItem(action, stringResource(action.labelRes), action.icon)
+                },
+                isMenuExpanded = isQuickActionsMenuExpanded,
+                onMenuToggle = { isQuickActionsMenuExpanded = !isQuickActionsMenuExpanded },
+                onQuickActionSelected = { action ->
+                    isQuickActionsMenuExpanded = false
+                    navigator.navigate(action.key)
+                },
+                expandMenuLabel = stringResource(R.string.quick_actions_expand),
+                collapseMenuLabel = stringResource(R.string.quick_actions_collapse),
+            )
+        }
+    }
+    BackHandler(enabled = isQuickActionsMenuExpanded) {
+        isQuickActionsMenuExpanded = false
     }
 }
 ```
@@ -156,3 +174,6 @@ fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier)
 - A feature navigates to another feature only through that feature's `:api` key.
 - Top-level destinations (Home, Transactions, Statistics, Budgets) use `navigateToTopLevel`; the quick actions of the liquid menu use `navigate`.
 - Each entry gets its own `ViewModelStore` through `rememberViewModelStoreNavEntryDecorator()`; the ViewModel is cleared when its entry leaves the back stack.
+- While a feature is not built yet, `:app` registers a placeholder entry for its keys (`placeholderEntries()`). A feature that registers its real entries deletes its placeholders in the same branch: Navigation 3 rejects two entries for the same key.
+- The bottom bar is shown only while the top of the back stack is a tab; quick-action screens (New expense, Edit expense, New budget) are full screen.
+- System back closes the quick-action menu before it pops the back stack.

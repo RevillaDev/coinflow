@@ -33,6 +33,17 @@
             <option value="$PROJECT_DIR$/core/navigation" />
             <option value="$PROJECT_DIR$/core/testing" />
             <option value="$PROJECT_DIR$/core/ui" />
+            <option value="$PROJECT_DIR$/feature" />
+            <option value="$PROJECT_DIR$/feature/budgets" />
+            <option value="$PROJECT_DIR$/feature/budgets/api" />
+            <option value="$PROJECT_DIR$/feature/expense" />
+            <option value="$PROJECT_DIR$/feature/expense/api" />
+            <option value="$PROJECT_DIR$/feature/home" />
+            <option value="$PROJECT_DIR$/feature/home/api" />
+            <option value="$PROJECT_DIR$/feature/statistics" />
+            <option value="$PROJECT_DIR$/feature/statistics/api" />
+            <option value="$PROJECT_DIR$/feature/transactions" />
+            <option value="$PROJECT_DIR$/feature/transactions/api" />
           </set>
         </option>
         <option name="myGradleHome" value="D:\devsetup\.gradle\wrapper\dists\gradle-9.6.0-bin\42k10rwplmzkhuboz9kdazi7s\gradle-9.6.0" />

@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.coinflow.android.application)
     alias(libs.plugins.coinflow.android.compose)
+    alias(libs.plugins.coinflow.hilt)
 }
 
 android {
@@ -23,7 +24,18 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:data"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:navigation"))
+    implementation(project(":feature:home:api"))
+    implementation(project(":feature:expense:api"))
+    implementation(project(":feature:transactions:api"))
+    implementation(project(":feature:statistics:api"))
+    implementation(project(":feature:budgets:api"))
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.navigation3.ui)
 }
