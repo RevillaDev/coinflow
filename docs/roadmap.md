@@ -28,8 +28,8 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 
 | # | Branch | Scope | Tests first | Done when | Status |
 |---|---|---|---|---|---|
-| 2.1 | `feature/core-database` | `:core:database`: `CoinflowDatabase` v1, `ExpenseEntity`, `BudgetEntity`, DAOs, `TypeConverter`s, exported schema | DAO tests with an in-memory database: expenses by month, totals by category, budgets by month | Queries for every screen are covered | 🔄 |
-| 2.2 | `feature/core-data` | `:core:domain` repository interfaces and shared use cases (`@Inject` via `javax.inject`), `:core:data` implementations, mappers, Hilt bindings; fake repositories in `:core:testing` | Repositories with fake DAOs, entity ↔ domain mappers, use cases | Domain `Flow`s work end to end; adds `javax.inject` | ⬜ |
+| 2.1 | `feature/core-database` | `:core:database`: `CoinflowDatabase` v1, `ExpenseEntity`, `BudgetEntity`, DAOs, `TypeConverter`s, exported schema | DAO tests with an in-memory database: expenses by month, totals by category, budgets by month | Queries for every screen are covered | ✅ |
+| 2.2 | `feature/core-data` | `:core:domain` repository interfaces and shared use cases (`@Inject` via `javax.inject`), `:core:data` implementations, mappers, Hilt bindings; fake repositories in `:core:testing` | Repositories with fake DAOs, entity ↔ domain mappers, use cases | Domain `Flow`s work end to end; adds `javax.inject` | 🔄 |
 
 ## Phase 3 — App shell
 

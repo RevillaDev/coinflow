@@ -250,13 +250,13 @@ build-logic/             → convention plugins used by every module
 |---|---|
 | `:app` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable (back stack, `NavDisplay`, liquid bottom bar) |
 | `:core:model` | `Expense`, `Category`, `PaymentMethod`, `Budget`, `Money` |
-| `:core:domain` | `ExpenseRepository`, `BudgetRepository` interfaces; shared use cases |
-| `:core:data` | Repository implementations, entity ↔ domain mappers, `@Binds` module |
+| `:core:domain` | `ExpenseRepository`, `BudgetRepository` interfaces; shared use cases (`ObserveBudgetProgressUseCase`, `SaveExpenseUseCase`) |
+| `:core:data` | `RoomExpenseRepository`, `RoomBudgetRepository`, entity ↔ domain mappers, `DataModule` (`@Binds`); keeps `:core:database` as `implementation` so features never see entities |
 | `:core:database` | `CoinflowDatabase`, entities, DAOs (`ExpenseDao`, `BudgetDao`), query results (`CategoryTotal`, `MonthTotal`), converters, `DatabaseModule`, migrations, exported schemas |
 | `:core:designsystem` | `CoinflowTheme`, color tokens, typography, `LiquidBottomBar`, `AnimatedSegmentedControl`, category chips |
 | `:core:ui` | Shared composables (amount text, transaction row), `ObserveEvents`, preview sample data |
 | `:core:navigation` | `Navigator` (wraps the root back stack), `EntryBuilder` type, `currentTopLevelKey` helper (`TopLevelDestination` lives in `:app` because it references feature keys) |
-| `:core:testing` | `MainDispatcherRule`, fake repositories, test data builders |
+| `:core:testing` | `MainDispatcherRule`, `FakeExpenseRepository`, `FakeBudgetRepository`, test data builders (`anExpense()`, `aBudget()`), `TestCalendar` |
 | `:feature:home` | Monthly summary, category breakdown, latest transactions |
 | `:feature:expense` | Add / edit expense |
 | `:feature:transactions` | Searchable, filterable history grouped by day |
