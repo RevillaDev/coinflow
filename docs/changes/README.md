@@ -19,3 +19,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-05 | [Core testing](2026-12-05-core-testing.md) | Done |
 | 2026-12-05 | [Core database](2026-12-05-core-database.md) | Done |
 | 2026-12-05 | [Core data](2026-12-05-core-data.md) | Done |
+| 2026-12-05 | [App shell](2026-12-05-app-shell.md) | In progress |

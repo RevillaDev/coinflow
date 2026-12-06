@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">Coinflow</string>
+    <string name="destination_home">Inicio</string>
+    <string name="destination_transactions">Movimientos</string>
+    <string name="destination_statistics">Estadísticas</string>
+    <string name="destination_budgets">Presupuestos</string>
+    <string name="quick_action_new_expense">Nuevo gasto</string>
+    <string name="quick_action_new_budget">Presupuesto</string>
+    <string name="quick_actions_expand">Abrir accesos rápidos</string>
+    <string name="quick_actions_collapse">Cerrar accesos rápidos</string>
 </resources>

@@ -29,13 +29,13 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 | # | Branch | Scope | Tests first | Done when | Status |
 |---|---|---|---|---|---|
 | 2.1 | `feature/core-database` | `:core:database`: `CoinflowDatabase` v1, `ExpenseEntity`, `BudgetEntity`, DAOs, `TypeConverter`s, exported schema | DAO tests with an in-memory database: expenses by month, totals by category, budgets by month | Queries for every screen are covered | ✅ |
-| 2.2 | `feature/core-data` | `:core:domain` repository interfaces and shared use cases (`@Inject` via `javax.inject`), `:core:data` implementations, mappers, Hilt bindings; fake repositories in `:core:testing` | Repositories with fake DAOs, entity ↔ domain mappers, use cases | Domain `Flow`s work end to end; adds `javax.inject` | 🔄 |
+| 2.2 | `feature/core-data` | `:core:domain` repository interfaces and shared use cases (`@Inject` via `javax.inject`), `:core:data` implementations, mappers, Hilt bindings; fake repositories in `:core:testing` | Repositories with fake DAOs, entity ↔ domain mappers, use cases | Domain `Flow`s work end to end; adds `javax.inject` | ✅ |
 
 ## Phase 3 — App shell
 
 | # | Branch | Scope | Tests first | Done when | Status |
 |---|---|---|---|---|---|
-| 3.1 | `feature/app-shell` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable with `rememberNavBackStack`, `LiquidBottomBar` wired, `:api` keys for all features, `TopLevelDestination`, placeholder entries | Selected tab derived from the back stack; quick actions navigate to the right keys | App starts and navigates between placeholder screens | ⬜ |
+| 3.1 | `feature/app-shell` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable with `rememberNavBackStack`, `LiquidBottomBar` wired, `:api` keys for all features, `TopLevelDestination`, placeholder entries | Selected tab derived from the back stack; quick actions navigate to the right keys | App starts and navigates between placeholder screens | 🔄 |
 
 ## Phase 4 — Features (one branch per screen, in this order)
 
