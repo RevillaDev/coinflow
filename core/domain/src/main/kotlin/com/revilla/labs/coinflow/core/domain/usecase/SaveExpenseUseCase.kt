@@ -8,5 +8,15 @@ class SaveExpenseUseCase @Inject constructor(
     private val expenseRepository: ExpenseRepository,
 ) {
 
-    suspend operator fun invoke(expense: Expense): Long = 0
+    suspend operator fun invoke(expense: Expense): Long =
+        if (expense.id == NEW_EXPENSE_ID) {
+            expenseRepository.addExpense(expense)
+        } else {
+            expenseRepository.updateExpense(expense)
+            expense.id
+        }
+
+    private companion object {
+        const val NEW_EXPENSE_ID = 0L
+    }
 }
