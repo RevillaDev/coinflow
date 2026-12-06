@@ -35,7 +35,8 @@ Suggested commit: `test(core-ui): add failing tests for amount input`
 
 ### Implementation (green)
 
-- Pending.
+- `sanitize` turns commas into points, keeps ASCII digits and the first point, cuts decimals to two and whole digits to seven, and drops leading zeros while keeping one zero before the point.
+- `toMoney` cleans the text first, then reads soles and pads cents to two digits, using whole numbers only.
 
 Suggested commit: `feat(core-ui): clean and read typed amounts`
 
