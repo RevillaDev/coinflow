@@ -21,8 +21,8 @@ enum class TopLevelDestination(
     BUDGETS(BudgetsKey, R.string.destination_budgets, CoinflowIcons.Budgets);
 
     companion object {
-        val keys: Set<NavKey> = emptySet()
+        val keys: Set<NavKey> = entries.mapTo(mutableSetOf()) { destination -> destination.key }
 
-        fun from(key: NavKey?): TopLevelDestination? = HOME
+        fun from(key: NavKey?): TopLevelDestination? = entries.firstOrNull { destination -> destination.key == key }
     }
 }
