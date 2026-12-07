@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
@@ -32,11 +32,11 @@ internal fun DateRow(
     val formattedDate = remember(date) { DateFormatter.format(date) }
     FormRow(
         icon = CoinflowIcons.Calendar,
-        label = stringResource(R.string.add_expense_date),
+        label = stringResource(R.string.expense_form_date),
         modifier = modifier.clickable(role = Role.Button, onClick = onClick),
     ) {
         Text(
-            text = if (isToday) stringResource(R.string.add_expense_date_today, formattedDate) else formattedDate,
+            text = if (isToday) stringResource(R.string.expense_form_date_today, formattedDate) else formattedDate,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
         )

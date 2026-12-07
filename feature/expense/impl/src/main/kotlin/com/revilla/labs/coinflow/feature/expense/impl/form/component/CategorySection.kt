@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -27,9 +27,9 @@ internal fun CategorySection(
     modifier: Modifier = Modifier,
 ) {
     val palette = CoinflowTheme.extendedColors.categories
-    FormSection(title = stringResource(R.string.add_expense_category), modifier = modifier) {
+    FormSection(title = stringResource(R.string.expense_form_category), modifier = modifier) {
         Category.entries.chunked(CATEGORY_COLUMNS).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(AddExpenseDimensions.ItemSpacing)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(ExpenseFormDimensions.ItemSpacing)) {
                 row.forEach { category ->
                     CategoryChip(
                         label = stringResource(category.labelRes),

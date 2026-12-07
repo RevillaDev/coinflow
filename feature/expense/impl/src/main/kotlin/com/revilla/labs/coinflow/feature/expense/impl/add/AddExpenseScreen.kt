@@ -1,7 +1,6 @@
 package com.revilla.labs.coinflow.feature.expense.impl.add
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -12,20 +11,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.PaymentMethod
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.AddExpenseDimensions
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.AddExpenseTopBar
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.AmountCard
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.CategorySection
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.DateRow
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.ExpenseDatePicker
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.NoteRow
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.PaymentMethodSection
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.SaveExpenseButton
+import com.revilla.labs.coinflow.feature.expense.impl.R
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseFormDimensions
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseFormFields
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseFormTopBar
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseDatePicker
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.SaveExpenseButton
 import java.time.LocalDate
 
 @Composable
@@ -40,45 +37,33 @@ fun AddExpenseScreen(
             .background(MaterialTheme.colorScheme.background)
             .systemBarsPadding()
             .imePadding()
-            .padding(horizontal = AddExpenseDimensions.ScreenPadding),
+            .padding(horizontal = ExpenseFormDimensions.ScreenPadding),
     ) {
-        AddExpenseTopBar(
+        ExpenseFormTopBar(
+            title = stringResource(R.string.add_expense_title),
             onBack = { onAction(AddExpenseAction.BackClicked) },
             modifier = Modifier.padding(top = 16.dp),
         )
-        Column(
+        ExpenseFormFields(
+            amount = uiState.amount,
+            amountErrorRes = uiState.amountErrorRes,
+            category = uiState.category,
+            paymentMethod = uiState.paymentMethod,
+            date = uiState.date,
+            isDateToday = uiState.isDateToday,
+            note = uiState.note,
+            onAmountChange = { amount -> onAction(AddExpenseAction.AmountChanged(amount)) },
+            onCategorySelected = { category -> onAction(AddExpenseAction.CategorySelected(category)) },
+            onPaymentMethodSelected = { paymentMethod -> onAction(AddExpenseAction.PaymentMethodSelected(paymentMethod)) },
+            onDateClick = { onAction(AddExpenseAction.DateClicked) },
+            onNoteChange = { note -> onAction(AddExpenseAction.NoteChanged(note)) },
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .padding(vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(AddExpenseDimensions.SectionSpacing),
-        ) {
-            AmountCard(
-                amount = uiState.amount,
-                errorRes = uiState.amountErrorRes,
-                onAmountChange = { amount -> onAction(AddExpenseAction.AmountChanged(amount)) },
-            )
-            CategorySection(
-                selected = uiState.category,
-                onCategorySelected = { category -> onAction(AddExpenseAction.CategorySelected(category)) },
-            )
-            PaymentMethodSection(
-                selected = uiState.paymentMethod,
-                onPaymentMethodSelected = { paymentMethod ->
-                    onAction(AddExpenseAction.PaymentMethodSelected(paymentMethod))
-                },
-            )
-            DateRow(
-                date = uiState.date,
-                isToday = uiState.isDateToday,
-                onClick = { onAction(AddExpenseAction.DateClicked) },
-            )
-            NoteRow(
-                note = uiState.note,
-                onNoteChange = { note -> onAction(AddExpenseAction.NoteChanged(note)) },
-            )
-        }
+        )
         SaveExpenseButton(
+            label = stringResource(R.string.add_expense_save),
             enabled = uiState.isSaveEnabled,
             onClick = { onAction(AddExpenseAction.SaveClicked) },
             modifier = Modifier.padding(bottom = 24.dp),

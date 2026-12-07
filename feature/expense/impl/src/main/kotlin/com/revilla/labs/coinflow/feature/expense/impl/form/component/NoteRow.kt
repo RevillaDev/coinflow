@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,7 +27,7 @@ internal fun NoteRow(
     onNoteChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val noteLabel = stringResource(R.string.add_expense_note)
+    val noteLabel = stringResource(R.string.expense_form_note)
     FormRow(icon = CoinflowIcons.Note, label = noteLabel, modifier = modifier) {
         BasicTextField(
             value = note,
@@ -45,7 +45,7 @@ internal fun NoteRow(
             decorationBox = { field ->
                 if (note.isEmpty()) {
                     Text(
-                        text = stringResource(R.string.add_expense_note_placeholder),
+                        text = stringResource(R.string.expense_form_note_placeholder),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

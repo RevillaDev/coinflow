@@ -1,16 +1,24 @@
 <resources>
     <string name="add_expense_title">Nuevo gasto</string>
-    <string name="add_expense_back">Volver</string>
-    <string name="add_expense_amount">Monto</string>
-    <string name="add_expense_category">Categoría</string>
-    <string name="add_expense_payment_method">Método de pago</string>
-    <string name="add_expense_date">Fecha</string>
-    <string name="add_expense_date_today">Hoy, %1$s</string>
-    <string name="add_expense_note">Nota</string>
-    <string name="add_expense_note_placeholder">Ej. almuerzo con el equipo</string>
+    <string name="expense_form_back">Volver</string>
+    <string name="expense_form_amount">Monto</string>
+    <string name="expense_form_category">Categoría</string>
+    <string name="expense_form_payment_method">Método de pago</string>
+    <string name="expense_form_date">Fecha</string>
+    <string name="expense_form_date_today">Hoy, %1$s</string>
+    <string name="expense_form_note">Nota</string>
+    <string name="expense_form_note_placeholder">Ej. almuerzo con el equipo</string>
     <string name="add_expense_save">Guardar gasto</string>
-    <string name="add_expense_date_picker_confirm">Aceptar</string>
-    <string name="add_expense_date_picker_cancel">Cancelar</string>
-    <string name="add_expense_error_amount_zero">Ingresa un monto mayor a cero</string>
-    <string name="add_expense_error_saving">No se pudo guardar el gasto. Inténtalo de nuevo.</string>
+    <string name="expense_form_date_picker_confirm">Aceptar</string>
+    <string name="expense_form_date_picker_cancel">Cancelar</string>
+    <string name="expense_form_error_amount_zero">Ingresa un monto mayor a cero</string>
+    <string name="expense_form_error_saving">No se pudo guardar el gasto. Inténtalo de nuevo.</string>
+    <string name="edit_expense_title">Editar gasto</string>
+    <string name="edit_expense_save">Guardar cambios</string>
+    <string name="edit_expense_delete">Eliminar gasto</string>
+    <string name="edit_expense_delete_title">¿Eliminar este gasto?</string>
+    <string name="edit_expense_delete_message">Se borrará de tus movimientos y totales. No se puede deshacer.</string>
+    <string name="edit_expense_delete_confirm">Eliminar</string>
+    <string name="edit_expense_delete_cancel">Cancelar</string>
+    <string name="edit_expense_error_deleting">No se pudo eliminar el gasto. Inténtalo de nuevo.</string>
 </resources>

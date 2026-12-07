@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

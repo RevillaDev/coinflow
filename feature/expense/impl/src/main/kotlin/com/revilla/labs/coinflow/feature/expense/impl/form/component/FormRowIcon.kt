@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -19,7 +19,7 @@ internal fun FormRowIcon(icon: ImageVector, modifier: Modifier = Modifier) {
         imageVector = icon,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.size(AddExpenseDimensions.IconSize),
+        modifier = modifier.size(ExpenseFormDimensions.IconSize),
     )
 }
 

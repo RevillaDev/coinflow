@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -45,7 +45,7 @@ internal fun AmountCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = CoinflowTheme.extendedColors.summaryCard
-    val amountLabel = stringResource(R.string.add_expense_amount)
+    val amountLabel = stringResource(R.string.expense_form_amount)
     val amountStyle = MaterialTheme.typography.displaySmall.copy(fontSize = AmountFontSize)
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -108,7 +108,7 @@ private fun AmountCardErrorPreview() {
         Surface(color = MaterialTheme.colorScheme.background) {
             AmountCard(
                 amount = "0",
-                errorRes = R.string.add_expense_error_amount_zero,
+                errorRes = R.string.expense_form_error_amount_zero,
                 onAmountChange = {},
                 modifier = Modifier.padding(16.dp),
             )

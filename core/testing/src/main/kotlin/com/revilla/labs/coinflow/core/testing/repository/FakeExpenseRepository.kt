@@ -59,6 +59,7 @@ class FakeExpenseRepository : ExpenseRepository {
     }
 
     override suspend fun deleteExpense(id: Long) {
+        writeFailure?.let { failure -> throw failure }
         expenses.update { stored -> stored.filterNot { expense -> expense.id == id } }
     }
 

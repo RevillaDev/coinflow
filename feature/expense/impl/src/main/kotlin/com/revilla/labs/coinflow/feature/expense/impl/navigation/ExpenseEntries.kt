@@ -10,10 +10,15 @@ import androidx.navigation3.runtime.NavKey
 import com.revilla.labs.coinflow.core.navigation.Navigator
 import com.revilla.labs.coinflow.core.ui.event.ObserveEvents
 import com.revilla.labs.coinflow.feature.expense.api.AddExpenseKey
+import com.revilla.labs.coinflow.feature.expense.api.EditExpenseKey
 import com.revilla.labs.coinflow.feature.expense.impl.add.AddExpenseEvent
 import com.revilla.labs.coinflow.feature.expense.impl.add.AddExpenseScreen
 import com.revilla.labs.coinflow.feature.expense.impl.add.AddExpenseUiState
 import com.revilla.labs.coinflow.feature.expense.impl.add.AddExpenseViewModel
+import com.revilla.labs.coinflow.feature.expense.impl.edit.EditExpenseEvent
+import com.revilla.labs.coinflow.feature.expense.impl.edit.EditExpenseScreen
+import com.revilla.labs.coinflow.feature.expense.impl.edit.EditExpenseUiState
+import com.revilla.labs.coinflow.feature.expense.impl.edit.EditExpenseViewModel
 
 fun EntryProviderScope<NavKey>.expenseEntries(navigator: Navigator) {
     entry<AddExpenseKey> {
@@ -27,5 +32,19 @@ fun EntryProviderScope<NavKey>.expenseEntries(navigator: Navigator) {
             }
         }
         AddExpenseScreen(uiState = uiState, onAction = viewModel::onAction)
+    }
+    entry<EditExpenseKey> { key ->
+        val viewModel = hiltViewModel<EditExpenseViewModel, EditExpenseViewModel.Factory>(
+            creationCallback = { factory -> factory.create(key.expenseId) },
+        )
+        val uiState by viewModel.uiState.observeAsState(EditExpenseUiState())
+        val context = LocalContext.current
+        ObserveEvents(viewModel.events) { event ->
+            when (event) {
+                EditExpenseEvent.NavigateBack -> navigator.goBack()
+                is EditExpenseEvent.ShowError -> Toast.makeText(context, event.messageRes, Toast.LENGTH_SHORT).show()
+            }
+        }
+        EditExpenseScreen(uiState = uiState, onAction = viewModel::onAction)
     }
 }

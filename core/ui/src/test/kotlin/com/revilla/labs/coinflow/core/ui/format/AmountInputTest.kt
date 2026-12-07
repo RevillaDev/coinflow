@@ -75,4 +75,15 @@ class AmountInputTest {
     fun `an empty amount has no value`() {
         assertNull(AmountInput.toMoney(""))
     }
+
+    @Test
+    fun `a stored amount becomes editable text without thousands separators`() {
+        assertEquals("2184.50", AmountInput.fromMoney(Money(218_450)))
+    }
+
+    @Test
+    fun `a stored amount always shows two decimals`() {
+        assertEquals("35.00", AmountInput.fromMoney(Money(3_500)))
+        assertEquals("0.05", AmountInput.fromMoney(Money(5)))
+    }
 }
