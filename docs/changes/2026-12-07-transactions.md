@@ -59,7 +59,8 @@ Suggested commit: `test(transactions): add failing tests for the transactions vi
 
 ### Implementation (green)
 
-- Pending.
+- `query` and `selectedCategory` are `MutableStateFlow`s; their combination is `flatMapLatest`-ed into `ObserveTransactionsUseCase` and mapped to `TransactionsUiState` (with today's date from the `Clock`), then `asLiveData()`.
+- `TransactionClicked` sends `NavigateToEditExpense` through the buffered channel.
 
 Suggested commit: `feat(transactions): search and filter the history from the view model`
 
