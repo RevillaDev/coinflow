@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.placeholder
+package com.revilla.labs.coinflow.feature.statistics.impl.navigation
 
 import com.revilla.labs.coinflow.core.navigation.EntryBuilder
 import dagger.Module
@@ -9,9 +9,9 @@ import dagger.multibindings.IntoSet
 
 @Module
 @InstallIn(SingletonComponent::class)
-object PlaceholderNavigationModule {
+object StatisticsNavigationModule {
 
     @Provides
     @IntoSet
-    fun providePlaceholderEntryBuilder(): EntryBuilder = { _ -> placeholderEntries() }
+    fun provideStatisticsEntryBuilder(): EntryBuilder = { _ -> statisticsEntries() }
 }

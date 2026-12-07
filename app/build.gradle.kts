@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":feature:transactions:api"))
     implementation(project(":feature:transactions:impl"))
     implementation(project(":feature:statistics:api"))
+    implementation(project(":feature:statistics:impl"))
     implementation(project(":feature:budgets:api"))
     implementation(project(":feature:budgets:impl"))
 

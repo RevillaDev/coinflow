@@ -1,7 +1,7 @@
 # Statistics
 
 - Date: 2026-12-07
-- Status: In progress
+- Status: Done
 - Branch: `feature/statistics`
 - Modules: `:core:model`, `:feature:home:impl`, `:feature:statistics:impl`, `:app`
 - Related ADRs: 0001, 0006, 0010
@@ -98,10 +98,15 @@ Suggested commit: `test(statistics): add failing tests for the statistics screen
 
 ### Implementation (green)
 
-- Pending.
+- `StatisticsScreen` shows a progress indicator while loading, then a scrolling column with room for the liquid bottom bar; the comparison card only appears with a comparison.
+- `statistics/component/`, one composable per file with light and dark previews: `PeriodSelector` (wraps `AnimatedSegmentedControl`), `DonutChart` (`Canvas` arcs in chart colors with a small gap, a grey ring when there is nothing, total in the middle, content description), `ShareLegendRow`, `CategoryDonutCard`, `MonthBar`, `MonthlyTrendCard` (bars scaled to the highest month, current month in primary, past months at 35 % alpha, content description), `MonthComparisonCard`; shared values in `StatisticsDimensions`, month names and whole soles in `StatisticsLabels.kt`.
+- `CoinflowIcons.Trend` for the comparison card.
+- `statisticsEntries()` and `StatisticsNavigationModule` (`@IntoSet`); Statistics navigates nowhere, so its entry builder ignores the `Navigator`.
+- `:app` depends on `:feature:statistics:impl`; the `placeholder` package and the `placeholder_coming_soon` string are deleted. `CoinflowAppTest` uses a stand-in for Statistics too. `docs/navigation.md` now describes the one-entry-per-key rule without placeholders.
 
 Suggested commit: `feat(statistics): chart spending by category and by month`
 
 ## Docs updated
 
 - [x] roadmap
+- [x] navigation

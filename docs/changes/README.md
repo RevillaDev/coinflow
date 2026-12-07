@@ -26,4 +26,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-07 | [Transactions](2026-12-07-transactions.md) | Done |
 | 2026-12-07 | [Edit expense](2026-12-07-edit-expense.md) | Done |
 | 2026-12-07 | [Budgets](2026-12-07-budgets.md) | Done |
-| 2026-12-07 | [Statistics](2026-12-07-statistics.md) | In progress |
+| 2026-12-07 | [Statistics](2026-12-07-statistics.md) | Done |

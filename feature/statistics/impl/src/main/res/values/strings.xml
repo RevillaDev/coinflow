@@ -1,0 +1,20 @@
+<resources>
+    <string name="statistics_title">Estadísticas</string>
+    <string name="statistics_period_week">Semana</string>
+    <string name="statistics_period_month">Mes</string>
+    <string name="statistics_period_year">Año</string>
+    <string name="statistics_by_category">Gasto por categoría</string>
+    <string name="statistics_total">Total</string>
+    <string name="statistics_share">%1$d%%</string>
+    <string name="statistics_donut_description">Gráfico de dona: %1$s</string>
+    <string name="statistics_donut_item">%1$s %2$d%%</string>
+    <string name="statistics_empty">Aún no hay gastos en este periodo</string>
+    <string name="statistics_last_six_months">Últimos 6 meses</string>
+    <string name="statistics_average">Promedio %1$s</string>
+    <string name="statistics_trend_description">Gasto mensual: %1$s</string>
+    <string name="statistics_trend_item">%1$s %2$s</string>
+    <string name="statistics_comparison_less">%1$d%% menos que en %2$s.</string>
+    <string name="statistics_comparison_more">%1$d%% más que en %2$s.</string>
+    <string name="statistics_comparison_same">Igual que en %1$s.</string>
+    <string name="statistics_top_category">%1$s es tu mayor gasto este mes.</string>
+</resources>
