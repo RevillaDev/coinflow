@@ -12,20 +12,22 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.PaymentMethod
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.AddExpenseDimensions
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.AddExpenseTopBar
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.AmountCard
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.CategorySection
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.DateRow
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.ExpenseDatePicker
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.NoteRow
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.PaymentMethodSection
-import com.revilla.labs.coinflow.feature.expense.impl.add.component.SaveExpenseButton
+import com.revilla.labs.coinflow.feature.expense.impl.R
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseFormDimensions
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseFormTopBar
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.AmountCard
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.CategorySection
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.DateRow
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.ExpenseDatePicker
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.NoteRow
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.PaymentMethodSection
+import com.revilla.labs.coinflow.feature.expense.impl.form.component.SaveExpenseButton
 import java.time.LocalDate
 
 @Composable
@@ -40,9 +42,10 @@ fun AddExpenseScreen(
             .background(MaterialTheme.colorScheme.background)
             .systemBarsPadding()
             .imePadding()
-            .padding(horizontal = AddExpenseDimensions.ScreenPadding),
+            .padding(horizontal = ExpenseFormDimensions.ScreenPadding),
     ) {
-        AddExpenseTopBar(
+        ExpenseFormTopBar(
+            title = stringResource(R.string.add_expense_title),
             onBack = { onAction(AddExpenseAction.BackClicked) },
             modifier = Modifier.padding(top = 16.dp),
         )
@@ -51,7 +54,7 @@ fun AddExpenseScreen(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .padding(vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(AddExpenseDimensions.SectionSpacing),
+            verticalArrangement = Arrangement.spacedBy(ExpenseFormDimensions.SectionSpacing),
         ) {
             AmountCard(
                 amount = uiState.amount,
@@ -79,6 +82,7 @@ fun AddExpenseScreen(
             )
         }
         SaveExpenseButton(
+            label = stringResource(R.string.add_expense_save),
             enabled = uiState.isSaveEnabled,
             onClick = { onAction(AddExpenseAction.SaveClicked) },
             modifier = Modifier.padding(bottom = 24.dp),

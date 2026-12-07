@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -26,7 +26,7 @@ import com.revilla.labs.coinflow.feature.expense.impl.R
 private val BackButtonShape = RoundedCornerShape(14.dp)
 
 @Composable
-internal fun AddExpenseTopBar(onBack: () -> Unit, modifier: Modifier = Modifier) {
+internal fun ExpenseFormTopBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -34,34 +34,34 @@ internal fun AddExpenseTopBar(onBack: () -> Unit, modifier: Modifier = Modifier)
         IconButton(
             onClick = onBack,
             modifier = Modifier
-                .size(AddExpenseDimensions.TopBarHeight)
+                .size(ExpenseFormDimensions.TopBarHeight)
                 .clip(BackButtonShape)
                 .background(MaterialTheme.colorScheme.surface),
         ) {
             Icon(
                 imageVector = CoinflowIcons.Back,
-                contentDescription = stringResource(R.string.add_expense_back),
+                contentDescription = stringResource(R.string.expense_form_back),
                 tint = MaterialTheme.colorScheme.onSurface,
             )
         }
         Text(
-            text = stringResource(R.string.add_expense_title),
+            text = title,
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .weight(1f)
-                .padding(end = AddExpenseDimensions.TopBarHeight),
+                .padding(end = ExpenseFormDimensions.TopBarHeight),
         )
     }
 }
 
 @PreviewLightDark
 @Composable
-private fun AddExpenseTopBarPreview() {
+private fun ExpenseFormTopBarPreview() {
     CoinflowTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
-            AddExpenseTopBar(onBack = {}, modifier = Modifier.padding(16.dp))
+            ExpenseFormTopBar(title = "Nuevo gasto", onBack = {}, modifier = Modifier.padding(16.dp))
         }
     }
 }

@@ -62,7 +62,7 @@ class AddExpenseViewModel @Inject constructor(
         if (form.isSaving) return
         val amount = AmountInput.toMoney(form.amount)
         if (amount == null || amount <= Money.ZERO) {
-            updateState { copy(amountErrorRes = R.string.add_expense_error_amount_zero) }
+            updateState { copy(amountErrorRes = R.string.expense_form_error_amount_zero) }
             return
         }
         updateState { copy(isSaving = true) }
@@ -86,7 +86,7 @@ class AddExpenseViewModel @Inject constructor(
             throw cancellation
         } catch (failure: Exception) {
             updateState { copy(isSaving = false) }
-            _events.send(AddExpenseEvent.ShowError(R.string.add_expense_error_saving))
+            _events.send(AddExpenseEvent.ShowError(R.string.expense_form_error_saving))
         }
     }
 

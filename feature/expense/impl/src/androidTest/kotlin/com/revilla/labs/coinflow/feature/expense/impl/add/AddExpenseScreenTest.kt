@@ -46,7 +46,7 @@ class AddExpenseScreenTest {
 
     @Test
     fun anAmountErrorIsShown() {
-        show(emptyForm.copy(amount = "0", amountErrorRes = R.string.add_expense_error_amount_zero))
+        show(emptyForm.copy(amount = "0", amountErrorRes = R.string.expense_form_error_amount_zero))
 
         composeRule.onNodeWithText("Ingresa un monto mayor a cero").assertIsDisplayed()
     }

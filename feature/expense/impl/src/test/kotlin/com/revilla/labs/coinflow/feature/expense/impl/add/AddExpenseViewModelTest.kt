@@ -143,7 +143,7 @@ class AddExpenseViewModelTest {
 
         viewModel.onAction(AddExpenseAction.SaveClicked)
 
-        assertEquals(R.string.add_expense_error_amount_zero, uiState.amountErrorRes)
+        assertEquals(R.string.expense_form_error_amount_zero, uiState.amountErrorRes)
         assertTrue(expenseRepository.savedExpenses.isEmpty())
     }
 
@@ -156,7 +156,7 @@ class AddExpenseViewModelTest {
 
         viewModel.onAction(AddExpenseAction.AmountChanged("5"))
 
-        assertEquals(R.string.add_expense_error_amount_zero, errorBeforeTyping)
+        assertEquals(R.string.expense_form_error_amount_zero, errorBeforeTyping)
         assertNull(uiState.amountErrorRes)
     }
 
@@ -169,7 +169,7 @@ class AddExpenseViewModelTest {
 
         viewModel.onAction(AddExpenseAction.SaveClicked)
 
-        assertEquals(listOf(AddExpenseEvent.ShowError(R.string.add_expense_error_saving)), events)
+        assertEquals(listOf(AddExpenseEvent.ShowError(R.string.expense_form_error_saving)), events)
         assertFalse(uiState.isSaving)
         assertTrue(uiState.isSaveEnabled)
     }

@@ -43,8 +43,8 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 |---|---|---|---|---|
 | 4.1 | `feature/add-expense` | Amount, category, payment method, date, note, save | Every other screen needs data | ✅ |
 | 4.2 | `feature/home` | Month summary, budget progress, category breakdown, latest transactions, month picker | Main screen | ✅ |
-| 4.3 | `feature/transactions` | Search, category filters, list grouped by day with daily totals | History | 🔄 |
-| 4.4 | `feature/edit-expense` | Edit and delete from history | Completes expense CRUD | ⬜ |
+| 4.3 | `feature/transactions` | Search, category filters, list grouped by day with daily totals | History | ✅ |
+| 4.4 | `feature/edit-expense` | Edit and delete from history | Completes expense CRUD | 🔄 |
 | 4.5 | `feature/budgets` | Monthly total and per-category budgets, status chips, create/edit budget | Uses expense totals | ⬜ |
 | 4.6 | `feature/statistics` | Period selector, category donut, 6-month trend, month-over-month insight | Needs historical data | ⬜ |
 

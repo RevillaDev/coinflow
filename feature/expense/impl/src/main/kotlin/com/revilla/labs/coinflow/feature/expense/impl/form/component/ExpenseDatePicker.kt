@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -30,12 +30,12 @@ internal fun ExpenseDatePicker(
         modifier = modifier,
         confirmButton = {
             TextButton(onClick = { state.selectedDateMillis?.let { millis -> onDateSelected(millis.toUtcDate()) } }) {
-                Text(stringResource(R.string.add_expense_date_picker_confirm))
+                Text(stringResource(R.string.expense_form_date_picker_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.add_expense_date_picker_cancel))
+                Text(stringResource(R.string.expense_form_date_picker_cancel))
             }
         },
     ) {

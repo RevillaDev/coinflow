@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +21,7 @@ internal fun PaymentMethodSection(
     onPaymentMethodSelected: (PaymentMethod) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FormSection(title = stringResource(R.string.add_expense_payment_method), modifier = modifier) {
+    FormSection(title = stringResource(R.string.expense_form_payment_method), modifier = modifier) {
         AnimatedSegmentedControl(
             options = PaymentMethod.entries.map { paymentMethod ->
                 SegmentedOption(paymentMethod, stringResource(paymentMethod.labelRes))

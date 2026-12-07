@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.expense.impl.add.component
+package com.revilla.labs.coinflow.feature.expense.impl.form.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +18,7 @@ internal fun FormSection(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AddExpenseDimensions.ItemSpacing)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(ExpenseFormDimensions.ItemSpacing)) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall,
