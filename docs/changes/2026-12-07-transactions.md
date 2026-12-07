@@ -34,7 +34,8 @@ Suggested commit: `test(transactions): add failing tests for the transaction his
 
 ### Implementation (green)
 
-- Pending.
+- Maps `observeAllExpenses()` (newest first): filters by category and search, then `groupBy` date, which keeps that order for days and for the expenses inside each day.
+- Search text and notes are compared after `normalizedForSearch()` (`SearchText.kt`): trimmed, decomposed with `Normalizer` NFD, combining marks removed, lower case.
 
 Suggested commit: `feat(transactions): group, search and filter the expense history`
 
