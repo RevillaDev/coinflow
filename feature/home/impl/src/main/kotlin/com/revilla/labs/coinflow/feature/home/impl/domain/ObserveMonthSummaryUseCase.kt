@@ -4,6 +4,7 @@ import com.revilla.labs.coinflow.core.domain.repository.BudgetRepository
 import com.revilla.labs.coinflow.core.domain.repository.ExpenseRepository
 import com.revilla.labs.coinflow.core.model.Budget
 import com.revilla.labs.coinflow.core.model.BudgetScope
+import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Expense
 import com.revilla.labs.coinflow.core.model.Money
 import com.revilla.labs.coinflow.core.model.sum

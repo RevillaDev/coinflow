@@ -1,9 +1,9 @@
 package com.revilla.labs.coinflow.feature.home.impl.home
 
 import com.revilla.labs.coinflow.core.model.BudgetStatus
+import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Expense
 import com.revilla.labs.coinflow.core.model.Money
-import com.revilla.labs.coinflow.feature.home.impl.domain.CategoryShare
 import java.time.YearMonth
 
 data class HomeUiState(

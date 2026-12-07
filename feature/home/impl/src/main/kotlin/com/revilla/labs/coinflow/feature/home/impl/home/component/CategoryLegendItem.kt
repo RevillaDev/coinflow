@@ -18,11 +18,11 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
+import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Money
 import com.revilla.labs.coinflow.core.ui.presentation.colorsFor
 import com.revilla.labs.coinflow.core.ui.presentation.labelRes
 import com.revilla.labs.coinflow.feature.home.impl.R
-import com.revilla.labs.coinflow.feature.home.impl.domain.CategoryShare
 
 private val DotSize = 8.dp
 
