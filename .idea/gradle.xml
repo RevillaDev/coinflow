@@ -38,6 +38,7 @@
             <option value="$PROJECT_DIR$/feature/budgets/api" />
             <option value="$PROJECT_DIR$/feature/expense" />
             <option value="$PROJECT_DIR$/feature/expense/api" />
+            <option value="$PROJECT_DIR$/feature/expense/impl" />
             <option value="$PROJECT_DIR$/feature/home" />
             <option value="$PROJECT_DIR$/feature/home/api" />
             <option value="$PROJECT_DIR$/feature/statistics" />

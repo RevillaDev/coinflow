@@ -42,7 +42,31 @@ Suggested commit: `feat(core-ui): clean and read typed amounts`
 
 ## Cycle 2 — ViewModel
 
+New module `:feature:expense:impl` (`coinflow.android.feature`), shared later with Edit expense. Spanish strings in its `res/values/strings.xml`.
+
+| Type | Content |
+|---|---|
+| `AddExpenseUiState` | `amount` (cleaned text), `amountErrorRes`, `category`, `paymentMethod` (cash by default), `date`, `isDateToday`, `isDatePickerVisible`, `note`, `isSaving`; `isSaveEnabled` needs an amount, a category and no save in progress |
+| `AddExpenseAction` | `AmountChanged`, `CategorySelected`, `PaymentMethodSelected`, `DateClicked`, `DateSelected`, `DatePickerDismissed`, `NoteChanged`, `SaveClicked`, `BackClicked` |
+| `AddExpenseEvent` | `NavigateBack`, `ShowError(messageRes)` |
+
+"Today" comes from an injected `java.time.Clock` (provided by `:app` in cycle 3), so tests use `TestCalendar.clock`. A zero amount is a field error (`UiState`); a failed save is a one-off `ShowError` event. Future dates are ignored.
+
+Test support added to `:core:testing`: `TestCalendar.clock` and `FakeExpenseRepository.writeFailure`, which makes the next add or update throw.
+
+### Tests first (red)
+
+- [x] `AddExpenseViewModelTest` — empty form in cash dated today; typed amounts cleaned; save enabled only with amount and category; category and payment method selected; date picker opens; a past date closes it and is shown; a future date is ignored; dismissing closes it; a valid save stores the expense with a trimmed note and navigates back; a zero amount shows a field error and stores nothing; typing clears the error; a failed save shows an error and allows a retry; back navigates back
+
+Events are collected into a list from `backgroundScope`, so a missing event fails an assertion instead of hanging the test. The stub ignores every action and starts with the default state. Tests that check a change back (dismiss, clearing the error) also assert the state before it, so none passes by accident. Expected red: 13 JVM tests fail on assertions.
+
+Suggested commit: `test(add-expense): add failing tests for the add expense view model`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(add-expense): fill and save the new expense form`
 
 ## Cycle 3 — Screen
 
