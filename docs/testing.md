@@ -32,6 +32,7 @@ Claude never runs `git commit`. At each checkpoint it stops, shows the test outp
 - Test data builders from `:core:testing` (`anExpense(amount = 3_590)`, `aBudget(limit = 150_000)`) keep tests short and intention-revealing; amounts are minor units and dates default to `TestCalendar.today` / `TestCalendar.currentMonth`.
 - `MainDispatcherRule` replaces `Dispatchers.Main` with an `UnconfinedTestDispatcher`; pass a `StandardTestDispatcher` when a test must control timing.
 - A test only needs `testImplementation(project(":core:testing"))`: it brings JUnit, `kotlinx-coroutines-test` and `:core:model`. Feature modules get it from `coinflow.android.feature`.
+- A ViewModel that builds its state with `asLiveData()` touches `Dispatchers.Main` when it is created, so create it in `@Before` (after `MainDispatcherRule` has replaced `Dispatchers.Main`), never in a field initializer, and observe `uiState` with `observeForever` while the test runs.
 - One behaviour per test. Given / when / then separated by blank lines, no comments.
 - JVM test names are backtick sentences; instrumented test names are camelCase.
 

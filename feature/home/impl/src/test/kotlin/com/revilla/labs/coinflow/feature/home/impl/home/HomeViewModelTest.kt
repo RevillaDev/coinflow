@@ -42,11 +42,8 @@ class HomeViewModelTest {
 
     private val expenseRepository = FakeExpenseRepository()
     private val budgetRepository = FakeBudgetRepository()
-    private val viewModel = HomeViewModel(
-        ObserveMonthSummaryUseCase(expenseRepository, budgetRepository, TestCalendar.clock),
-        TestCalendar.clock,
-    )
     private val stateObserver = Observer<HomeUiState> { }
+    private lateinit var viewModel: HomeViewModel
 
     private val december = YearMonth.of(2026, 12)
     private val november = YearMonth.of(2026, 11)
@@ -55,7 +52,11 @@ class HomeViewModelTest {
         get() = viewModel.uiState.value!!
 
     @Before
-    fun observeState() {
+    fun createViewModelAndObserveState() {
+        viewModel = HomeViewModel(
+            ObserveMonthSummaryUseCase(expenseRepository, budgetRepository, TestCalendar.clock),
+            TestCalendar.clock,
+        )
         viewModel.uiState.observeForever(stateObserver)
     }
 
