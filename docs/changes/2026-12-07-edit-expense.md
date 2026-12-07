@@ -90,7 +90,25 @@ Suggested commit: `feat(edit-expense): load, save and delete an expense from the
 
 ## Cycle 3 — Screen
 
+`EditExpenseScreen(uiState, onAction, modifier)`: the shared form under the title "Editar gasto", with "Guardar cambios" and an outlined "Eliminar gasto" button at the bottom. While the expense loads only the top bar and a progress indicator show. While `isDeleteConfirmationVisible`, an alert asks "¿Eliminar este gasto?" with "Eliminar" and "Cancelar".
+
+To avoid repeating the form in both screens, the fields (amount card, category, payment method, date and note) become one `ExpenseFormFields` composable in `form/component/`, used by Add expense and Edit expense; `AddExpenseScreenTest` keeps checking Add expense.
+
+Wiring (green): `EditExpenseKey` entry with `hiltViewModel<EditExpenseViewModel, EditExpenseViewModel.Factory>(creationCallback = { factory -> factory.create(key.expenseId) })`, `ShowError` as a toast, and the `EditExpenseKey` placeholder removed.
+
+### Tests first (red)
+
+- [x] `EditExpenseScreenTest` (UI) — the stored expense under its title; typing an amount; tapping save; tapping delete; confirming the deletion; cancelling it; the form hidden while loading; tapping back
+
+The stub draws an empty `Box`. Expected red: 8 UI tests fail on assertions.
+
+Suggested commit: `test(edit-expense): add failing tests for the edit expense screen`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(edit-expense): edit and delete an expense from home and transactions`
 
 ## Docs updated
 
