@@ -94,6 +94,7 @@ Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are download
 |---|---|
 | `LiquidBottomBar` | Stateless overlay: draw it as the last child of a full-screen `Box`; scrollable content adds `LiquidBottomBarDefaults.ContentBottomPadding`. Floating bar: 16 dp from edges, 68 dp tall, 26 dp corners, shadow. Two icon tabs on each side (Home, Transactions · Statistics, Budgets) and a central 64 dp FAB. Active tab: gradient tile 52×44 dp with white icon, pop-in spring. |
 | Liquid quick-action menu | FAB tap reveals bubbles in an arc — 1.0: New expense and Budget; Recurring expense after 1.0 (ADR-0011) — with a gooey/metaball effect, staggered 70 ms, overshoot spring; labels above each bubble; scrim behind. The FAB icon rotates 135° from + to ×. Tapping the scrim or × closes it in reverse order. |
+| `SelectablePill` | Rounded single-select chip: navy with cyan text when selected, surface with an outline otherwise, colors animated in 250 ms. Used for the Transactions category filter and the budget scope. |
 | `AnimatedSegmentedControl` | Track with a sliding pill (spring with slight bounce, ~420 ms) and label color cross-fade (250 ms). Used for payment method and statistics period. |
 | Category selector | 3×2 grid of cards; selected card scales to 1.03 with a primary border and an icon pop. |
 | Summary card | Navy (light) / elevated (dark) card with amount, budget progress (cyan) and remaining amount. |
