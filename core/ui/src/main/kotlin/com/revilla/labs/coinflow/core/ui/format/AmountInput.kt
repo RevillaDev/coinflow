@@ -36,7 +36,12 @@ object AmountInput {
         return Money(soles * MINOR_UNITS_PER_SOL + cents)
     }
 
-    fun fromMoney(amount: Money): String = ""
+    fun fromMoney(amount: Money): String {
+        require(amount >= Money.ZERO) { "Only non-negative amounts can be edited, was ${amount.minorUnits}" }
+        val soles = amount.minorUnits / MINOR_UNITS_PER_SOL
+        val cents = (amount.minorUnits % MINOR_UNITS_PER_SOL).toString().padStart(MAX_DECIMAL_DIGITS, '0')
+        return "$soles$DECIMAL_POINT$cents"
+    }
 
     private fun Char.isAsciiDigit(): Boolean = this in '0'..'9'
 }

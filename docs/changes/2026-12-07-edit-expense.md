@@ -79,7 +79,12 @@ Suggested commit: `test(edit-expense): add failing tests for the edit expense vi
 
 ### Implementation (green)
 
-- Pending.
+- `init` reads the expense once with `observeExpense(id).first()`; `null` sends `NavigateBack`, otherwise the form is filled (amount through `AmountInput.fromMoney`) and `isLoading` turns off.
+- Form Actions behave like Add expense: cleaned amounts, future dates ignored, zero amounts as a field error.
+- Save and delete share `runReportingFailure`: on success `NavigateBack`, on any failure but cancellation `ShowError` (saving re-enables the button).
+- `AmountInput.fromMoney` splits minor units into soles and two-digit cents and refuses negative amounts.
+
+Known duplication: the form handling (amount, category, payment method, date, note, validation) is the same in `AddExpenseViewModel` and `EditExpenseViewModel`. It can move to a shared form state later if a third form appears.
 
 Suggested commit: `feat(edit-expense): load, save and delete an expense from the edit form`
 
