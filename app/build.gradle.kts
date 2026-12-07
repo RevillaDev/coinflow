@@ -35,6 +35,7 @@ dependencies {
     implementation(project(":feature:transactions:impl"))
     implementation(project(":feature:statistics:api"))
     implementation(project(":feature:budgets:api"))
+    implementation(project(":feature:budgets:impl"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

@@ -1,4 +1,4 @@
-package com.revilla.labs.coinflow.feature.transactions.impl.transactions.component
+package com.revilla.labs.coinflow.core.designsystem.component
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -27,7 +27,7 @@ private val ChipHeight = 38.dp
 private const val COLOR_DURATION_MILLIS = 250
 
 @Composable
-internal fun CategoryFilterChip(
+fun SelectablePill(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -38,12 +38,12 @@ internal fun CategoryFilterChip(
     val background by animateColorAsState(
         targetValue = if (selected) summaryColors.container else colors.surface,
         animationSpec = tween(COLOR_DURATION_MILLIS),
-        label = "filterChipBackground",
+        label = "selectablePillBackground",
     )
     val content by animateColorAsState(
         targetValue = if (selected) summaryColors.accent else colors.onSurfaceVariant,
         animationSpec = tween(COLOR_DURATION_MILLIS),
-        label = "filterChipContent",
+        label = "selectablePillContent",
     )
     Box(
         modifier = modifier
@@ -61,10 +61,10 @@ internal fun CategoryFilterChip(
 
 @PreviewLightDark
 @Composable
-private fun CategoryFilterChipPreview() {
+private fun SelectablePillPreview() {
     CoinflowTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
-            CategoryFilterChip(label = "Comida", selected = true, onClick = {}, modifier = Modifier.padding(16.dp))
+            SelectablePill(label = "Comida", selected = true, onClick = {}, modifier = Modifier.padding(16.dp))
         }
     }
 }

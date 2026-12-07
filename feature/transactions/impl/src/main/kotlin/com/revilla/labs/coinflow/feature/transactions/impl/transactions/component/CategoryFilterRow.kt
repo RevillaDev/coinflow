@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.revilla.labs.coinflow.core.designsystem.component.SelectablePill
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.ui.presentation.labelRes
@@ -35,13 +36,13 @@ internal fun CategoryFilterRow(
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        CategoryFilterChip(
+        SelectablePill(
             label = stringResource(R.string.transactions_all_categories),
             selected = selected == null,
             onClick = { onCategorySelected(null) },
         )
         Category.entries.forEach { category ->
-            CategoryFilterChip(
+            SelectablePill(
                 label = stringResource(category.labelRes),
                 selected = category == selected,
                 onClick = { onCategorySelected(category) },

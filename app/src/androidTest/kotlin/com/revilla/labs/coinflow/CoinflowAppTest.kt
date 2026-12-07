@@ -11,6 +11,8 @@ import androidx.compose.ui.test.performClick
 import androidx.test.espresso.Espresso
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.navigation.EntryBuilder
+import com.revilla.labs.coinflow.feature.budgets.api.AddBudgetKey
+import com.revilla.labs.coinflow.feature.budgets.api.BudgetsKey
 import com.revilla.labs.coinflow.feature.expense.api.AddExpenseKey
 import com.revilla.labs.coinflow.feature.home.api.HomeKey
 import com.revilla.labs.coinflow.feature.transactions.api.TransactionsKey
@@ -27,13 +29,24 @@ class CoinflowAppTest {
     private val placeholders: EntryBuilder = { _ -> placeholderEntries() }
     private val homeStandIn: EntryBuilder = { _ -> entry<HomeKey> { Text(HOME) } }
     private val transactionsStandIn: EntryBuilder = { _ -> entry<TransactionsKey> { Text(TRANSACTIONS) } }
+    private val budgetsStandIn: EntryBuilder = { _ -> entry<BudgetsKey> { Text(BUDGETS) } }
+    private val newBudgetStandIn: EntryBuilder = { _ -> entry<AddBudgetKey> { Text(NEW_BUDGET) } }
     private val newExpenseStandIn: EntryBuilder = { _ -> entry<AddExpenseKey> { Text(NEW_EXPENSE) } }
 
     @Before
     fun showApp() {
         composeRule.setContent {
             CoinflowTheme {
-                CoinflowApp(entryBuilders = setOf(placeholders, homeStandIn, transactionsStandIn, newExpenseStandIn))
+                CoinflowApp(
+                    entryBuilders = setOf(
+                        placeholders,
+                        homeStandIn,
+                        transactionsStandIn,
+                        budgetsStandIn,
+                        newBudgetStandIn,
+                        newExpenseStandIn,
+                    ),
+                )
             }
         }
     }
