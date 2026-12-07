@@ -71,7 +71,7 @@ Suggested commit: `test(statistics): add failing tests for the statistics view m
 
 ### Implementation (green)
 
-- Pending.
+- `period` is a `MutableStateFlow`; `flatMapLatest` switches `ObserveStatisticsUseCase` to the chosen period, the result maps to `StatisticsUiState` and is exposed with `asLiveData()`.
 
 Suggested commit: `feat(statistics): switch the statistics period from the view model`
 
