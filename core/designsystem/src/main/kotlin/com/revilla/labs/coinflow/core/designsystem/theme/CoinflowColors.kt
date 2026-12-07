@@ -15,6 +15,8 @@ private val Night = Color(0xFF222834)
 private val NightSurface = Color(0xFF2A3242)
 private val NightElevated = Color(0xFF353F54)
 private val Amber = Color(0xFFF2A93B)
+private val AmberDeep = Color(0xFFC2700A)
+private val CyanDeep = Color(0xFF168BBD)
 private val Red = Color(0xFFE5484D)
 
 internal val LightColorScheme = lightColorScheme(
@@ -77,12 +79,12 @@ internal val LightExtendedColors = CoinflowExtendedColors(
     onWarningContainer = Color(0xFF8A4304),
     errorContainer = Color(0xFFFDE3E2),
     onErrorContainer = Color(0xFFA11D17),
-    budgetNearLimit = Amber,
+    budgetNearLimit = AmberDeep,
     budgetOverLimit = Red,
     brandGradient = BrandGradient(start = GradientBlue, end = Indigo),
     categories = CategoryPalette(
-        food = CategoryColors(container = Color(0xFFFFEFD2), content = Color(0xFF8A5300), chart = Amber),
-        transport = CategoryColors(container = Color(0xFFD9F2FC), content = Color(0xFF0B6C93), chart = Cyan),
+        food = CategoryColors(container = Color(0xFFFFEFD2), content = Color(0xFF8A5300), chart = AmberDeep),
+        transport = CategoryColors(container = Color(0xFFD9F2FC), content = Color(0xFF0B6C93), chart = CyanDeep),
         utilities = CategoryColors(container = Color(0xFFE4E5FD), content = IndigoDeep, chart = Indigo),
         shopping = CategoryColors(container = Color(0xFFFFE2D6), content = Color(0xFFB23C12), chart = Color(0xFFE8613C)),
         health = CategoryColors(container = Color(0xFFFFE0E6), content = Color(0xFFB0163E), chart = Color(0xFFD9467A)),

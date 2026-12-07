@@ -50,4 +50,11 @@ Suggested commit: `test(designsystem): check graphic contrast in both themes`
 
 ### Implementation (green)
 
-- Pending.
+- New light-only tokens: `AmberDeep` `#C2700A` and `CyanDeep` `#168BBD`.
+  - The light near-limit bar uses `AmberDeep`: 3.08:1 on its track and 3.74:1 on white.
+  - The light Food chart uses `AmberDeep`: 3.74:1 on white.
+  - The light Transport chart uses `CyanDeep`: 3.84:1 on white.
+- The dark theme keeps `#F2A93B` and `#37B6E9`.
+- `docs/design/design-system.md` has the new values and lists what `ColorAccessibilityTest` checks.
+
+Suggested commit: `fix(designsystem): deepen light chart and near-limit colors`
