@@ -13,4 +13,12 @@
     <string name="expense_form_date_picker_cancel">Cancelar</string>
     <string name="expense_form_error_amount_zero">Ingresa un monto mayor a cero</string>
     <string name="expense_form_error_saving">No se pudo guardar el gasto. Inténtalo de nuevo.</string>
+    <string name="edit_expense_title">Editar gasto</string>
+    <string name="edit_expense_save">Guardar cambios</string>
+    <string name="edit_expense_delete">Eliminar gasto</string>
+    <string name="edit_expense_delete_title">¿Eliminar este gasto?</string>
+    <string name="edit_expense_delete_message">Se borrará de tus movimientos y totales. No se puede deshacer.</string>
+    <string name="edit_expense_delete_confirm">Eliminar</string>
+    <string name="edit_expense_delete_cancel">Cancelar</string>
+    <string name="edit_expense_error_deleting">No se pudo eliminar el gasto. Inténtalo de nuevo.</string>
 </resources>

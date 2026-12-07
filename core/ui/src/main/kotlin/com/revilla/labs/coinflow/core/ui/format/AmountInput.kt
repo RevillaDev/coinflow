@@ -36,5 +36,7 @@ object AmountInput {
         return Money(soles * MINOR_UNITS_PER_SOL + cents)
     }
 
+    fun fromMoney(amount: Money): String = ""
+
     private fun Char.isAsciiDigit(): Boolean = this in '0'..'9'
 }

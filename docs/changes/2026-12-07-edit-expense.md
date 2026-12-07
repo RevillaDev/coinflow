@@ -52,7 +52,36 @@ Suggested commit: `feat(core-domain): observe and delete a single expense`
 
 ## Cycle 2 — ViewModel
 
+`EditExpenseViewModel` is a `@HiltViewModel(assistedFactory = …)` created with `@AssistedInject` and `@Assisted expenseId`; the entry builder passes `EditExpenseKey.expenseId` through `hiltViewModel(creationCallback = { factory -> factory.create(id) })`.
+
+| Type | Content |
+|---|---|
+| `EditExpenseUiState` | The Add expense form fields plus `isDeleteConfirmationVisible` and `isLoading`; save is enabled only once the expense is loaded |
+| `EditExpenseAction` | The form Actions plus `DeleteClicked`, `DeleteConfirmed`, `DeleteDismissed` |
+| `EditExpenseEvent` | `NavigateBack`, `ShowError(messageRes)` |
+
+The stored expense fills the form once, when it is first read, so later database changes never overwrite what the user is typing. A missing expense (deleted meanwhile) sends `NavigateBack`. The confirmation dialog is `UiState`, as `CLAUDE.md` asks for dialogs.
+
+Supporting changes:
+
+- `AmountInput.fromMoney(amount)` in `:core:ui` turns a stored amount into editable text (`2184.50`, no thousands separator, two decimals).
+- `FakeExpenseRepository.writeFailure` now also makes the next delete throw.
+- Strings `edit_expense_*` (title, save, delete, confirmation, delete error).
+
+### Tests first (red)
+
+- [x] `AmountInputTest` — a stored amount becomes editable text without separators; always two decimals
+- [x] `EditExpenseViewModelTest` — the form starts with the stored expense; a missing expense navigates back; typed amounts are cleaned; a future date is ignored; saving updates the expense with its id and navigates back; a zero amount shows the error and keeps the stored expense; a failed save shows an error and allows a retry; delete asks for confirmation; confirming removes it and navigates back; dismissing keeps it; a failed delete shows an error; back navigates back
+
+The ViewModel is created in `@Before`, after an expense is stored. Stubs: `fromMoney` returns an empty string; the ViewModel exposes the default state, ignores every action and sends no event. Expected red: 2 JVM tests in `:core:ui` and 12 in `:feature:expense:impl` fail on assertions.
+
+Suggested commit: `test(edit-expense): add failing tests for the edit expense view model`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(edit-expense): load, save and delete an expense from the edit form`
 
 ## Cycle 3 — Screen
 
