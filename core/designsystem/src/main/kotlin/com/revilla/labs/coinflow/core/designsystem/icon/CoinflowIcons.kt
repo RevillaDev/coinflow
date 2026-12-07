@@ -61,6 +61,22 @@ object CoinflowIcons {
     val NewBudget: ImageVector by lazy {
         strokeIcon("NewBudget", "M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8M16 4h4v4")
     }
+
+    val Back: ImageVector by lazy {
+        strokeIcon("Back", "m15 18-6-6 6-6")
+    }
+
+    val Calendar: ImageVector by lazy {
+        strokeIcon("Calendar", "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4")
+    }
+
+    val Note: ImageVector by lazy {
+        strokeIcon("Note", "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3")
+    }
+
+    val Check: ImageVector by lazy {
+        strokeIcon("Check", "m5 12 5 5 9-10")
+    }
 }
 
 private const val ICON_SIZE = 24f

@@ -35,13 +35,13 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 
 | # | Branch | Scope | Tests first | Done when | Status |
 |---|---|---|---|---|---|
-| 3.1 | `feature/app-shell` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable with `rememberNavBackStack`, `LiquidBottomBar` wired, `:api` keys for all features, `TopLevelDestination`, placeholder entries | Selected tab derived from the back stack; quick actions navigate to the right keys | App starts and navigates between placeholder screens | 🔄 |
+| 3.1 | `feature/app-shell` | `CoinflowApplication` (`@HiltAndroidApp`), `MainActivity`, `CoinflowApp` root composable with `rememberNavBackStack`, `LiquidBottomBar` wired, `:api` keys for all features, `TopLevelDestination`, placeholder entries | Selected tab derived from the back stack; quick actions navigate to the right keys | App starts and navigates between placeholder screens | ✅ |
 
 ## Phase 4 — Features (one branch per screen, in this order)
 
 | # | Branch | Scope | Why this order | Status |
 |---|---|---|---|---|
-| 4.1 | `feature/add-expense` | Amount, category, payment method, date, note, save | Every other screen needs data | ⬜ |
+| 4.1 | `feature/add-expense` | Amount, category, payment method, date, note, save | Every other screen needs data | 🔄 |
 | 4.2 | `feature/home` | Month summary, budget progress, category breakdown, latest transactions, month picker | Main screen | ⬜ |
 | 4.3 | `feature/transactions` | Search, category filters, list grouped by day with daily totals | History | ⬜ |
 | 4.4 | `feature/edit-expense` | Edit and delete from history | Completes expense CRUD | ⬜ |

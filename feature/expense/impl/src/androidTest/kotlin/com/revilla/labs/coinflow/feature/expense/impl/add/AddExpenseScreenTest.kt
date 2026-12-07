@@ -1,0 +1,160 @@
+package com.revilla.labs.coinflow.feature.expense.impl.add
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
+import com.revilla.labs.coinflow.core.model.Category
+import com.revilla.labs.coinflow.core.model.PaymentMethod
+import com.revilla.labs.coinflow.feature.expense.impl.R
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class AddExpenseScreenTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private val today = LocalDate.of(2026, 12, 5)
+    private val emptyForm = AddExpenseUiState(date = today, isDateToday = true)
+    private val actions = mutableListOf<AddExpenseAction>()
+
+    @Test
+    fun typingAnAmountReportsIt() {
+        show(emptyForm)
+
+        composeRule.onNode(hasSetTextAction() and hasContentDescription(AMOUNT)).performTextInput("35.9")
+
+        assertEquals(listOf(AddExpenseAction.AmountChanged("35.9")), actions)
+    }
+
+    @Test
+    fun theTypedAmountIsShown() {
+        show(emptyForm.copy(amount = "35.90"))
+
+        composeRule.onNodeWithText("35.90").assertIsDisplayed()
+    }
+
+    @Test
+    fun anAmountErrorIsShown() {
+        show(emptyForm.copy(amount = "0", amountErrorRes = R.string.add_expense_error_amount_zero))
+
+        composeRule.onNodeWithText("Ingresa un monto mayor a cero").assertIsDisplayed()
+    }
+
+    @Test
+    fun tappingACategoryReportsIt() {
+        show(emptyForm)
+
+        composeRule.onNodeWithText("Transporte").performClick()
+
+        assertEquals(listOf(AddExpenseAction.CategorySelected(Category.TRANSPORT)), actions)
+    }
+
+    @Test
+    fun theChosenCategoryIsSelected() {
+        show(emptyForm.copy(category = Category.HEALTH))
+
+        composeRule.onNodeWithText("Salud").assertIsSelected()
+    }
+
+    @Test
+    fun tappingAPaymentMethodReportsIt() {
+        show(emptyForm)
+
+        composeRule.onNodeWithText("Yape / Plin").performClick()
+
+        assertEquals(listOf(AddExpenseAction.PaymentMethodSelected(PaymentMethod.MOBILE_WALLET)), actions)
+    }
+
+    @Test
+    fun todayIsShownAsToday() {
+        show(emptyForm)
+
+        composeRule.onNodeWithText("Hoy", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun tappingTheDateReportsIt() {
+        show(emptyForm)
+
+        composeRule.onNodeWithText("Fecha").performClick()
+
+        assertEquals(listOf(AddExpenseAction.DateClicked), actions)
+    }
+
+    @Test
+    fun cancellingTheDatePickerReportsIt() {
+        show(emptyForm.copy(isDatePickerVisible = true))
+
+        composeRule.onNodeWithText("Cancelar").performClick()
+
+        assertEquals(listOf(AddExpenseAction.DatePickerDismissed), actions)
+    }
+
+    @Test
+    fun confirmingTheDatePickerReportsTheSelectedDate() {
+        show(emptyForm.copy(date = today.minusDays(2), isDateToday = false, isDatePickerVisible = true))
+
+        composeRule.onNodeWithText("Aceptar").performClick()
+
+        assertEquals(listOf(AddExpenseAction.DateSelected(today.minusDays(2))), actions)
+    }
+
+    @Test
+    fun typingANoteReportsIt() {
+        show(emptyForm)
+
+        composeRule.onNode(hasSetTextAction() and hasContentDescription(NOTE)).performTextInput("Taxi")
+
+        assertEquals(listOf(AddExpenseAction.NoteChanged("Taxi")), actions)
+    }
+
+    @Test
+    fun saveIsDisabledWhileTheFormIsIncomplete() {
+        show(emptyForm)
+
+        composeRule.onNodeWithText(SAVE).assertIsNotEnabled()
+    }
+
+    @Test
+    fun tappingSaveReportsIt() {
+        show(emptyForm.copy(amount = "35.90", category = Category.FOOD))
+
+        composeRule.onNodeWithText(SAVE).performClick()
+
+        assertEquals(listOf(AddExpenseAction.SaveClicked), actions)
+    }
+
+    @Test
+    fun tappingBackReportsIt() {
+        show(emptyForm)
+
+        composeRule.onNodeWithContentDescription("Volver").performClick()
+
+        assertEquals(listOf(AddExpenseAction.BackClicked), actions)
+    }
+
+    private fun show(uiState: AddExpenseUiState) {
+        composeRule.setContent {
+            CoinflowTheme {
+                AddExpenseScreen(uiState = uiState, onAction = { action -> actions += action })
+            }
+        }
+    }
+
+    private companion object {
+        const val AMOUNT = "Monto"
+        const val NOTE = "Nota"
+        const val SAVE = "Guardar gasto"
+    }
+}

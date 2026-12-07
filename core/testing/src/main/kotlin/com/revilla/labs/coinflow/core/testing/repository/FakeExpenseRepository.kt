@@ -20,6 +20,8 @@ class FakeExpenseRepository : ExpenseRepository {
     val savedExpenses: List<Expense>
         get() = expenses.value
 
+    var writeFailure: Exception? = null
+
     override fun observeExpense(id: Long): Flow<Expense?> =
         expenses.map { stored -> stored.firstOrNull { expense -> expense.id == id } }
 
@@ -45,12 +47,14 @@ class FakeExpenseRepository : ExpenseRepository {
         }
 
     override suspend fun addExpense(expense: Expense): Long {
+        writeFailure?.let { failure -> throw failure }
         val id = nextId++
         expenses.update { stored -> stored + expense.copy(id = id) }
         return id
     }
 
     override suspend fun updateExpense(expense: Expense) {
+        writeFailure?.let { failure -> throw failure }
         expenses.update { stored -> stored.map { current -> if (current.id == expense.id) expense else current } }
     }
 

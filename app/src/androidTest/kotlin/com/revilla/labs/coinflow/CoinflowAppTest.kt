@@ -1,5 +1,6 @@
 package com.revilla.labs.coinflow
 
+import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.espresso.Espresso
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.navigation.EntryBuilder
+import com.revilla.labs.coinflow.feature.expense.api.AddExpenseKey
 import com.revilla.labs.coinflow.placeholder.placeholderEntries
 import org.junit.Before
 import org.junit.Rule
@@ -21,12 +23,13 @@ class CoinflowAppTest {
     val composeRule = createComposeRule()
 
     private val placeholders: EntryBuilder = { _ -> placeholderEntries() }
+    private val newExpenseStandIn: EntryBuilder = { _ -> entry<AddExpenseKey> { Text(NEW_EXPENSE) } }
 
     @Before
     fun showApp() {
         composeRule.setContent {
             CoinflowTheme {
-                CoinflowApp(entryBuilders = setOf(placeholders))
+                CoinflowApp(entryBuilders = setOf(placeholders, newExpenseStandIn))
             }
         }
     }
