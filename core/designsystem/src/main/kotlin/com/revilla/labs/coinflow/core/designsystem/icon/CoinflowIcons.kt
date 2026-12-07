@@ -66,6 +66,10 @@ object CoinflowIcons {
         strokeIcon("Back", "m15 18-6-6 6-6")
     }
 
+    val Forward: ImageVector by lazy {
+        strokeIcon("Forward", "m9 18 6-6-6-6")
+    }
+
     val Calendar: ImageVector by lazy {
         strokeIcon("Calendar", "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4")
     }

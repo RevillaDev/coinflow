@@ -8,4 +8,7 @@ android {
 
 dependencies {
     implementation(project(":feature:home:api"))
+    implementation(project(":feature:expense:api"))
+    implementation(project(":feature:statistics:api"))
+    implementation(project(":feature:transactions:api"))
 }
