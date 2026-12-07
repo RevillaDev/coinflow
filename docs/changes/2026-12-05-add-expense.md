@@ -73,7 +73,23 @@ Suggested commit: `feat(add-expense): fill and save the new expense form`
 
 ## Cycle 3 — Screen
 
+`AddExpenseScreen(uiState, onAction, modifier)` follows the design: back button and title, navy amount card with `S/` and a decimal keyboard, 3×2 category grid (`CategoryChip`), payment method `AnimatedSegmentedControl`, date and note rows, and "Guardar gasto" at the bottom. The date row opens a Material 3 `DatePickerDialog` while `isDatePickerVisible`. The amount and note fields carry their label as content description so screen readers and tests can find them.
+
+Wiring (green): entry builder for `AddExpenseKey` with Hilt `@IntoSet`, `ShowError` shown as a toast from the entry, `Clock` provided by `:app`, the `AddExpenseKey` placeholder removed, and `CoinflowAppTest` given its own stand-in for New expense.
+
+### Tests first (red)
+
+- [x] `AddExpenseScreenTest` (UI) — typing an amount reports it; the amount is shown; the amount error is shown; tapping a category reports it; the chosen category is selected; tapping a payment method reports it; today is shown as "Hoy"; tapping the date reports it; cancelling the picker reports it; confirming reports the selected date; typing a note reports it; save is disabled while the form is incomplete; tapping save reports it; tapping back reports it
+
+The stub draws an empty `Box`. Expected red: 14 UI tests fail on assertions.
+
+Suggested commit: `test(add-expense): add failing tests for the add expense screen`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(add-expense): show the new expense form and open it from the quick action`
 
 ## Docs updated
 
