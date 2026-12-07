@@ -9,10 +9,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
+import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Expense
 import com.revilla.labs.coinflow.core.model.Money
 import com.revilla.labs.coinflow.core.model.PaymentMethod
-import com.revilla.labs.coinflow.feature.home.impl.domain.CategoryShare
 import java.time.LocalDate
 import java.time.YearMonth
 import org.junit.Assert.assertEquals

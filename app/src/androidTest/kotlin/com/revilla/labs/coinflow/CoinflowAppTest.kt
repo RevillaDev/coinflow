@@ -15,8 +15,8 @@ import com.revilla.labs.coinflow.feature.budgets.api.AddBudgetKey
 import com.revilla.labs.coinflow.feature.budgets.api.BudgetsKey
 import com.revilla.labs.coinflow.feature.expense.api.AddExpenseKey
 import com.revilla.labs.coinflow.feature.home.api.HomeKey
+import com.revilla.labs.coinflow.feature.statistics.api.StatisticsKey
 import com.revilla.labs.coinflow.feature.transactions.api.TransactionsKey
-import com.revilla.labs.coinflow.placeholder.placeholderEntries
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -26,7 +26,7 @@ class CoinflowAppTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val placeholders: EntryBuilder = { _ -> placeholderEntries() }
+    private val statisticsStandIn: EntryBuilder = { _ -> entry<StatisticsKey> { Text(STATISTICS) } }
     private val homeStandIn: EntryBuilder = { _ -> entry<HomeKey> { Text(HOME) } }
     private val transactionsStandIn: EntryBuilder = { _ -> entry<TransactionsKey> { Text(TRANSACTIONS) } }
     private val budgetsStandIn: EntryBuilder = { _ -> entry<BudgetsKey> { Text(BUDGETS) } }
@@ -39,7 +39,7 @@ class CoinflowAppTest {
             CoinflowTheme {
                 CoinflowApp(
                     entryBuilders = setOf(
-                        placeholders,
+                        statisticsStandIn,
                         homeStandIn,
                         transactionsStandIn,
                         budgetsStandIn,

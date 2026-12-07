@@ -2,6 +2,7 @@ package com.revilla.labs.coinflow.feature.home.impl.domain
 
 import com.revilla.labs.coinflow.core.model.BudgetScope
 import com.revilla.labs.coinflow.core.model.Category
+import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Money
 import com.revilla.labs.coinflow.core.testing.data.TestCalendar
 import com.revilla.labs.coinflow.core.testing.data.aBudget

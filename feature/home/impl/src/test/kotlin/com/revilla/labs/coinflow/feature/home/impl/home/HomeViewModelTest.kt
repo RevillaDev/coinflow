@@ -5,6 +5,7 @@ import androidx.lifecycle.Observer
 import com.revilla.labs.coinflow.core.model.BudgetScope
 import com.revilla.labs.coinflow.core.model.BudgetStatus
 import com.revilla.labs.coinflow.core.model.Category
+import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Money
 import com.revilla.labs.coinflow.core.testing.MainDispatcherRule
 import com.revilla.labs.coinflow.core.testing.data.TestCalendar
@@ -12,7 +13,6 @@ import com.revilla.labs.coinflow.core.testing.data.aBudget
 import com.revilla.labs.coinflow.core.testing.data.anExpense
 import com.revilla.labs.coinflow.core.testing.repository.FakeBudgetRepository
 import com.revilla.labs.coinflow.core.testing.repository.FakeExpenseRepository
-import com.revilla.labs.coinflow.feature.home.impl.domain.CategoryShare
 import com.revilla.labs.coinflow.feature.home.impl.domain.ObserveMonthSummaryUseCase
 import java.time.LocalDate
 import java.time.YearMonth

@@ -174,6 +174,6 @@ fun CoinflowApp(entryBuilders: Set<EntryBuilder>, modifier: Modifier = Modifier)
 - A feature navigates to another feature only through that feature's `:api` key.
 - Top-level destinations (Home, Transactions, Statistics, Budgets) use `navigateToTopLevel`; the quick actions of the liquid menu use `navigate`.
 - Each entry gets its own `ViewModelStore` through `rememberViewModelStoreNavEntryDecorator()`; the ViewModel is cleared when its entry leaves the back stack.
-- While a feature is not built yet, `:app` registers a placeholder entry for its keys (`placeholderEntries()`). A feature that registers its real entries deletes its placeholders in the same branch: Navigation 3 rejects two entries for the same key.
+- Every key has exactly one entry, registered by its feature: Navigation 3 rejects two entries for the same key. During Phase 4 `:app` held placeholder entries for features not built yet; the last one went away with Statistics, together with the placeholder package. A new feature adds its keys to its `:api` module and its entries to its `:impl` module in the same branch.
 - The bottom bar is shown only while the top of the back stack is a tab; quick-action screens (New expense, Edit expense, New budget) are full screen.
 - System back closes the quick-action menu before it pops the back stack.
