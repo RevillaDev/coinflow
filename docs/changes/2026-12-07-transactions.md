@@ -66,7 +66,23 @@ Suggested commit: `feat(transactions): search and filter the history from the vi
 
 ## Cycle 3 — Screen
 
+`TransactionsScreen(uiState, onAction, modifier)`: title "Movimientos", search field ("Buscar por nombre o nota"), a horizontal row of category chips ("Todos" plus one per category, navy when selected), a line with the number of expenses and their total, and a lazy list of days. Each day has a header ("Hoy · sáb 5 dic", "Ayer · vie 4 dic", "Jue 3 dic") with its total, and a card of `TransactionRow`s. Empty states: "Aún no registras gastos" with no search or category, "No hay gastos que coincidan" otherwise. One composable per file in `transactions/component/`.
+
+Wiring (green): entry builder for `TransactionsKey` (edit expense with `navigate`), Hilt `@IntoSet`, `:app` depends on `:feature:transactions:impl`, the `TransactionsKey` placeholder is removed and `CoinflowAppTest` gets a stand-in for Transactions.
+
+### Tests first (red)
+
+- [x] `TransactionsScreenTest` (UI) — typing a search; the search text is shown; tapping a category; tapping "Todos"; the chosen category is selected; count and total; "Hoy" and "Ayer"; each day's total; tapping an expense; no search results; empty history
+
+The stub draws an empty `Box`. Expected red: 11 UI tests fail on assertions.
+
+Suggested commit: `test(transactions): add failing tests for the transactions screen`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(transactions): show the expense history grouped by day`
 
 ## Docs updated
 
