@@ -1,7 +1,7 @@
 # Add expense
 
 - Date: 2026-12-05
-- Status: In progress
+- Status: Done
 - Branch: `feature/add-expense`
 - Modules: `:core:ui`, `:feature:expense:impl`, `:app`
 - Related ADRs: 0001, 0006, 0010
@@ -87,10 +87,14 @@ Suggested commit: `test(add-expense): add failing tests for the add expense scre
 
 ### Implementation (green)
 
-- Pending.
+- `AddExpenseScreen` only lays out its children; each child composable has its own file in `add/component/` (`AddExpenseTopBar`, `AmountCard`, `CategorySection`, `PaymentMethodSection`, `FormSection`, `FormRow`, `FormRowIcon`, `DateRow`, `NoteRow`, `SaveExpenseButton`, `ExpenseDatePicker`) with `internal` visibility and its own light and dark previews; shared sizes live in `AddExpenseDimensions`. Together they draw the design with `CategoryChip`, `AnimatedSegmentedControl` and `BasicTextField`s; the form scrolls between the top bar and the save button, which stay in place, and moves above the keyboard (`imePadding`). Dates read `5 dic 2026` (`es-PE`), with "Hoy, …" for today. Light and dark previews for an empty and a filled form.
+- `CoinflowIcons` gains `Back`, `Calendar`, `Note` and `Check`.
+- `expenseEntries(navigator)` resolves `AddExpenseViewModel` with `hiltViewModel`, observes `uiState`, turns `NavigateBack` into `navigator.goBack()` and `ShowError` into a toast; `ExpenseNavigationModule` contributes it with `@IntoSet`.
+- `:app` depends on `:feature:expense:impl`, provides `Clock.systemDefaultZone()` (`ClockModule`) and no longer registers a placeholder for `AddExpenseKey`. `CoinflowAppTest` adds its own stand-in entry for New expense, so it keeps testing navigation without the real screen.
 
 Suggested commit: `feat(add-expense): show the new expense form and open it from the quick action`
 
 ## Docs updated
 
 - [x] roadmap
+- [x] `CLAUDE.md`: new rule, one composable per file (section 7)

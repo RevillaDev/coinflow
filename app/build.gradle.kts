@@ -29,6 +29,7 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":feature:home:api"))
     implementation(project(":feature:expense:api"))
+    implementation(project(":feature:expense:impl"))
     implementation(project(":feature:transactions:api"))
     implementation(project(":feature:statistics:api"))
     implementation(project(":feature:budgets:api"))

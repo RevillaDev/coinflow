@@ -257,6 +257,7 @@ Full guide: `docs/navigation.md`.
 - **Previews:** every `<Screen>Screen` has a private preview annotated with `@PreviewLightDark`, wrapped in `CoinflowTheme`, using realistic sample state. Add extra previews for empty, loading and error states when they exist.
 - Use only design tokens from `:core:designsystem` (`CoinflowTheme.colors`, typography, spacing); never hard-code colors or sizes in features. See `docs/design/design-system.md`.
 - Every composable that emits UI takes `modifier: Modifier = Modifier` as its first optional parameter.
+- **One composable per file.** Each `@Composable` function lives in its own `.kt` file named after it (`AmountCard.kt` holds `AmountCard`). The file may also hold that composable's own `@PreviewLightDark` previews and private non-composable constants or helpers used only by it; nothing else. A screen's child composables go in a `component/` package next to the screen with `internal` visibility, and values shared by several of them go in a non-composable file (`<Screen>Dimensions.kt`).
 - User-facing text lives in string resources, never hard-coded. Icon-only buttons need a `contentDescription`.
 - Text contrast must meet WCAG AA (4.5:1) in both themes; touch targets are at least 48 dp.
 - Animations follow the specs in `docs/design/design-system.md` (spring-based selection indicators, liquid quick-action menu).
