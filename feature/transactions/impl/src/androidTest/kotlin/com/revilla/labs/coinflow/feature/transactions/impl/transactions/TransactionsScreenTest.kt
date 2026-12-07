@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
@@ -40,10 +41,13 @@ class TransactionsScreenTest {
             TransactionDay(
                 date = today.minusDays(1),
                 total = Money(350),
-                expenses = listOf(expense(id = 3, amount = 350, note = "Pasaje", category = Category.TRANSPORT, date = today.minusDays(1))),
+                expenses = listOf(
+                    expense(id = 4, amount = 200, note = "Pan", category = Category.FOOD, date = today.minusDays(1)),
+                    expense(id = 3, amount = 150, note = "Pasaje", category = Category.TRANSPORT, date = today.minusDays(1)),
+                ),
             ),
         ),
-        count = 3,
+        count = 4,
         total = Money(3_050),
         today = today,
         isLoading = false,
@@ -69,7 +73,7 @@ class TransactionsScreenTest {
     fun tappingACategoryReportsIt() {
         show(history)
 
-        composeRule.onNodeWithText("Salud").performClick()
+        composeRule.onNodeWithText("Salud").performScrollTo().performClick()
 
         assertEquals(listOf(TransactionsAction.CategorySelected(Category.HEALTH)), actions)
     }
@@ -94,7 +98,7 @@ class TransactionsScreenTest {
     fun theCountAndTotalAreShown() {
         show(history)
 
-        composeRule.onNodeWithText("3 movimientos").assertIsDisplayed()
+        composeRule.onNodeWithText("4 movimientos").assertIsDisplayed()
         composeRule.onNodeWithText("−S/ 30.50").assertIsDisplayed()
     }
 

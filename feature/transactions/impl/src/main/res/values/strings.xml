@@ -1,0 +1,14 @@
+<resources>
+    <string name="transactions_title">Movimientos</string>
+    <string name="transactions_search">Buscar movimientos</string>
+    <string name="transactions_search_placeholder">Buscar por nombre o nota</string>
+    <string name="transactions_all_categories">Todos</string>
+    <plurals name="transactions_count">
+        <item quantity="one">%1$d movimiento</item>
+        <item quantity="other">%1$d movimientos</item>
+    </plurals>
+    <string name="transactions_today">Hoy · %1$s</string>
+    <string name="transactions_yesterday">Ayer · %1$s</string>
+    <string name="transactions_empty">Aún no registras gastos</string>
+    <string name="transactions_no_results">No hay gastos que coincidan</string>
+</resources>

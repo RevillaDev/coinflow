@@ -1,7 +1,7 @@
 # Transactions
 
 - Date: 2026-12-07
-- Status: In progress
+- Status: Done
 - Branch: `feature/transactions`
 - Modules: `:feature:transactions:impl`, `:app`
 - Related ADRs: 0001, 0006, 0010
@@ -80,7 +80,12 @@ Suggested commit: `test(transactions): add failing tests for the transactions sc
 
 ### Implementation (green)
 
-- Pending.
+- `TransactionsScreen` keeps the title, search field and chips fixed; the summary and a `LazyColumn` of day headers and day cards scroll below, with room for the liquid bottom bar.
+- `transactions/component/`, one composable per file with light and dark previews: `SearchField`, `CategoryFilterChip`, `CategoryFilterRow` (horizontal scroll, "Todos" first), `HistorySummary` (plural count), `TransactionDayHeader` (heading semantics), `TransactionDayCard` (uses `TransactionRow`), `HistoryEmptyMessage`; shared values in `TransactionsDimensions`, day names in `DayLabels.kt`.
+- `CoinflowIcons.Search`.
+- `transactionsEntries(navigator)` and `TransactionsNavigationModule` (`@IntoSet`); tapping an expense navigates to `EditExpenseKey`.
+- `:app` depends on `:feature:transactions:impl` and no longer registers a placeholder for `TransactionsKey`; `CoinflowAppTest` adds a stand-in entry for Transactions.
+- Test fixes: "Salud" is off screen in the chip row, so its test scrolls to it first, as a user would; yesterday now has two expenses so its day total doesn't match a single row's amount.
 
 Suggested commit: `feat(transactions): show the expense history grouped by day`
 
