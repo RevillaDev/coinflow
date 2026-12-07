@@ -7,5 +7,5 @@ class DeleteBudgetUseCase @Inject constructor(
     private val budgetRepository: BudgetRepository,
 ) {
 
-    suspend operator fun invoke(budgetId: Long) = Unit
+    suspend operator fun invoke(budgetId: Long) = budgetRepository.deleteBudget(budgetId)
 }

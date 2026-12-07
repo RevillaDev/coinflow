@@ -8,5 +8,5 @@ class SaveBudgetUseCase @Inject constructor(
     private val budgetRepository: BudgetRepository,
 ) {
 
-    suspend operator fun invoke(budget: Budget): Long = 0
+    suspend operator fun invoke(budget: Budget): Long = budgetRepository.saveBudget(budget)
 }
