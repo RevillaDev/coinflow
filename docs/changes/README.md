@@ -22,3 +22,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-05 | [App shell](2026-12-05-app-shell.md) | Done |
 | 2026-12-05 | [Add expense](2026-12-05-add-expense.md) | Done |
 | 2026-12-07 | [One composable per file](2026-12-07-one-composable-per-file.md) | Done |
+| 2026-12-07 | [Home](2026-12-07-home.md) | Done |
