@@ -54,7 +54,26 @@ Suggested commit: `feat(statistics): summarize spending by period, month and tre
 
 ## Cycle 2 — ViewModel
 
+| Type | Content |
+|---|---|
+| `StatisticsUiState` | `period` (month by default), `total`, `categoryShares`, `monthlyTrend`, `monthlyAverage`, `monthComparison`, `isLoading` |
+| `StatisticsAction` | `PeriodSelected(period)` |
+
+Statistics has no navigation of its own, so it has no Event type. The period is the ViewModel's own state; the statistics come from `ObserveStatisticsUseCase(period)` with `asLiveData()`.
+
+### Tests first (red)
+
+- [x] `StatisticsViewModelTest` — starts on this month; the week shows the last seven days; the year shows this year; trend, average and comparison come from the statistics; a new expense updates them by itself
+
+The ViewModel is created in `@Before` after four expenses are stored. The stub exposes the default state and ignores the Action. Expected red: 5 JVM tests fail on assertions.
+
+Suggested commit: `test(statistics): add failing tests for the statistics view model`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(statistics): switch the statistics period from the view model`
 
 ## Cycle 3 — Screen
 
