@@ -64,7 +64,10 @@ Suggested commit: `test(add-expense): add failing tests for the add expense view
 
 ### Implementation (green)
 
-- Pending.
+- Every Action changes state through one `updateState { copy(...) }`; typing an amount cleans it with `AmountInput.sanitize` and clears the field error.
+- `DateSelected` ignores dates after `LocalDate.now(clock)`; otherwise it sets the date, `isDateToday` and closes the picker.
+- `SaveClicked` reads the amount with `AmountInput.toMoney`; zero or empty sets `amountErrorRes`. A valid form sets `isSaving`, calls `SaveExpenseUseCase` with id `0` and a trimmed note, then sends `NavigateBack`. Any failure other than cancellation resets `isSaving` and sends `ShowError`.
+- `BackClicked` sends `NavigateBack`.
 
 Suggested commit: `feat(add-expense): fill and save the new expense form`
 
