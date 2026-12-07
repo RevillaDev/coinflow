@@ -18,6 +18,16 @@ class ColorAccessibilityTest {
     }
 
     @Test
+    fun `every light theme graphic meets the non-text minimum`() {
+        assertAllMeet(MINIMUM_NON_TEXT_CONTRAST, graphicPairs(LightColorScheme, LightExtendedColors))
+    }
+
+    @Test
+    fun `every dark theme graphic meets the non-text minimum`() {
+        assertAllMeet(MINIMUM_NON_TEXT_CONTRAST, graphicPairs(DarkColorScheme, DarkExtendedColors))
+    }
+
+    @Test
     fun `white icons on the brand gradient meet the non-text minimum`() {
         val gradient = LightExtendedColors.brandGradient
 
@@ -55,6 +65,18 @@ class ColorAccessibilityTest {
             ColorPair("onWarningContainer on warningContainer", extended.onWarningContainer, extended.warningContainer),
             ColorPair("onErrorContainer on errorContainer", extended.onErrorContainer, extended.errorContainer),
         ) + categoryPairs
+    }
+
+    private fun graphicPairs(scheme: ColorScheme, extended: CoinflowExtendedColors): List<ColorPair> {
+        val chartPairs = extended.categories.all.mapIndexed { index, category ->
+            ColorPair("category $index chart on surface", category.chart, scheme.surface)
+        }
+        return listOf(
+            ColorPair("primary bar on track", scheme.primary, scheme.surfaceVariant),
+            ColorPair("near-limit bar on track", extended.budgetNearLimit, scheme.surfaceVariant),
+            ColorPair("over-limit bar on track", extended.budgetOverLimit, scheme.surfaceVariant),
+            ColorPair("summary card accent on its track", extended.summaryCard.accent, extended.summaryCard.track),
+        ) + chartPairs
     }
 
     private fun assertAllMeet(minimum: Double, pairs: List<ColorPair>) {

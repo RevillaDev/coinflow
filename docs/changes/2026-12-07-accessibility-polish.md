@@ -1,0 +1,53 @@
+# Accessibility polish
+
+- Date: 2026-12-07
+- Status: In progress
+- Branch: `feature/accessibility-polish`
+- Modules: `:core:designsystem`
+- Related ADRs: 0008, 0011
+
+## Goal
+
+Before 1.0, the app works with TalkBack, large text and "Remove animations". Charts and progress bars have enough contrast. Every empty screen tells the user what to do next.
+
+## Audit
+
+| Area | Finding | Cycle |
+|---|---|---|
+| Text contrast | Every text pair already meets 4.5:1 (`ColorAccessibilityTest`) | — |
+| Graphic contrast | In the light theme, three colors are below 3:1 against what they sit on. The near-limit budget bar `#F2A93B` on its track `#E6E9F1` is 1.64:1. The Food chart color `#F2A93B` on white is 2.00:1. The Transport chart color `#37B6E9` on white is 2.33:1. The dark theme passes | 1 |
+| Content descriptions | Every icon-only button has a label, and decorative icons have none. The amounts, the donut and the bar chart have spoken descriptions | — |
+| Headings | Only the transaction day headers are headings, so TalkBack cannot jump between screens' titles | 2 |
+| Empty states | Each screen has a one-line message but no next step | 3 |
+| Remove animations | All motion uses `animate*AsState` with springs and tweens. Compose scales these by the system animator duration scale, so with "Remove animations" they finish at once. Nothing uses `withFrameNanos` or infinite transitions | 4 |
+
+## Scope and cycles
+
+1. **Graphic contrast**: graphics (bars, chart colors, the summary progress) meet 3:1 against what they sit on, in both themes (JVM tests).
+2. **Headings**: screen titles are semantic headings (UI tests).
+3. **Empty states**: one shared `EmptyState` with a message and a hint (UI tests).
+4. **Remove animations**: a guard test that the quick-action menu opens without waiting when the animation scale is zero (UI test).
+
+## Cycle 1 — Graphic contrast
+
+WCAG 1.4.11 asks for 3:1 between a graphic that carries meaning and the colors next to it.
+
+### Tests first (red)
+
+`ColorAccessibilityTest` gains `graphicPairs` for each theme. It covers:
+
+- the on-track, near-limit and over-limit bars against their track (`surfaceVariant`);
+- the summary card accent against its track;
+- each category chart color against `surface`.
+
+Expected failures:
+
+- `every light theme graphic meets the non-text minimum`, listing the near-limit bar (1.64:1), the Food chart (2.00:1) and the Transport chart (2.33:1).
+
+The dark test already passes. It stays as a guard, so a later dark change cannot break it.
+
+Suggested commit: `test(designsystem): check graphic contrast in both themes`
+
+### Implementation (green)
+
+- Pending.

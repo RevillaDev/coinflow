@@ -46,7 +46,7 @@ Status: ✅ done · 🔄 in progress · ⬜ pending
 | 4.3 | `feature/transactions` | Search, category filters, list grouped by day with daily totals | History | ✅ |
 | 4.4 | `feature/edit-expense` | Edit and delete from history | Completes expense CRUD | ✅ |
 | 4.5 | `feature/budgets` | Monthly total and per-category budgets, status chips, create/edit budget | Uses expense totals | ✅ |
-| 4.6 | `feature/statistics` | Period selector, category donut, 6-month trend, month-over-month insight | Needs historical data | 🔄 |
+| 4.6 | `feature/statistics` | Period selector, category donut, 6-month trend, month-over-month insight | Needs historical data | ✅ |
 
 Each feature includes: `:feature:<name>:api` and `:impl`, ViewModel tests (Actions → UiState/Events), UI tests of the stateless screen, `@PreviewLightDark` previews, string resources.
 
@@ -54,7 +54,7 @@ Each feature includes: `:feature:<name>:api` and `:impl`, ViewModel tests (Actio
 
 | # | Branch | Scope | Status |
 |---|---|---|---|
-| 5.1 | `feature/accessibility-polish` | Contrast audit, content descriptions, respect "remove animations", empty states | ⬜ |
+| 5.1 | `feature/accessibility-polish` | Contrast audit, content descriptions, respect "remove animations", empty states | 🔄 |
 | 5.2 | `feature/release-config` | App icon, R8 rules check, version name | ⬜ |
 | 5.3 | `release/1.0` (created by the developer) | Stabilization with `bugfix/` branches, then publish | ⬜ |
 
