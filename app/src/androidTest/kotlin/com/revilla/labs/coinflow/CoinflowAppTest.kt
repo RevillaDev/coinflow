@@ -13,6 +13,7 @@ import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.navigation.EntryBuilder
 import com.revilla.labs.coinflow.feature.expense.api.AddExpenseKey
 import com.revilla.labs.coinflow.feature.home.api.HomeKey
+import com.revilla.labs.coinflow.feature.transactions.api.TransactionsKey
 import com.revilla.labs.coinflow.placeholder.placeholderEntries
 import org.junit.Before
 import org.junit.Rule
@@ -25,13 +26,14 @@ class CoinflowAppTest {
 
     private val placeholders: EntryBuilder = { _ -> placeholderEntries() }
     private val homeStandIn: EntryBuilder = { _ -> entry<HomeKey> { Text(HOME) } }
+    private val transactionsStandIn: EntryBuilder = { _ -> entry<TransactionsKey> { Text(TRANSACTIONS) } }
     private val newExpenseStandIn: EntryBuilder = { _ -> entry<AddExpenseKey> { Text(NEW_EXPENSE) } }
 
     @Before
     fun showApp() {
         composeRule.setContent {
             CoinflowTheme {
-                CoinflowApp(entryBuilders = setOf(placeholders, homeStandIn, newExpenseStandIn))
+                CoinflowApp(entryBuilders = setOf(placeholders, homeStandIn, transactionsStandIn, newExpenseStandIn))
             }
         }
     }

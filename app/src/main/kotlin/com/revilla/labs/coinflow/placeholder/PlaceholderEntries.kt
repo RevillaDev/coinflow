@@ -8,10 +8,8 @@ import com.revilla.labs.coinflow.feature.budgets.api.AddBudgetKey
 import com.revilla.labs.coinflow.feature.budgets.api.BudgetsKey
 import com.revilla.labs.coinflow.feature.expense.api.EditExpenseKey
 import com.revilla.labs.coinflow.feature.statistics.api.StatisticsKey
-import com.revilla.labs.coinflow.feature.transactions.api.TransactionsKey
 
 fun EntryProviderScope<NavKey>.placeholderEntries() {
-    entry<TransactionsKey> { PlaceholderScreen(title = stringResource(R.string.destination_transactions)) }
     entry<StatisticsKey> { PlaceholderScreen(title = stringResource(R.string.destination_statistics)) }
     entry<BudgetsKey> { PlaceholderScreen(title = stringResource(R.string.destination_budgets)) }
     entry<EditExpenseKey> { PlaceholderScreen(title = stringResource(R.string.placeholder_edit_expense)) }
