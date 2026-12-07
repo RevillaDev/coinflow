@@ -46,7 +46,9 @@ Suggested commit: `test(statistics): add failing tests for the statistics of a p
 
 ### Implementation (green)
 
-- Pending.
+- `StatisticsPeriod.datesEndingOn(today)` gives each period's date range.
+- The use case combines three repository flows: spending by category for the period, spending by month for the six-month window, and spending by category for this month (for the largest category).
+- The trend fills missing months with zero; the average and percentages use whole-number division of minor units; only the month-over-month change uses floating point, to round a percentage.
 
 Suggested commit: `feat(statistics): summarize spending by period, month and trend`
 
