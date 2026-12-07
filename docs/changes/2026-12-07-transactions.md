@@ -41,7 +41,27 @@ Suggested commit: `feat(transactions): group, search and filter the expense hist
 
 ## Cycle 2 — ViewModel
 
+| Type | Content |
+|---|---|
+| `TransactionsUiState` | `query`, `selectedCategory` (`null` = all), `days`, `count`, `total`, `today` (for the "Hoy" / "Ayer" day labels), `isLoading` |
+| `TransactionsAction` | `QueryChanged(query)`, `CategorySelected(category?)`, `TransactionClicked(expenseId)` |
+| `TransactionsEvent` | `NavigateToEditExpense(expenseId)` |
+
+Search text and category are the ViewModel's own state; the history comes from `ObserveTransactionsUseCase(query, category)` and is exposed with `asLiveData()`, so a saved or edited expense updates the list by itself.
+
+### Tests first (red)
+
+- [x] `TransactionsViewModelTest` — starts with every expense, no search, no category and today's date; days and totals come from the history; typing a search keeps the text and filters; choosing a category selects it and filters; choosing all shows everything again; a new expense appears by itself; tapping an expense navigates to edit it
+
+The ViewModel is created in `@Before` (it uses `asLiveData()`), after three sample expenses are stored. The stub exposes the default state, ignores every action and sends no event. Expected red: 7 JVM tests fail on assertions.
+
+Suggested commit: `test(transactions): add failing tests for the transactions view model`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(transactions): search and filter the history from the view model`
 
 ## Cycle 3 — Screen
 
