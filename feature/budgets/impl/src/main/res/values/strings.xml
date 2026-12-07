@@ -1,0 +1,26 @@
+<resources>
+    <string name="budgets_title">Presupuestos</string>
+    <string name="budgets_add">Nuevo presupuesto</string>
+    <string name="budgets_overall_title">%1$s · total</string>
+    <string name="budgets_used">%1$d%% usado</string>
+    <string name="budgets_overall_of">de %1$s</string>
+    <string name="budgets_no_overall">Sin presupuesto general</string>
+    <string name="budgets_no_overall_hint">Toca para definir cuánto quieres gastar este mes</string>
+    <plurals name="budgets_over_count">
+        <item quantity="one">%1$d excedido</item>
+        <item quantity="other">%1$d excedidos</item>
+    </plurals>
+    <plurals name="budgets_near_count">
+        <item quantity="one">%1$d cerca del límite</item>
+        <item quantity="other">%1$d cerca del límite</item>
+    </plurals>
+    <plurals name="budgets_on_track_count">
+        <item quantity="one">%1$d en orden</item>
+        <item quantity="other">%1$d en orden</item>
+    </plurals>
+    <string name="budgets_status_on_track">Quedan %1$s</string>
+    <string name="budgets_status_near_limit">Casi al límite: %1$s</string>
+    <string name="budgets_status_over">Excedido por %1$s</string>
+    <string name="budgets_spent_of_limit">%1$s / %2$s</string>
+    <string name="budgets_empty">Aún no tienes presupuestos por categoría</string>
+</resources>
