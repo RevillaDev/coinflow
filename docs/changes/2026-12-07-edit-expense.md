@@ -33,7 +33,22 @@ Suggested commit: `refactor(expense): share the expense form between add and edi
 
 ## Cycle 1 — Use cases
 
+`ObserveExpenseUseCase(expenseId): Flow<Expense?>` and `DeleteExpenseUseCase(expenseId)` live in `:core:domain` next to `SaveExpenseUseCase`, so any feature can open or delete an expense.
+
+### Tests first (red)
+
+- [x] `ObserveExpenseUseCaseTest` — a stored expense by its id; a missing one is `null`; an update is observed with its new values
+- [x] `DeleteExpenseUseCaseTest` — deleting removes only that expense
+
+Stubs: observe returns a placeholder expense with id `-1`, delete does nothing. Expected red: 4 JVM tests fail on assertions.
+
+Suggested commit: `test(core-domain): add failing tests for observing and deleting an expense`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(core-domain): observe and delete a single expense`
 
 ## Cycle 2 — ViewModel
 
