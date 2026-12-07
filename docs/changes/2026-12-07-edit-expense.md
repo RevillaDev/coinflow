@@ -46,7 +46,7 @@ Suggested commit: `test(core-domain): add failing tests for observing and deleti
 
 ### Implementation (green)
 
-- Pending.
+- Both delegate to `ExpenseRepository` (`observeExpense`, `deleteExpense`); they exist so ViewModels depend on use cases, never on repositories.
 
 Suggested commit: `feat(core-domain): observe and delete a single expense`
 

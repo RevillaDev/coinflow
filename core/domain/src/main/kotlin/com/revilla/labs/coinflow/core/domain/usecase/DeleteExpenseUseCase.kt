@@ -7,5 +7,5 @@ class DeleteExpenseUseCase @Inject constructor(
     private val expenseRepository: ExpenseRepository,
 ) {
 
-    suspend operator fun invoke(expenseId: Long) = Unit
+    suspend operator fun invoke(expenseId: Long) = expenseRepository.deleteExpense(expenseId)
 }
