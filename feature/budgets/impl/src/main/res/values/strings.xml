@@ -23,4 +23,20 @@
     <string name="budgets_status_over">Excedido por %1$s</string>
     <string name="budgets_spent_of_limit">%1$s / %2$s</string>
     <string name="budgets_empty">Aún no tienes presupuestos por categoría</string>
+    <string name="budget_form_new_title">Nuevo presupuesto</string>
+    <string name="budget_form_edit_title">Editar presupuesto</string>
+    <string name="budget_form_back">Volver</string>
+    <string name="budget_form_scope">Para</string>
+    <string name="budget_form_overall">General</string>
+    <string name="budget_form_limit">Límite del mes</string>
+    <string name="budget_form_month">Presupuesto de %1$s</string>
+    <string name="budget_form_save">Guardar presupuesto</string>
+    <string name="budget_form_delete">Eliminar presupuesto</string>
+    <string name="budget_form_delete_title">¿Eliminar este presupuesto?</string>
+    <string name="budget_form_delete_message">Dejarás de ver su progreso este mes. Tus gastos no cambian.</string>
+    <string name="budget_form_delete_confirm">Eliminar</string>
+    <string name="budget_form_delete_cancel">Cancelar</string>
+    <string name="budget_form_error_limit_zero">Ingresa un límite mayor a cero</string>
+    <string name="budget_form_error_saving">No se pudo guardar el presupuesto. Inténtalo de nuevo.</string>
+    <string name="budget_form_error_deleting">No se pudo eliminar el presupuesto. Inténtalo de nuevo.</string>
 </resources>
