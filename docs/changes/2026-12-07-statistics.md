@@ -77,7 +77,30 @@ Suggested commit: `feat(statistics): switch the statistics period from the view 
 
 ## Cycle 3 — Screen
 
+`StatisticsScreen(uiState, onAction, modifier)` follows the design:
+
+- Title and the period selector (`AnimatedSegmentedControl`: Semana, Mes, Año).
+- "Gasto por categoría": a donut drawn with `Canvas` in the categories' chart colors with "Total" and the amount in the middle, and a legend with each category and its percentage. Screen readers hear "Gráfico de dona: Comida 34%, Transporte 19%…". Without spending: "Aún no hay gastos en este periodo".
+- "Últimos 6 meses": six bars with their value in whole soles above and the short month below, the current month highlighted, and "Promedio S/ …". Screen readers hear every month with its amount.
+- The comparison card: "19% menos que en noviembre." (or "más", or "Igual que en noviembre.") and "Comida es tu mayor gasto este mes."; hidden without a comparison.
+
+The design says "sigue siendo tu mayor gasto"; the app says "es tu mayor gasto este mes", because it does not know last month's largest category.
+
+Wiring (green): `StatisticsKey` entry, Hilt `@IntoSet`, `:app` depends on `:feature:statistics:impl`, and the placeholder package (`PlaceholderScreen`, `placeholderEntries`, `PlaceholderNavigationModule` and their strings) is deleted because no key needs it any more; `CoinflowAppTest` keeps its stand-ins.
+
+### Tests first (red)
+
+- [x] `StatisticsScreenTest` (UI) — tapping a period; the chosen period is selected; the donut's total and legend; the donut's description; the trend's months and average; the trend's description; spending less; spending more; no insight without a comparison; a period without spending
+
+The stub draws an empty `Box`. The "no insight" test first checks that the trend is on screen, so it cannot pass on an empty screen. Expected red: 10 UI tests fail on assertions.
+
+Suggested commit: `test(statistics): add failing tests for the statistics screen`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(statistics): chart spending by category and by month`
 
 ## Docs updated
 
