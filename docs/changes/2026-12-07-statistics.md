@@ -26,7 +26,29 @@ Suggested commit: `refactor(core-model): share category shares between home and 
 
 ## Cycle 1 — Statistics use case
 
+New module `:feature:statistics:impl` (`coinflow.android.feature`). `ObserveStatisticsUseCase(period)` returns `Statistics`; today comes from the injected `Clock`.
+
+| Value | Rule |
+|---|---|
+| Period | `WEEK` = the last seven days including today; `MONTH` = this month up to today; `YEAR` = this year up to today |
+| `total`, `categoryShares` | Spending of the period, by category, largest first, with whole-number percentages (`CategoryShare`) |
+| `monthlyTrend` | The six months ending this month, oldest first; months without spending are zero |
+| `monthlyAverage` | The six months' total divided by six, rounded down to the cent |
+| `monthComparison` | This month against the previous one: `changePercentage` (negative = less) and this month's largest category; `null` when the previous month has no spending. It does not depend on the period |
+
+### Tests first (red)
+
+- [x] `ObserveStatisticsUseCaseTest` — the month by category with percentages and total; the week covers the last seven days; the year covers this year; the six-month trend with zeros; the monthly average rounded down; the month comparison with its largest category; no comparison without a previous month; a period without spending
+
+The stub returns `-1` as total and average, empty lists and a placeholder comparison. Expected red: 8 JVM tests fail on assertions.
+
+Suggested commit: `test(statistics): add failing tests for the statistics of a period`
+
+### Implementation (green)
+
 - Pending.
+
+Suggested commit: `feat(statistics): summarize spending by period, month and trend`
 
 ## Cycle 2 — ViewModel
 
