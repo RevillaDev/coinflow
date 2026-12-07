@@ -66,7 +66,7 @@ fun EntryProviderScope<NavKey>.expenseEntries(navigator: Navigator) {
     }
     entry<EditExpenseKey> { key ->
         val viewModel = hiltViewModel<EditExpenseViewModel, EditExpenseViewModel.Factory>(
-            creationCallback = { factory -> factory.create(key) },
+            creationCallback = { factory -> factory.create(key.expenseId) },
         )
         val uiState by viewModel.uiState.observeAsState(EditExpenseUiState())
         ObserveEvents(viewModel.events) { event ->

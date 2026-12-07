@@ -1,7 +1,7 @@
 # Edit expense
 
 - Date: 2026-12-07
-- Status: In progress
+- Status: Done
 - Branch: `feature/edit-expense`
 - Modules: `:core:domain`, `:feature:expense:impl`, `:app`
 - Related ADRs: 0001, 0006, 0010
@@ -106,10 +106,15 @@ Suggested commit: `test(edit-expense): add failing tests for the edit expense sc
 
 ### Implementation (green)
 
-- Pending.
+- `ExpenseFormFields` (`form/component/`) groups the amount card, category, payment method, date and note; `AddExpenseScreen` and `EditExpenseScreen` both use it, and both keep the top bar fixed and the buttons at the bottom.
+- `EditExpenseScreen` shows a progress indicator while loading, then the form, "Guardar cambios" and "Eliminar gasto"; the date picker and `DeleteExpenseDialog` appear from their `UiState` flags.
+- `edit/component/`: `DeleteExpenseButton` (outlined, error color) and `DeleteExpenseDialog`, each in its own file with light and dark previews.
+- `expenseEntries` registers `EditExpenseKey` with the assisted factory (`factory.create(key.expenseId)`); `docs/navigation.md` now shows that call.
+- `:app` no longer registers a placeholder for `EditExpenseKey`; its `placeholder_edit_expense` string is gone. Only Statistics, Budgets and New budget are placeholders now.
 
 Suggested commit: `feat(edit-expense): edit and delete an expense from home and transactions`
 
 ## Docs updated
 
 - [x] roadmap
+- [x] navigation
