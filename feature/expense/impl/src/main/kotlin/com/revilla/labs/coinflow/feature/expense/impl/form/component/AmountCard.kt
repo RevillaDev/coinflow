@@ -58,22 +58,40 @@ internal fun AmountCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(text = amountLabel, style = MaterialTheme.typography.bodyMedium, color = colors.secondaryContent)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(text = CURRENCY_SYMBOL, style = MaterialTheme.typography.headlineSmall, color = colors.accent)
+            Text(
+                text = amountLabel,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.secondaryContent
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = CURRENCY_SYMBOL,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = colors.accent
+                )
                 BasicTextField(
                     value = amount,
                     onValueChange = onAmountChange,
                     singleLine = true,
                     textStyle = amountStyle.copy(color = colors.content),
                     cursorBrush = SolidColor(colors.accent),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Decimal,
+                        imeAction = ImeAction.Next
+                    ),
                     modifier = Modifier
                         .widthIn(min = FieldMinWidth, max = FieldMaxWidth)
                         .semantics { contentDescription = amountLabel },
                     decorationBox = { field ->
                         if (amount.isEmpty()) {
-                            Text(text = AMOUNT_PLACEHOLDER, style = amountStyle, color = colors.secondaryContent)
+                            Text(
+                                text = AMOUNT_PLACEHOLDER,
+                                style = amountStyle,
+                                color = colors.secondaryContent
+                            )
                         }
                         field()
                     },
@@ -96,7 +114,12 @@ internal fun AmountCard(
 private fun AmountCardPreview() {
     CoinflowTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
-            AmountCard(amount = "35.90", errorRes = null, onAmountChange = {}, modifier = Modifier.padding(16.dp))
+            AmountCard(
+                amount = "35.90",
+                errorRes = null,
+                onAmountChange = {},
+                modifier = Modifier.padding(16.dp)
+            )
         }
     }
 }
