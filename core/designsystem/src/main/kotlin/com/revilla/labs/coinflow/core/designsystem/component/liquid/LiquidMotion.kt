@@ -1,5 +1,7 @@
 package com.revilla.labs.coinflow.core.designsystem.component.liquid
 
+import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.ui.unit.DpOffset
 import kotlin.math.cos
 import kotlin.math.sin
@@ -9,6 +11,19 @@ internal object LiquidMotion {
     const val MENU_ICON_ROTATION_DEGREES = 135f
     const val PRESSED_MENU_BUTTON_SCALE = 0.9f
     const val SCRIM_MAX_ALPHA = 0.5f
+
+    const val BUBBLE_MOVE_MILLIS = 0
+    const val CONTENT_FADE_MILLIS = 0
+    const val MENU_BUTTON_MILLIS = 0
+    const val SCRIM_FADE_MILLIS = 0
+    const val TAB_SELECTION_MILLIS = 0
+    const val TAB_POP_START_SCALE = 0f
+    const val TAB_POP_START_ALPHA = 0f
+    const val GOO_ALPHA_MULTIPLIER = 0f
+    const val GOO_ALPHA_OFFSET = 0f
+
+    val LiquidEasing: Easing = LinearEasing
+    val CssEase: Easing = LinearEasing
 
     private const val FIRST_ACTION_ANGLE_DEGREES = 225.0
     private const val LAST_ACTION_ANGLE_DEGREES = 315.0
@@ -37,4 +52,12 @@ internal object LiquidMotion {
                 LiquidBottomBarDimensions.BubbleCenterOffset,
         )
     }
+
+    fun actionDelayMillis(index: Int, count: Int, isOpening: Boolean): Int = 0
+
+    fun contentFadeDelayMillis(index: Int, count: Int, isOpening: Boolean): Int = 0
+
+    fun actionTarget(index: Int, count: Int): DpOffset = DpOffset.Zero
+
+    fun gooBlurRadiusPx(density: Float): Float = 0f
 }

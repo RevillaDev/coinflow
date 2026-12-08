@@ -7,10 +7,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import org.junit.Assert.assertEquals
@@ -125,6 +127,25 @@ class LiquidBottomBarTest {
     }
 
     @Test
+    fun quickActionsSettleInTheDesignSlots() {
+        showBar(isMenuExpanded = true)
+
+        val menuButton = composeRule.onNodeWithContentDescription(COLLAPSE_LABEL).getUnclippedBoundsInRoot()
+        val menuCenterX = (menuButton.left + menuButton.right) / 2
+        val menuCenterY = (menuButton.top + menuButton.bottom) / 2
+
+        listOf("Nuevo gasto" to DpOffset((-104).dp, (-62).dp), "Presupuesto" to DpOffset(104.dp, (-62).dp))
+            .forEach { (label, slot) ->
+                val action = composeRule.onNodeWithText(label).getUnclippedBoundsInRoot()
+                val bubbleCenterX = (action.left + action.right) / 2
+                val bubbleCenterY = action.bottom - QUICK_ACTION_SIZE / 2
+
+                assertEquals(slot.x.value, (bubbleCenterX - menuCenterX).value, TOLERANCE_DP)
+                assertEquals(slot.y.value, (bubbleCenterY - menuCenterY).value, TOLERANCE_DP)
+            }
+    }
+
+    @Test
     fun closingTheMenuAnimatesTheQuickActionsAway() {
         var isMenuExpanded by mutableStateOf(true)
         composeRule.setContent {
@@ -178,5 +199,7 @@ class LiquidBottomBarTest {
         const val EXPAND_LABEL = "Abrir acciones rápidas"
         const val COLLAPSE_LABEL = "Cerrar acciones rápidas"
         const val SHORT_WAIT_MILLIS = 100L
+        const val TOLERANCE_DP = 1f
+        val QUICK_ACTION_SIZE = 52.dp
     }
 }
