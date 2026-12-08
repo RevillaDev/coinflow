@@ -137,10 +137,24 @@ class TransactionsScreenTest {
     }
 
     @Test
+    fun aSearchWithoutResultsSuggestsAnotherSearch() {
+        show(history.copy(query = "cine", days = emptyList(), count = 0, total = Money.ZERO))
+
+        composeRule.onNode(hasText("No hay gastos que coincidan") and hasText("Prueba con otra palabra o categoría.")).assertIsDisplayed()
+    }
+
+    @Test
     fun anEmptyHistorySaysThereAreNoExpensesYet() {
         show(history.copy(days = emptyList(), count = 0, total = Money.ZERO))
 
         composeRule.onNodeWithText("Aún no registras gastos").assertIsDisplayed()
+    }
+
+    @Test
+    fun anEmptyHistorySuggestsAddingAnExpense() {
+        show(history.copy(days = emptyList(), count = 0, total = Money.ZERO))
+
+        composeRule.onNode(hasText("Aún no registras gastos") and hasText("Toca + y elige Nuevo gasto para registrar el primero.")).assertIsDisplayed()
     }
 
     @Test

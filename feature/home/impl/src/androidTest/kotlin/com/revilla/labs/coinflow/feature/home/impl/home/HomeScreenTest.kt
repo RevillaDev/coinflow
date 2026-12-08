@@ -154,6 +154,13 @@ class HomeScreenTest {
     }
 
     @Test
+    fun anEmptyMonthSuggestsAddingAnExpense() {
+        show(month.copy(spent = Money.ZERO, categoryShares = emptyList(), latestExpenses = emptyList()))
+
+        composeRule.onNode(hasText("Aún no hay gastos este mes") and hasText("Toca + y elige Nuevo gasto para registrar uno.")).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun choosingAMonthInThePickerReportsIt() {
         show(month.copy(isMonthPickerVisible = true))
 

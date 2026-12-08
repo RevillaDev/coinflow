@@ -94,3 +94,34 @@ Suggested commit: `test(a11y): expect screen and section titles to be headings`
 - `docs/design/design-system.md` gains an Accessibility section with the heading rule.
 
 Suggested commit: `feat(a11y): mark screen and section titles as headings`
+
+## Cycle 3 — Empty states
+
+Every empty list says what to do next. One shared `EmptyState(message, hint)` in `:core:designsystem` shows the message and a hint. It merges both into one node, so TalkBack reads them together.
+
+| Screen | Message | Hint |
+|---|---|---|
+| Home, no expenses this month | Aún no hay gastos este mes | Toca + y elige Nuevo gasto para registrar uno. |
+| Transactions, no expenses | Aún no registras gastos | Toca + y elige Nuevo gasto para registrar el primero. |
+| Transactions, no matches | No hay gastos que coincidan | Prueba con otra palabra o categoría. |
+| Budgets, no category budgets | Aún no tienes presupuestos por categoría | Toca + para crear uno. |
+| Statistics, no spending in the period | Aún no hay gastos en este periodo | Elige otro periodo o registra un gasto. |
+
+### Tests first (red)
+
+- `EmptyState` is a stub that draws an empty `Box`.
+- `EmptyStateTest`, 2 tests:
+  - `theMessageAndTheHintAreShown`;
+  - `screenReadersReadTheMessageAndTheHintTogether`, which needs one node with both texts.
+- One test per empty case looks for a single node with the message and its hint:
+  - Home: `anEmptyMonthSuggestsAddingAnExpense`;
+  - Transactions: `anEmptyHistorySuggestsAddingAnExpense` and `aSearchWithoutResultsSuggestsAnotherSearch`;
+  - Budgets: `withoutCategoryBudgetsItSuggestsAddingOne`;
+  - Statistics: `aPeriodWithoutSpendingSuggestsAnotherPeriod`.
+- Expected: all 7 fail because no node is found. The existing message tests keep passing.
+
+Suggested commit: `test(a11y): expect empty states with a hint read as one`
+
+### Implementation (green)
+
+- Pending.

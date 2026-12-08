@@ -127,6 +127,13 @@ class BudgetsScreenTest {
     }
 
     @Test
+    fun withoutCategoryBudgetsItSuggestsAddingOne() {
+        show(budgets.copy(categoryBudgets = emptyList(), overBudgetCount = 0, nearLimitCount = 0, onTrackCount = 0))
+
+        composeRule.onNode(hasText("Aún no tienes presupuestos por categoría") and hasText("Toca + para crear uno.")).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun theTitleIsAHeading() {
         show(budgets)
 

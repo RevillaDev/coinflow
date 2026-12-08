@@ -128,6 +128,13 @@ class StatisticsScreenTest {
     }
 
     @Test
+    fun aPeriodWithoutSpendingSuggestsAnotherPeriod() {
+        show(statistics.copy(total = Money.ZERO, categoryShares = emptyList()))
+
+        composeRule.onNode(hasText("Aún no hay gastos en este periodo") and hasText("Elige otro periodo o registra un gasto.")).assertIsDisplayed()
+    }
+
+    @Test
     fun theTitleAndTheChartsAreHeadings() {
         show(statistics)
 
