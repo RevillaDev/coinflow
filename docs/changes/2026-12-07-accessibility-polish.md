@@ -84,4 +84,13 @@ Suggested commit: `test(a11y): expect screen and section titles to be headings`
 
 ### Implementation (green)
 
-- Pending.
+- `Modifier.semantics { heading() }` is on the title text of:
+  - `HomeHeader` and Home's `SectionHeader`, which covers "Por categoría" and "Últimos movimientos";
+  - `TransactionsScreen`;
+  - `StatisticsScreen`, `CategoryDonutCard` and `MonthlyTrendCard`;
+  - `BudgetsHeader` and `BudgetFormTopBar`;
+  - `ExpenseFormTopBar`, which both expense screens share.
+- The form field labels (`FormSection`: "Monto", "Categoría"…) stay plain text. They label one field each and are not sections to jump to.
+- `docs/design/design-system.md` gains an Accessibility section with the heading rule.
+
+Suggested commit: `feat(a11y): mark screen and section titles as headings`
