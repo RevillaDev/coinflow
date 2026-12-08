@@ -34,6 +34,7 @@ Claude never runs `git commit`. At each checkpoint it stops, shows the test outp
 - A test only needs `testImplementation(project(":core:testing"))`: it brings JUnit, `kotlinx-coroutines-test` and `:core:model`. Feature modules get it from `coinflow.android.feature`.
 - A ViewModel that builds its state with `asLiveData()` touches `Dispatchers.Main` when it is created, so create it in `@Before` (after `MainDispatcherRule` has replaced `Dispatchers.Main`), never in a field initializer, and observe `uiState` with `observeForever` while the test runs.
 - One behaviour per test. Given / when / then separated by blank lines, no comments.
+- To test motion under "Remove animations", create the rule with `createComposeRule(effectContext = object : MotionDurationScale { override val scaleFactor = 0f })`. Then set `mainClock.autoAdvance = false`, change the state and advance the clock by a short time. `LiquidBottomBarWithoutAnimationsTest` is the example.
 - JVM test names are backtick sentences; instrumented test names are camelCase.
 
 ```kotlin
@@ -91,4 +92,9 @@ fun `tapping the month selector opens the month picker`() {
 ./gradlew test
 ./gradlew :feature:expense:impl:testDebugUnitTest
 ./gradlew connectedDebugAndroidTest
+./gradlew :feature:budgets:impl:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.revilla.labs.coinflow.feature.budgets.impl.budgets.BudgetsScreenTest
 ```
+
+The `class` argument runs one test class. It applies to every module in the command, so give each module its own command.
+
+Instrumented tests need a responsive emulator. Use a stable system image, hardware graphics and the three animation scales off in Developer options. Otherwise each test waits seconds for the activity to stop.

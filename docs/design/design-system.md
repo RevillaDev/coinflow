@@ -110,7 +110,7 @@ Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are download
 - Selection indicators: `animateDpAsState` / `animateFloatAsState` with `spring(dampingRatio = Spring.DampingRatioMediumBouncy)`.
 - Color changes: `animateColorAsState(tween(250))`.
 - Liquid effect: blur + alpha threshold (`RenderEffect` on API 31+, simple scale/fade fallback below), bubble offsets with a bouncy spring and per-item delay.
-- Respect the system "remove animations" setting.
+- Respect the system "Remove animations" setting. Drive all motion with `animate*AsState` / `Animatable` specs, because Compose scales them by the system animator duration scale and they finish at once when it is zero. Do not use `withFrameNanos` loops or infinite transitions for motion that carries meaning. `LiquidBottomBarWithoutAnimationsTest` guards the quick-action menu.
 
 ## Accessibility
 

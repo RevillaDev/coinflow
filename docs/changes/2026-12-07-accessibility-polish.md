@@ -1,7 +1,7 @@
 # Accessibility polish
 
 - Date: 2026-12-07
-- Status: In progress
+- Status: Done
 - Branch: `feature/accessibility-polish`
 - Modules: `:core:designsystem`, `:feature:home:impl`, `:feature:transactions:impl`, `:feature:statistics:impl`, `:feature:budgets:impl`, `:feature:expense:impl`
 - Related ADRs: 0008, 0011
@@ -138,3 +138,22 @@ Suggested commit: `test(a11y): expect empty states with a hint read as one`
 - `docs/design/design-system.md` gains the empty-state rule.
 
 Suggested commit: `feat(a11y): suggest a next step on every empty list`
+
+## Cycle 4 — Remove animations
+
+All motion uses `animate*AsState`. Compose runs it with the window's `MotionDurationScale`, which follows the system animator duration scale. With "Remove animations" the scale is zero and each animation ends on its first frame. Nothing needs to change, so this cycle adds guard tests only. They pass from the start and fail if someone later drives motion by hand.
+
+### Guard tests
+
+- `LiquidBottomBarWithoutAnimationsTest.closingTheMenuHidesTheQuickActionsAtOnce`:
+  - the rule runs with a `MotionDurationScale` of zero;
+  - the menu starts open and "Nuevo gasto" is shown;
+  - after closing it and advancing the clock 100 ms, the quick action is gone.
+- `LiquidBottomBarTest.closingTheMenuAnimatesTheQuickActionsAway` is the control. With normal motion the quick action still exists 100 ms after closing, because the spring has not settled. This proves the guard really measures the animation scale.
+- `docs/testing.md` explains:
+  - how to test motion without animations;
+  - how to run a single test class;
+  - which emulator settings keep instrumented tests fast.
+- `docs/design/design-system.md` adds the motion rule.
+
+Suggested commit: `test(designsystem): guard the liquid menu against removed animations`
