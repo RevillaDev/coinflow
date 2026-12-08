@@ -14,12 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
-import com.revilla.labs.coinflow.core.model.MonthSpending
 import com.revilla.labs.coinflow.core.model.Money
+import com.revilla.labs.coinflow.core.model.MonthSpending
 import com.revilla.labs.coinflow.core.ui.format.AmountFormatter
 import com.revilla.labs.coinflow.feature.statistics.impl.R
 import java.time.YearMonth
@@ -55,6 +56,7 @@ internal fun MonthlyTrendCard(
                 text = stringResource(R.string.statistics_last_six_months),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.semantics { heading() },
             )
             Text(
                 text = stringResource(R.string.statistics_average, AmountFormatter.format(average)),

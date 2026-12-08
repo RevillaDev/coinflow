@@ -13,8 +13,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.revilla.labs.coinflow.core.designsystem.component.EmptyState
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.CategoryShare
@@ -45,15 +48,15 @@ internal fun CategoryDonutCard(
             text = stringResource(R.string.statistics_by_category),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.semantics { heading() },
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             DonutChart(shares = shares, total = total, description = description)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 if (shares.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.statistics_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    EmptyState(
+                        message = stringResource(R.string.statistics_empty),
+                        hint = stringResource(R.string.statistics_empty_hint),
                     )
                 }
                 shares.forEach { share -> ShareLegendRow(share = share) }

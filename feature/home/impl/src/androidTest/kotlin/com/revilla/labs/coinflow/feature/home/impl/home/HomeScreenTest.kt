@@ -2,6 +2,8 @@ package com.revilla.labs.coinflow.feature.home.impl.home
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -152,6 +154,13 @@ class HomeScreenTest {
     }
 
     @Test
+    fun anEmptyMonthSuggestsAddingAnExpense() {
+        show(month.copy(spent = Money.ZERO, categoryShares = emptyList(), latestExpenses = emptyList()))
+
+        composeRule.onNode(hasText("Aún no hay gastos este mes") and hasText("Toca + y elige Nuevo gasto para registrar uno.")).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun choosingAMonthInThePickerReportsIt() {
         show(month.copy(isMonthPickerVisible = true))
 
@@ -174,6 +183,15 @@ class HomeScreenTest {
         composeRule.onNodeWithText("Cancelar").performClick()
 
         assertEquals(listOf(HomeAction.MonthPickerDismissed), actions)
+    }
+
+    @Test
+    fun theMonthAndItsSectionsAreHeadings() {
+        show(month)
+
+        composeRule.onNode(hasText("Diciembre 2026") and isHeading()).assertIsDisplayed()
+        composeRule.onNode(hasText("Por categoría") and isHeading()).performScrollTo().assertIsDisplayed()
+        composeRule.onNode(hasText("Últimos movimientos") and isHeading()).performScrollTo().assertIsDisplayed()
     }
 
     private fun show(uiState: HomeUiState) {

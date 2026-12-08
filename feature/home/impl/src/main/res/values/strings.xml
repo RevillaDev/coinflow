@@ -19,6 +19,7 @@
     <string name="home_latest_transactions">Últimos movimientos</string>
     <string name="home_see_all">Ver todo</string>
     <string name="home_no_expenses">Aún no hay gastos este mes</string>
+    <string name="home_no_expenses_hint">Toca + y elige Nuevo gasto para registrar uno.</string>
     <string name="home_month_picker_previous_year">Año anterior</string>
     <string name="home_month_picker_next_year">Año siguiente</string>
     <string name="home_month_picker_cancel">Cancelar</string>

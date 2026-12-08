@@ -46,8 +46,8 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 
 | Category | Light bg / icon | Dark bg / icon | Chart |
 |---|---|---|---|
-| Food | `#FFEFD2` / `#8A5300` | `#463519` / `#F7C46B` | `#F2A93B` |
-| Transport | `#D9F2FC` / `#0B6C93` | `#173B52` / `#7FD3F5` | `#37B6E9` |
+| Food | `#FFEFD2` / `#8A5300` | `#463519` / `#F7C46B` | `#C2700A` (dark `#F2A93B`) |
+| Transport | `#D9F2FC` / `#0B6C93` | `#173B52` / `#7FD3F5` | `#168BBD` (dark `#37B6E9`) |
 | Utilities | `#E4E5FD` / `#3536B8` | `#2F3266` / `#BFC1FF` | `#4B4CED` (dark `#7C7EF7`) |
 | Shopping | `#FFE2D6` / `#B23C12` | `#4A2A22` / `#FFA98A` | `#E8613C` |
 | Health | `#FFE0E6` / `#B0163E` | `#4A2232` / `#FF9DB4` | `#D9467A` |
@@ -58,7 +58,7 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 | Status | Rule | Bar | Text (light / dark) |
 |---|---|---|---|
 | On track | < 85 % | primary | secondary text |
-| Near limit | ≥ 85 % and ≤ 100 % | `#F2A93B` | `#B45309` / `#F5B454` |
+| Near limit | ≥ 85 % and ≤ 100 % | `#C2700A` (dark `#F2A93B`) | `#B45309` / `#F5B454` |
 | Over budget | > 100 % | `#E5484D` | `#C2261F` / `#FF8A84` |
 
 ## Tokens in code
@@ -73,7 +73,13 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 | Brand gradient | `extendedColors.brandGradient.start` / `.end` |
 | Category colors | `extendedColors.categories.food` … `.leisure` (`container`, `content`, `chart`) |
 
-`ColorAccessibilityTest` checks every text pair (≥ 4.5:1) and white icons on the gradient (≥ 3:1) in both themes. A new color pair must be added to that test.
+`ColorAccessibilityTest` checks, in both themes:
+
+- every text pair (≥ 4.5:1);
+- every graphic against what it sits on (≥ 3:1): the budget bars on their track, the summary card accent on its track, each chart color on `surface`;
+- white icons on the gradient (≥ 3:1).
+
+A new color pair must be added to that test. Chart colors and the near-limit bar are deeper in the light theme because the dark-theme amber and cyan are below 3:1 on white.
 
 ## Typography
 
@@ -104,4 +110,9 @@ Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are download
 - Selection indicators: `animateDpAsState` / `animateFloatAsState` with `spring(dampingRatio = Spring.DampingRatioMediumBouncy)`.
 - Color changes: `animateColorAsState(tween(250))`.
 - Liquid effect: blur + alpha threshold (`RenderEffect` on API 31+, simple scale/fade fallback below), bubble offsets with a bouncy spring and per-item delay.
-- Respect the system "remove animations" setting.
+- Respect the system "Remove animations" setting. Drive all motion with `animate*AsState` / `Animatable` specs, because Compose scales them by the system animator duration scale and they finish at once when it is zero. Do not use `withFrameNanos` loops or infinite transitions for motion that carries meaning. `LiquidBottomBarWithoutAnimationsTest` guards the quick-action menu.
+
+## Accessibility
+
+- Screen titles and section titles are semantic headings (`Modifier.semantics { heading() }`), so TalkBack can jump between them. Each screen test checks its headings with `hasText(...) and isHeading()`.
+- An empty list uses `EmptyState(message, hint)` from `:core:designsystem`. The message says what is missing and the hint says what to do next. Both are merged into one node, so TalkBack reads them together.

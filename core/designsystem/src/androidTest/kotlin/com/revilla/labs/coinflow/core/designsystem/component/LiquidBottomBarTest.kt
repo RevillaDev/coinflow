@@ -1,5 +1,8 @@
 package com.revilla.labs.coinflow.core.designsystem.component
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
@@ -121,6 +124,32 @@ class LiquidBottomBarTest {
         assertEquals("new_expense", reportedAction)
     }
 
+    @Test
+    fun closingTheMenuAnimatesTheQuickActionsAway() {
+        var isMenuExpanded by mutableStateOf(true)
+        composeRule.setContent {
+            CoinflowTheme {
+                LiquidBottomBar(
+                    tabs = tabs,
+                    selectedTab = "home",
+                    onTabSelected = {},
+                    quickActions = quickActions,
+                    isMenuExpanded = isMenuExpanded,
+                    onMenuToggle = {},
+                    onQuickActionSelected = {},
+                    expandMenuLabel = EXPAND_LABEL,
+                    collapseMenuLabel = COLLAPSE_LABEL,
+                )
+            }
+        }
+
+        composeRule.mainClock.autoAdvance = false
+        isMenuExpanded = false
+        composeRule.mainClock.advanceTimeBy(SHORT_WAIT_MILLIS)
+
+        composeRule.onNodeWithText("Nuevo gasto").assertExists()
+    }
+
     private fun showBar(
         selectedTab: String? = "home",
         isMenuExpanded: Boolean = false,
@@ -148,5 +177,6 @@ class LiquidBottomBarTest {
     private companion object {
         const val EXPAND_LABEL = "Abrir acciones rápidas"
         const val COLLAPSE_LABEL = "Cerrar acciones rápidas"
+        const val SHORT_WAIT_MILLIS = 100L
     }
 }
