@@ -1,8 +1,11 @@
 package com.revilla.labs.coinflow.feature.expense.impl.add
 
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getAlignmentLinePosition
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -44,6 +47,42 @@ class AddExpenseScreenTest {
         show(emptyForm.copy(amount = "35.90"))
 
         composeRule.onNodeWithText("35.90").assertIsDisplayed()
+    }
+
+    @Test
+    fun theAmountRowIsCenteredInItsCard() {
+        show(emptyForm.copy(amount = "35.90"))
+
+        val label = composeRule.onNodeWithText(AMOUNT).getUnclippedBoundsInRoot()
+        val symbol = composeRule.onNodeWithText(CURRENCY).getUnclippedBoundsInRoot()
+        val field = amountField().getUnclippedBoundsInRoot()
+
+        assertEquals(
+            ((label.left + label.right) / 2).value,
+            ((symbol.left + field.right) / 2).value,
+            TOLERANCE_DP,
+        )
+    }
+
+    @Test
+    fun theAmountFieldHasTheDesignWidth() {
+        show(emptyForm.copy(amount = "5"))
+
+        val field = amountField().getUnclippedBoundsInRoot()
+
+        assertEquals(AMOUNT_FIELD_WIDTH_DP, (field.right - field.left).value, TOLERANCE_DP)
+    }
+
+    @Test
+    fun theCurrencySitsOnTheAmountBaseline() {
+        show(emptyForm.copy(amount = "35.90"))
+
+        val symbol = composeRule.onNodeWithText(CURRENCY)
+        val field = amountField()
+        val symbolBaseline = symbol.getUnclippedBoundsInRoot().top + symbol.getAlignmentLinePosition(FirstBaseline)
+        val amountBaseline = field.getUnclippedBoundsInRoot().top + field.getAlignmentLinePosition(FirstBaseline)
+
+        assertEquals(amountBaseline.value, symbolBaseline.value, TOLERANCE_DP)
     }
 
     @Test
@@ -153,6 +192,8 @@ class AddExpenseScreenTest {
         composeRule.onNode(hasText("Nuevo gasto") and isHeading()).assertIsDisplayed()
     }
 
+    private fun amountField() = composeRule.onNode(hasSetTextAction() and hasContentDescription(AMOUNT))
+
     private fun show(uiState: AddExpenseUiState) {
         composeRule.setContent {
             CoinflowTheme {
@@ -163,6 +204,9 @@ class AddExpenseScreenTest {
 
     private companion object {
         const val AMOUNT = "Monto"
+        const val CURRENCY = "S/"
+        const val AMOUNT_FIELD_WIDTH_DP = 170f
+        const val TOLERANCE_DP = 1f
         const val NOTE = "Nota"
         const val SAVE = "Guardar gasto"
     }
