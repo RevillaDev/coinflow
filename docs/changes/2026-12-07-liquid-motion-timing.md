@@ -95,3 +95,14 @@ Suggested commit: `test(designsystem): expect the liquid menu to follow the desi
 - `docs/design/design-system.md` describes the liquid motion with these values.
 
 Suggested commit: `feat(designsystem): give the liquid menu the design timing and goo`
+
+## Crisp edges
+
+The canvas filter ends with `feBlend in="SourceGraphic" in2="goo"`. That draws the shapes, sharp, on top of their melted version, so each bubble keeps a clean round edge while the goo joins them. The app only drew the melted version, so its edges looked softer.
+
+- `LiquidShapes` (new file): the menu button blob and the bubbles, which used to live inside `LiquidLayer`.
+- `LiquidLayer` draws `LiquidShapes` twice: first with the gooey `RenderEffect`, then plain on top. Below API 31 the effect is `null` and both copies match.
+- This only changes how the pixels look. No test can see it, so there is no red phase; check it by eye next to the canvas.
+- This change was made at night while the user was away. It has not been compiled or run, because the remote shell cannot reach the Gradle distribution. Build and look at it before integrating the branch.
+
+Suggested commit: `feat(designsystem): draw crisp liquid shapes over the goo`
