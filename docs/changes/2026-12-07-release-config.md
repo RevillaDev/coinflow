@@ -23,3 +23,17 @@ These are configuration changes with nothing to unit-test, so there is no red ph
 - `app/build.gradle.kts`: `versionName` goes from "1.0" to "1.0.0".
 
 Suggested commit: `build(app): set version 1.0.0`
+
+## App icon
+
+- The design is the "Icono de la app" artboard in the canvas. It shows the launcher masks, the themed icon and small sizes.
+- `drawable/ic_launcher_background.xml`: the brand gradient, from `#2A93E0` at the top left to `#4B4CED` at the bottom right.
+- `drawable/ic_launcher_foreground.xml`: two white strokes, 6 dp wide, on the 108 dp canvas.
+  - A ring of radius 24 around the center.
+  - A wave across it, with round caps.
+  - Both stay inside the 66 dp safe zone, so no launcher mask crops them.
+- The adaptive icons in `mipmap-anydpi` (`ic_launcher`, `ic_launcher_round`) keep using these layers. The foreground also serves as the `monochrome` layer for themed icons on Android 13+.
+- The template `.webp` icons in `mipmap-mdpi` … `mipmap-xxxhdpi` are deleted. With `minSdk` 26 every device uses the adaptive icon.
+- The design canvas's light palette now shows the deeper chart and near-limit colors from the accessibility polish.
+
+Suggested commit: `feat(app): add the Coinflow launcher icon`
