@@ -2,6 +2,8 @@ package com.revilla.labs.coinflow.feature.statistics.impl.statistics
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -10,8 +12,8 @@ import androidx.compose.ui.test.performScrollTo
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.CategoryShare
-import com.revilla.labs.coinflow.core.model.MonthSpending
 import com.revilla.labs.coinflow.core.model.Money
+import com.revilla.labs.coinflow.core.model.MonthSpending
 import com.revilla.labs.coinflow.feature.statistics.impl.domain.MonthComparison
 import com.revilla.labs.coinflow.feature.statistics.impl.domain.StatisticsPeriod
 import java.time.YearMonth
@@ -123,6 +125,15 @@ class StatisticsScreenTest {
         show(statistics.copy(total = Money.ZERO, categoryShares = emptyList()))
 
         composeRule.onNodeWithText("Aún no hay gastos en este periodo").assertIsDisplayed()
+    }
+
+    @Test
+    fun theTitleAndTheChartsAreHeadings() {
+        show(statistics)
+
+        composeRule.onNode(hasText("Estadísticas") and isHeading()).assertIsDisplayed()
+        composeRule.onNode(hasText("Gasto por categoría") and isHeading()).performScrollTo().assertIsDisplayed()
+        composeRule.onNode(hasText("Últimos 6 meses") and isHeading()).performScrollTo().assertIsDisplayed()
     }
 
     private fun show(uiState: StatisticsUiState) {

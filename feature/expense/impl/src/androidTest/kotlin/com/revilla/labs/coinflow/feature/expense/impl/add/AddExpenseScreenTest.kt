@@ -5,6 +5,8 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -142,6 +144,13 @@ class AddExpenseScreenTest {
         composeRule.onNodeWithContentDescription("Volver").performClick()
 
         assertEquals(listOf(AddExpenseAction.BackClicked), actions)
+    }
+
+    @Test
+    fun theTitleIsAHeading() {
+        show(emptyForm)
+
+        composeRule.onNode(hasText("Nuevo gasto") and isHeading()).assertIsDisplayed()
     }
 
     private fun show(uiState: AddExpenseUiState) {

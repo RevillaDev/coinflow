@@ -3,7 +3,7 @@
 - Date: 2026-12-07
 - Status: In progress
 - Branch: `feature/accessibility-polish`
-- Modules: `:core:designsystem`
+- Modules: `:core:designsystem`, `:feature:home:impl`, `:feature:transactions:impl`, `:feature:statistics:impl`, `:feature:budgets:impl`, `:feature:expense:impl`
 - Related ADRs: 0008, 0011
 
 ## Goal
@@ -58,3 +58,30 @@ Suggested commit: `test(designsystem): check graphic contrast in both themes`
 - `docs/design/design-system.md` has the new values and lists what `ColorAccessibilityTest` checks.
 
 Suggested commit: `fix(designsystem): deepen light chart and near-limit colors`
+
+## Cycle 2 — Headings
+
+TalkBack can jump from heading to heading, so every screen title and every section title is a semantic heading.
+
+| Screen | Headings |
+|---|---|
+| Home | The month ("Diciembre 2026"), "Por categoría", "Últimos movimientos" |
+| Transactions | "Movimientos" (day headers already are) |
+| Statistics | "Estadísticas", "Gasto por categoría", "Últimos 6 meses" |
+| Budgets | "Presupuestos" |
+| Budget form | "Nuevo presupuesto" / "Editar presupuesto" |
+| Add expense, edit expense | "Nuevo gasto", "Editar gasto" |
+
+### Tests first (red)
+
+- Each screen test gains one test that looks for its texts with `hasText(...) and isHeading()`.
+- Home: `theMonthAndItsSectionsAreHeadings`.
+- Statistics: `theTitleAndTheChartsAreHeadings`.
+- Transactions, Budgets, budget form, add expense and edit expense: `theTitleIsAHeading`.
+- No text is a heading yet, so all 7 tests fail because no node is found.
+
+Suggested commit: `test(a11y): expect screen and section titles to be headings`
+
+### Implementation (green)
+
+- Pending.

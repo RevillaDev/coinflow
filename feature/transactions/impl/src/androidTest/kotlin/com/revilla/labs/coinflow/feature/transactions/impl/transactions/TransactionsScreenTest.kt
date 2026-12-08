@@ -4,6 +4,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -139,6 +141,13 @@ class TransactionsScreenTest {
         show(history.copy(days = emptyList(), count = 0, total = Money.ZERO))
 
         composeRule.onNodeWithText("Aún no registras gastos").assertIsDisplayed()
+    }
+
+    @Test
+    fun theTitleIsAHeading() {
+        show(history)
+
+        composeRule.onNode(hasText("Movimientos") and isHeading()).assertIsDisplayed()
     }
 
     private fun show(uiState: TransactionsUiState) {

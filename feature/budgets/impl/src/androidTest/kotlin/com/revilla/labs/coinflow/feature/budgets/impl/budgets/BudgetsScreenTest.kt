@@ -1,6 +1,8 @@
 package com.revilla.labs.coinflow.feature.budgets.impl.budgets
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -122,6 +124,13 @@ class BudgetsScreenTest {
         show(budgets.copy(categoryBudgets = emptyList(), overBudgetCount = 0, nearLimitCount = 0, onTrackCount = 0))
 
         composeRule.onNodeWithText("Aún no tienes presupuestos por categoría").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun theTitleIsAHeading() {
+        show(budgets)
+
+        composeRule.onNode(hasText("Presupuestos") and isHeading()).assertIsDisplayed()
     }
 
     private fun show(uiState: BudgetsUiState) {
