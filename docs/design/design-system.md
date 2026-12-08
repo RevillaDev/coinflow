@@ -115,3 +115,4 @@ Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are download
 ## Accessibility
 
 - Screen titles and section titles are semantic headings (`Modifier.semantics { heading() }`), so TalkBack can jump between them. Each screen test checks its headings with `hasText(...) and isHeading()`.
+- An empty list uses `EmptyState(message, hint)` from `:core:designsystem`. The message says what is missing and the hint says what to do next. Both are merged into one node, so TalkBack reads them together.

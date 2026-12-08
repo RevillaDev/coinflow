@@ -7,12 +7,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.revilla.labs.coinflow.core.designsystem.component.EmptyState
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Budget
 import com.revilla.labs.coinflow.core.model.BudgetProgress
@@ -35,11 +35,10 @@ internal fun CategoryBudgetsCard(
             .padding(horizontal = BudgetsDimensions.CardPadding, vertical = 4.dp),
     ) {
         if (budgets.isEmpty()) {
-            Text(
-                text = stringResource(R.string.budgets_empty),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 16.dp),
+            EmptyState(
+                message = stringResource(R.string.budgets_empty),
+                hint = stringResource(R.string.budgets_empty_hint),
+                modifier = Modifier.padding(vertical = 20.dp),
             )
         }
         budgets.forEachIndexed { index, progress ->

@@ -124,4 +124,17 @@ Suggested commit: `test(a11y): expect empty states with a hint read as one`
 
 ### Implementation (green)
 
-- Pending.
+- `EmptyState` is a centered `Column` with `semantics(mergeDescendants = true)`.
+  - The message is `titleSmall` in `onSurface`.
+  - The hint is `bodySmall` in `onSurfaceVariant`.
+  - Both pairs are already checked on `surface` and `background`.
+  - Callers add their own padding.
+- New strings: `home_no_expenses_hint`, `transactions_empty_hint`, `transactions_no_results_hint`, `budgets_empty_hint` and `statistics_empty_hint`.
+- Where it is used:
+  - `LatestTransactionsSection` (Home);
+  - `HistoryEmptyMessage` (Transactions), which picks the empty or no-results texts;
+  - `CategoryBudgetsCard` (Budgets);
+  - `CategoryDonutCard` (Statistics).
+- `docs/design/design-system.md` gains the empty-state rule.
+
+Suggested commit: `feat(a11y): suggest a next step on every empty list`

@@ -23,6 +23,7 @@
     <string name="budgets_status_over">Excedido por %1$s</string>
     <string name="budgets_spent_of_limit">%1$s / %2$s</string>
     <string name="budgets_empty">Aún no tienes presupuestos por categoría</string>
+    <string name="budgets_empty_hint">Toca + para crear uno.</string>
     <string name="budget_form_new_title">Nuevo presupuesto</string>
     <string name="budget_form_edit_title">Editar presupuesto</string>
     <string name="budget_form_back">Volver</string>

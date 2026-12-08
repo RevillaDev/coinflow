@@ -11,4 +11,6 @@
     <string name="transactions_yesterday">Ayer · %1$s</string>
     <string name="transactions_empty">Aún no registras gastos</string>
     <string name="transactions_no_results">No hay gastos que coincidan</string>
+    <string name="transactions_empty_hint">Toca + y elige Nuevo gasto para registrar el primero.</string>
+    <string name="transactions_no_results_hint">Prueba con otra palabra o categoría.</string>
 </resources>

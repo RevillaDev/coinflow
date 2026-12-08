@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.revilla.labs.coinflow.core.designsystem.component.EmptyState
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.CategoryShare
@@ -53,10 +54,9 @@ internal fun CategoryDonutCard(
             DonutChart(shares = shares, total = total, description = description)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 if (shares.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.statistics_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    EmptyState(
+                        message = stringResource(R.string.statistics_empty),
+                        hint = stringResource(R.string.statistics_empty_hint),
                     )
                 }
                 shares.forEach { share -> ShareLegendRow(share = share) }
