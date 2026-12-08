@@ -15,10 +15,10 @@ internal object LiquidBottomBarDimensions {
     val MenuIconSize = 28.dp
     val QuickActionSize = 52.dp
     val QuickActionIconSize = 22.dp
-    val QuickActionRadius = 110.dp
-    val MenuAreaWidth = 300.dp
+    val MenuAreaWidth = 340.dp
     val MenuAreaHeight = 230.dp
     val LabelShape = RoundedCornerShape(10.dp)
+    val LabelGap = 8.dp
     val MenuButtonBottomPadding = BarOuterPadding + BarHeight - MenuButtonSize / 2
     val BubbleCenterOffset = (MenuButtonSize - QuickActionSize) / 2
 }

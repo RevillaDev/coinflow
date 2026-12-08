@@ -13,20 +13,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.IntOffset
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 
 @Composable
 internal fun BoxScope.LiquidLayer(
-    actionCount: Int,
-    menuProgress: Float,
+    menuButtonProgress: Float,
+    actionProgress: List<Float>,
     isMenuVisible: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val gradient = CoinflowTheme.extendedColors.brandGradient
     val brush = Brush.linearGradient(listOf(gradient.start, gradient.end))
-    val gooeyEffect = remember { gooeyRenderEffect() }
+    val density = LocalDensity.current.density
+    val gooeyEffect = remember(density) { gooeyRenderEffect(density) }
 
     Box(
         modifier = modifier
@@ -38,23 +40,23 @@ internal fun BoxScope.LiquidLayer(
                 .align(Alignment.BottomCenter)
                 .size(LiquidBottomBarDimensions.MenuButtonSize)
                 .graphicsLayer {
-                    val pressedScale = 1f - (1f - LiquidMotion.PRESSED_MENU_BUTTON_SCALE) * menuProgress.coerceIn(0f, 1f)
+                    val pressedScale = 1f - (1f - LiquidMotion.PRESSED_MENU_BUTTON_SCALE) * menuButtonProgress
                     scaleX = pressedScale
                     scaleY = pressedScale
                 }
                 .background(brush, CircleShape),
         )
         if (isMenuVisible) {
-            repeat(actionCount) { index ->
-                val actionProgress = LiquidMotion.staggeredProgress(menuProgress, index)
-                val offset = LiquidMotion.bubbleOffset(index, actionCount, actionProgress)
+            actionProgress.forEachIndexed { index, progress ->
+                val target = LiquidMotion.actionTarget(index, actionProgress.size)
+                val offset = LiquidMotion.bubbleOffset(target, progress)
                 Box(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .offset { IntOffset(offset.x.roundToPx(), offset.y.roundToPx()) }
                         .size(LiquidBottomBarDimensions.QuickActionSize)
                         .graphicsLayer {
-                            val scale = LiquidMotion.bubbleScale(actionProgress)
+                            val scale = LiquidMotion.bubbleScale(progress)
                             scaleX = scale
                             scaleY = scale
                         }
@@ -74,7 +76,7 @@ private fun LiquidLayerPreview() {
                 .size(LiquidBottomBarDimensions.MenuAreaWidth, LiquidBottomBarDimensions.MenuAreaHeight)
                 .background(MaterialTheme.colorScheme.background),
         ) {
-            LiquidLayer(actionCount = 2, menuProgress = 1f, isMenuVisible = true)
+            LiquidLayer(menuButtonProgress = 1f, actionProgress = listOf(1f, 1f), isMenuVisible = true)
         }
     }
 }

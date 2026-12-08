@@ -1,7 +1,7 @@
 # Liquid motion timing
 
 - Date: 2026-12-07
-- Status: In progress
+- Status: Done
 - Branch: `feature/liquid-motion-timing`
 - Modules: `:core:designsystem`
 - Related ADRs: 0008
@@ -63,4 +63,35 @@ Suggested commit: `test(designsystem): expect the liquid menu to follow the desi
 
 ## Implementation (green)
 
-- Pending.
+- `LiquidMotion` holds the design values:
+  - durations: 700, 220, 500, 300 and 460 ms;
+  - the 70 ms stagger, reversed when closing;
+  - the 200 ms content lag;
+  - the slots: left, top and right; 2 actions use left and right, 1 action uses top;
+  - `LiquidEasing` and `CssEase` as `CubicBezierEasing`;
+  - the tab pop start values;
+  - the goo constants and `gooBlurRadiusPx`.
+
+  The old spring, the 12 % stagger and the 110 dp arc are gone.
+- `liquidMenuMotion(isMenuExpanded, actionCount)` (new file `LiquidMenuMotion.kt`) runs one `updateTransition`, with a `tween` for each of these:
+  - the scrim;
+  - the menu button;
+  - each bubble, delayed by its stagger;
+  - each bubble's content, delayed by its lag.
+
+  The menu stays composed while the transition runs (`currentState || targetState`). Everything is still a Compose animation, so "Remove animations" ends it at once.
+- `LiquidBottomBar` passes those values to `MenuScrim`, `LiquidLayer`, `QuickActionButton` and `MenuButton`.
+- `QuickActionButton`:
+  - scales the label and the bubble together around the bubble's center, like the canvas's `<a>`;
+  - fades with the content alpha;
+  - has 8 dp between the label and the bubble (`LabelGap`).
+- `MenuScrim` uses `#141822` at 50 %.
+- `BottomBarTab`:
+  - an `Animatable` pops a newly selected tab in from 0.6 and 0.3 over 460 ms;
+  - the deselected one drops its highlight at once;
+  - the tab that starts selected shows without a pop, so previews and the first frame look settled.
+- `gooeyRenderEffect(density)` uses the density-aware blur radius and the design's alpha × 22 − 2550.
+- `MenuAreaWidth` grows from 300 to 340 dp, so the overshoot and the labels of the side slots stay inside it.
+- `docs/design/design-system.md` describes the liquid motion with these values.
+
+Suggested commit: `feat(designsystem): give the liquid menu the design timing and goo`
