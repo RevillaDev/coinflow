@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -31,9 +32,11 @@ import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.feature.expense.impl.R
 
 private val CardShape = RoundedCornerShape(24.dp)
-private val FieldMinWidth = 80.dp
-private val FieldMaxWidth = 220.dp
+private val FieldWidth = 170.dp
 private val AmountFontSize = 48.sp
+private val CurrencyFontSize = 28.sp
+private val CurrencyLineHeight = 34.sp
+private val LabelFontSize = 13.sp
 private const val CURRENCY_SYMBOL = "S/"
 private const val AMOUNT_PLACEHOLDER = "0.00"
 
@@ -47,6 +50,11 @@ internal fun AmountCard(
     val colors = CoinflowTheme.extendedColors.summaryCard
     val amountLabel = stringResource(R.string.expense_form_amount)
     val amountStyle = MaterialTheme.typography.displaySmall.copy(fontSize = AmountFontSize)
+    val currencyStyle = MaterialTheme.typography.headlineSmall.copy(
+        fontSize = CurrencyFontSize,
+        lineHeight = CurrencyLineHeight,
+        fontWeight = FontWeight.Medium,
+    )
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(
@@ -60,17 +68,15 @@ internal fun AmountCard(
         ) {
             Text(
                 text = amountLabel,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = LabelFontSize),
                 color = colors.secondaryContent
             )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = CURRENCY_SYMBOL,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = colors.accent
+                    style = currencyStyle,
+                    color = colors.accent,
+                    modifier = Modifier.alignByBaseline(),
                 )
                 BasicTextField(
                     value = amount,
@@ -83,7 +89,8 @@ internal fun AmountCard(
                         imeAction = ImeAction.Next
                     ),
                     modifier = Modifier
-                        .widthIn(min = FieldMinWidth, max = FieldMaxWidth)
+                        .alignByBaseline()
+                        .width(FieldWidth)
                         .semantics { contentDescription = amountLabel },
                     decorationBox = { field ->
                         if (amount.isEmpty()) {

@@ -28,4 +28,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-07 | [Budgets](2026-12-07-budgets.md) | Done |
 | 2026-12-07 | [Statistics](2026-12-07-statistics.md) | Done |
 | 2026-12-07 | [Accessibility polish](2026-12-07-accessibility-polish.md) | Done |
-| 2026-12-07 | [Amount card centering](2026-12-07-amount-card-centering.md) | In progress |
+| 2026-12-07 | [Amount card centering](2026-12-07-amount-card-centering.md) | Done |

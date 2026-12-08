@@ -1,7 +1,6 @@
 package com.revilla.labs.coinflow.feature.expense.impl.add
 
 import androidx.compose.ui.layout.FirstBaseline
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
@@ -16,8 +15,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.unit.Dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.PaymentMethod
@@ -53,19 +50,27 @@ class AddExpenseScreenTest {
     }
 
     @Test
-    fun aShortAmountStaysCenteredInItsCard() {
-        show(emptyForm.copy(amount = "5"))
+    fun theAmountRowIsCenteredInItsCard() {
+        show(emptyForm.copy(amount = "35.90"))
 
         val label = composeRule.onNodeWithText(AMOUNT).getUnclippedBoundsInRoot()
         val symbol = composeRule.onNodeWithText(CURRENCY).getUnclippedBoundsInRoot()
         val field = amountField().getUnclippedBoundsInRoot()
-        val amountEnd = field.left + amountTextWidth()
 
         assertEquals(
             ((label.left + label.right) / 2).value,
-            ((symbol.left + amountEnd) / 2).value,
-            CENTER_TOLERANCE_DP,
+            ((symbol.left + field.right) / 2).value,
+            TOLERANCE_DP,
         )
+    }
+
+    @Test
+    fun theAmountFieldHasTheDesignWidth() {
+        show(emptyForm.copy(amount = "5"))
+
+        val field = amountField().getUnclippedBoundsInRoot()
+
+        assertEquals(AMOUNT_FIELD_WIDTH_DP, (field.right - field.left).value, TOLERANCE_DP)
     }
 
     @Test
@@ -77,7 +82,7 @@ class AddExpenseScreenTest {
         val symbolBaseline = symbol.getUnclippedBoundsInRoot().top + symbol.getAlignmentLinePosition(FirstBaseline)
         val amountBaseline = field.getUnclippedBoundsInRoot().top + field.getAlignmentLinePosition(FirstBaseline)
 
-        assertEquals(amountBaseline.value, symbolBaseline.value, BASELINE_TOLERANCE_DP)
+        assertEquals(amountBaseline.value, symbolBaseline.value, TOLERANCE_DP)
     }
 
     @Test
@@ -189,12 +194,6 @@ class AddExpenseScreenTest {
 
     private fun amountField() = composeRule.onNode(hasSetTextAction() and hasContentDescription(AMOUNT))
 
-    private fun amountTextWidth(): Dp {
-        val layouts = mutableListOf<TextLayoutResult>()
-        amountField().fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
-        return with(composeRule.density) { layouts.first().getLineRight(0).toDp() }
-    }
-
     private fun show(uiState: AddExpenseUiState) {
         composeRule.setContent {
             CoinflowTheme {
@@ -206,8 +205,8 @@ class AddExpenseScreenTest {
     private companion object {
         const val AMOUNT = "Monto"
         const val CURRENCY = "S/"
-        const val CENTER_TOLERANCE_DP = 1f
-        const val BASELINE_TOLERANCE_DP = 1f
+        const val AMOUNT_FIELD_WIDTH_DP = 170f
+        const val TOLERANCE_DP = 1f
         const val NOTE = "Nota"
         const val SAVE = "Guardar gasto"
     }
