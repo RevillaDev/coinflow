@@ -109,7 +109,16 @@ Amounts use tabular figures (`fontFeatureSettings = "tnum"`). Fonts are download
 
 - Selection indicators: `animateDpAsState` / `animateFloatAsState` with `spring(dampingRatio = Spring.DampingRatioMediumBouncy)`.
 - Color changes: `animateColorAsState(tween(250))`.
-- Liquid effect: blur + alpha threshold (`RenderEffect` on API 31+, simple scale/fade fallback below), bubble offsets with a bouncy spring and per-item delay.
+- Liquid menu: follows the canvas ("Inicio" artboard). The values live in `LiquidMotion` and `LiquidMotionTest` checks them.
+  - The liquid curve is `cubic-bezier(.68, -0.4, .27, 1.4)`. It backs off at the start and overshoots at the end.
+  - Bubbles: 700 ms on that curve. Each one starts 70 ms after the previous, in reverse order when closing. They grow from 0.4 and settle at (±104, −62), plus (0, −122) when there is a third action.
+  - Each bubble's icon and label fade in over 220 ms (CSS `ease`), 200 ms after the bubble starts, and fade out at once.
+  - The menu button shrinks to 0.9 and its icon turns 135°, over 500 ms on the liquid curve.
+  - The scrim, `#141822` at 50 %, fades over 300 ms (CSS `ease`).
+  - A newly selected tab pops from scale 0.6 and opacity 0.3 over 460 ms on the liquid curve. The old one goes at once.
+- Liquid effect: blur plus alpha threshold, using `RenderEffect` on API 31+, as in the canvas's `feGaussianBlur stdDeviation 9` with alpha × 22 − 10.
+  - The blur is 9 dp at any density. Android takes a radius, so the radius is `(9 dp in px − 0.5) / 0.57735`.
+  - Below API 31 the bubbles still move and scale, without melting.
 - Respect the system "Remove animations" setting. Drive all motion with `animate*AsState` / `Animatable` specs, because Compose scales them by the system animator duration scale and they finish at once when it is zero. Do not use `withFrameNanos` loops or infinite transitions for motion that carries meaning. `LiquidBottomBarWithoutAnimationsTest` guards the quick-action menu.
 
 ## Accessibility

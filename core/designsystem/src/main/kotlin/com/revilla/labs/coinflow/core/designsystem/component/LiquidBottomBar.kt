@@ -1,8 +1,5 @@
 package com.revilla.labs.coinflow.core.designsystem.component
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -27,6 +23,7 @@ import com.revilla.labs.coinflow.core.designsystem.component.liquid.MenuButton
 import com.revilla.labs.coinflow.core.designsystem.component.liquid.MenuScrim
 import com.revilla.labs.coinflow.core.designsystem.component.liquid.PreviewBottomBarItems
 import com.revilla.labs.coinflow.core.designsystem.component.liquid.QuickActionButton
+import com.revilla.labs.coinflow.core.designsystem.component.liquid.liquidMenuMotion
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 
 @Composable
@@ -42,12 +39,7 @@ fun <T, A> LiquidBottomBar(
     collapseMenuLabel: String,
     modifier: Modifier = Modifier,
 ) {
-    val menuProgress by animateFloatAsState(
-        targetValue = if (isMenuExpanded) 1f else 0f,
-        animationSpec = spring(dampingRatio = LiquidMotion.MENU_DAMPING_RATIO, stiffness = Spring.StiffnessLow),
-        label = "liquidMenuProgress",
-    )
-    val isMenuVisible = isMenuExpanded || menuProgress > 0f
+    val motion = liquidMenuMotion(isMenuExpanded = isMenuExpanded, actionCount = quickActions.size)
 
     Box(modifier = modifier.fillMaxSize()) {
         FloatingBar(
@@ -56,8 +48,8 @@ fun <T, A> LiquidBottomBar(
             onTabSelected = onTabSelected,
             modifier = Modifier.align(Alignment.BottomCenter),
         )
-        if (isMenuVisible) {
-            MenuScrim(progress = menuProgress, onDismiss = onMenuToggle)
+        if (motion.isVisible) {
+            MenuScrim(progress = motion.scrimProgress, onDismiss = onMenuToggle)
         }
         Box(
             modifier = Modifier
@@ -68,24 +60,25 @@ fun <T, A> LiquidBottomBar(
                 .height(LiquidBottomBarDimensions.MenuAreaHeight),
         ) {
             LiquidLayer(
-                actionCount = quickActions.size,
-                menuProgress = menuProgress,
-                isMenuVisible = isMenuVisible,
+                menuButtonProgress = motion.menuButtonProgress,
+                actionProgress = motion.actionProgress,
+                isMenuVisible = motion.isVisible,
             )
-            if (isMenuVisible) {
+            if (motion.isVisible) {
                 quickActions.forEachIndexed { index, action ->
-                    val actionProgress = LiquidMotion.staggeredProgress(menuProgress, index)
+                    val progress = motion.actionProgress[index]
                     QuickActionButton(
                         action = action,
-                        progress = actionProgress,
-                        offset = LiquidMotion.bubbleOffset(index, quickActions.size, actionProgress),
+                        progress = progress,
+                        contentAlpha = motion.actionContentAlpha[index],
+                        offset = LiquidMotion.bubbleOffset(LiquidMotion.actionTarget(index, quickActions.size), progress),
                         onClick = { onQuickActionSelected(action.value) },
                     )
                 }
             }
             MenuButton(
                 isMenuExpanded = isMenuExpanded,
-                menuProgress = menuProgress,
+                menuProgress = motion.menuButtonProgress,
                 expandMenuLabel = expandMenuLabel,
                 collapseMenuLabel = collapseMenuLabel,
                 onClick = onMenuToggle,
