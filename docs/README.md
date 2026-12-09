@@ -12,6 +12,7 @@ Offline-first Android expense tracker built with Jetpack Compose, Navigation 3, 
 | [dependencies.md](dependencies.md) | Libraries in use, pending additions and the reason for each |
 | [build-logic.md](build-logic.md) | Convention plugins: what each applies and where to use it |
 | [git-workflow.md](git-workflow.md) | Branching model (main, feature, release, bugfix, hotfix), naming and merge flow |
+| [release.md](release.md) | Upload key, Play App Signing and how to build and check a signed bundle |
 | [design/design-system.md](design/design-system.md) | Color tokens (light/dark), typography, components, motion |
 | [design/screens.md](design/screens.md) | Screen inventory and link to the design canvas |
 | [adr/](adr/README.md) | Architecture Decision Records |
