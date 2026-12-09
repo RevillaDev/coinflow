@@ -17,13 +17,15 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 
+private val ScrimColor = Color(0xFF141822)
+
 @Composable
 internal fun MenuScrim(progress: Float, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
             .graphicsLayer { alpha = progress.coerceIn(0f, 1f) }
-            .background(Color.Black.copy(alpha = LiquidMotion.SCRIM_MAX_ALPHA))
+            .background(ScrimColor.copy(alpha = LiquidMotion.SCRIM_MAX_ALPHA))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
