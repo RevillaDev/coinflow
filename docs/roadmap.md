@@ -54,8 +54,8 @@ Each feature includes: `:feature:<name>:api` and `:impl`, ViewModel tests (Actio
 
 | # | Branch | Scope | Status |
 |---|---|---|---|
-| 5.1 | `feature/accessibility-polish` | Contrast audit, content descriptions, respect "remove animations", empty states | 🔄 |
-| 5.2 | `feature/release-config` | App icon, R8 rules check, version name | ⬜ |
+| 5.1 | `feature/accessibility-polish` | Contrast audit, content descriptions, respect "remove animations", empty states | ✅ |
+| 5.2 | `feature/release-config` | App icon, R8 rules check, version name | 🔄 |
 | 5.3 | `release/1.0` (created by the developer) | Stabilization with `bugfix/` branches, then publish | ⬜ |
 
 ## After 1.0

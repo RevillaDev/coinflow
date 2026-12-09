@@ -42,6 +42,10 @@ Source of truth for colors, typography, components and motion. Implemented in `:
 
 `linear-gradient(135deg, #2A93E0 → #4B4CED)` for the liquid FAB, its quick-action bubbles and the active bottom-bar tab. White icons on it reach ≥ 3.3:1 (non-text minimum 3:1). Do not place body text on the gradient.
 
+### App icon
+
+An adaptive vector icon: a white coin ring crossed by a wave on the brand gradient. Its foreground doubles as the monochrome layer for themed icons. Source: `app/src/main/res/drawable/ic_launcher_*.xml`; design: canvas artboard "Icono de la app".
+
 ### Category colors
 
 | Category | Light bg / icon | Dark bg / icon | Chart |

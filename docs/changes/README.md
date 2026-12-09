@@ -30,3 +30,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-07 | [Accessibility polish](2026-12-07-accessibility-polish.md) | Done |
 | 2026-12-07 | [Amount card centering](2026-12-07-amount-card-centering.md) | Done |
 | 2026-12-07 | [Liquid motion timing](2026-12-07-liquid-motion-timing.md) | Done |
+| 2026-12-07 | [Release configuration](2026-12-07-release-config.md) | Done |
