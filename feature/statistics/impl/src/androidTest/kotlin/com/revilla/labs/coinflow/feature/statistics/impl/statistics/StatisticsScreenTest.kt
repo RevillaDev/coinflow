@@ -72,7 +72,7 @@ class StatisticsScreenTest {
     fun theDonutShowsTheTotalAndTheLegend() {
         show(statistics)
 
-        composeRule.onNodeWithText("S/ 2,184.50").assertIsDisplayed()
+        composeRule.onNodeWithText("S/ 2,184").assertIsDisplayed()
         composeRule.onNodeWithText("Comida").assertIsDisplayed()
         composeRule.onNodeWithText("34%").assertIsDisplayed()
     }
@@ -155,6 +155,13 @@ class StatisticsScreenTest {
         assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Comida es tu mayor gasto este mes."))
     }
 
+    @Test
+    fun theDonutTotalUsesTheDesignSize() {
+        show(statistics)
+
+        assertEquals(DONUT_TOTAL_SIZE, fontSizeOf("S/ 2,184"))
+    }
+
     private fun fontSizeOf(text: String): TextUnit {
         val layouts = mutableListOf<TextLayoutResult>()
         composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
@@ -171,6 +178,7 @@ class StatisticsScreenTest {
     }
 
     private companion object {
+        val DONUT_TOTAL_SIZE = 17.sp
         val SECONDARY_TEXT_SIZE = 13.sp
     }
 }

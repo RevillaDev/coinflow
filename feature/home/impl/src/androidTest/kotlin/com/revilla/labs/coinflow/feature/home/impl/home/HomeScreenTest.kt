@@ -205,6 +205,14 @@ class HomeScreenTest {
         assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Resumen del mes"))
     }
 
+    @Test
+    fun theDailyStatsUseTheDesignSize() {
+        show(month)
+
+        assertEquals(DAILY_STAT_SIZE, fontSizeOf("S/ 48.00"))
+        assertEquals(DAILY_STAT_SIZE, fontSizeOf("S/ 99.30"))
+    }
+
     private fun fontSizeOf(text: String): TextUnit {
         val layouts = mutableListOf<TextLayoutResult>()
         composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
@@ -221,6 +229,7 @@ class HomeScreenTest {
     }
 
     private companion object {
+        val DAILY_STAT_SIZE = 20.sp
         val SECONDARY_TEXT_SIZE = 13.sp
     }
 }
