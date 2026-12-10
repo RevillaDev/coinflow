@@ -36,6 +36,11 @@ class CoinflowTypographyTest {
     }
 
     @Test
+    fun `secondary text uses the body font at 13 sp regular`() {
+        assertStyle(CoinflowTypography.bodySmall, BodyFontFamily, 13.sp, FontWeight.Normal)
+    }
+
+    @Test
     fun `secondary labels use the body font at 12 sp regular`() {
         assertStyle(CoinflowTypography.labelMedium, BodyFontFamily, 12.sp, FontWeight.Normal)
     }

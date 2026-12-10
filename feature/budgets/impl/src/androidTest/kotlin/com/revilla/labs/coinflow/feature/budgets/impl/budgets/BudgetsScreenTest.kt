@@ -1,5 +1,6 @@
 package com.revilla.labs.coinflow.feature.budgets.impl.budgets
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -8,6 +9,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Budget
 import com.revilla.labs.coinflow.core.model.BudgetProgress
@@ -140,6 +144,22 @@ class BudgetsScreenTest {
         composeRule.onNode(hasText("Presupuestos") and isHeading()).assertIsDisplayed()
     }
 
+    @Test
+    fun theOverallBudgetDetailsUseTheSecondarySize() {
+        show(budgets)
+
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Diciembre · total"))
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("73% usado"))
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("de S/ 3,000.00"))
+    }
+
+    private fun fontSizeOf(text: String): TextUnit {
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        return layouts.first().layoutInput.style.fontSize
+    }
+
     private fun show(uiState: BudgetsUiState) {
         composeRule.setContent {
             CoinflowTheme {
@@ -150,4 +170,8 @@ class BudgetsScreenTest {
 
     private fun progress(id: Long, scope: BudgetScope, spent: Long, limit: Long) =
         BudgetProgress(Budget(id = id, month = december, scope = scope, limit = Money(limit)), Money(spent))
+
+    private companion object {
+        val SECONDARY_TEXT_SIZE = 13.sp
+    }
 }

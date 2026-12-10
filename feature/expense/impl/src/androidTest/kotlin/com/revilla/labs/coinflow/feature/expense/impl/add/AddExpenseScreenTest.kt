@@ -1,6 +1,7 @@
 package com.revilla.labs.coinflow.feature.expense.impl.add
 
 import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
@@ -15,6 +16,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.PaymentMethod
@@ -194,6 +198,21 @@ class AddExpenseScreenTest {
 
     private fun amountField() = composeRule.onNode(hasSetTextAction() and hasContentDescription(AMOUNT))
 
+    @Test
+    fun theFormRowLabelsUseTheSecondarySize() {
+        show(emptyForm)
+
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Fecha"))
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Nota"))
+    }
+
+    private fun fontSizeOf(text: String): TextUnit {
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        return layouts.first().layoutInput.style.fontSize
+    }
+
     private fun show(uiState: AddExpenseUiState) {
         composeRule.setContent {
             CoinflowTheme {
@@ -203,6 +222,7 @@ class AddExpenseScreenTest {
     }
 
     private companion object {
+        val SECONDARY_TEXT_SIZE = 13.sp
         const val AMOUNT = "Monto"
         const val CURRENCY = "S/"
         const val AMOUNT_FIELD_WIDTH_DP = 170f
