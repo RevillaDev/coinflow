@@ -42,7 +42,12 @@ internal val CoinflowTypography = Typography(
         fontSize = 14.sp,
         lineHeight = 20.sp,
     ),
-    bodySmall = MaterialTypography.bodySmall.copy(fontFamily = BodyFontFamily),
+    bodySmall = TextStyle(
+        fontFamily = BodyFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+    ),
     labelLarge = MaterialTypography.labelLarge.copy(fontFamily = BodyFontFamily),
     labelMedium = TextStyle(
         fontFamily = BodyFontFamily,

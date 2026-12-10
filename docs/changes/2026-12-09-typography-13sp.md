@@ -1,7 +1,7 @@
 # Secondary text at 13 sp
 
 - Date: 2026-12-09
-- Status: In progress
+- Status: Done
 - Branch: `bugfix/typography-13sp` (from `release/1.0`)
 - Modules: `:core:designsystem`, `:feature:home:impl`, `:feature:transactions:impl`, `:feature:statistics:impl`, `:feature:budgets:impl`, `:feature:expense:impl`
 - Related ADRs: 0008
@@ -35,6 +35,23 @@ All seven should fail with 12 sp (JVM) or 14 sp (UI).
 
 Suggested commit: `test(designsystem): expect secondary text at 13 sp`
 
+Red result: the JVM test failed at 12 sp and the six UI tests at 14 sp, as expected.
+
 ## Implementation (green)
 
-- Pending.
+- `CoinflowTypography.bodySmall` is now Inter 13 sp regular with an 18 sp line height. It used to be Material's 12 sp.
+- `bodyMedium` becomes `bodySmall` in these components:
+  - `SummaryCard`, 4 texts;
+  - `HomeHeader`;
+  - `HistorySummary`, 2 texts;
+  - `MonthComparisonCard`, 2 texts;
+  - `OverallBudgetCard`, 4 texts, including the hint shown without an overall budget;
+  - `FormRow`.
+
+  Texts that were already semibold keep their `fontWeight`.
+- `AmountCard` and `BudgetLimitCard` drop their own `LabelFontSize` and use `bodySmall`.
+- `EmptyState`'s hint already used `bodySmall`, so it grows from 12 to 13 sp.
+- `bodyMedium` (14 sp) stays for list text and field values, as in the canvas. Error messages under the cards also stay at 14 sp, because the canvas has none.
+- `docs/design/design-system.md` adds `bodySmall` to the typography table.
+
+Suggested commit: `fix(designsystem): set secondary text at 13 sp as in the design`

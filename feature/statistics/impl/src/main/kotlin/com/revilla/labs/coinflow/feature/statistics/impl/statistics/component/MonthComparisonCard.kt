@@ -68,14 +68,14 @@ internal fun MonthComparisonCard(comparison: MonthComparison, modifier: Modifier
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = headline,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = scheme.onPrimaryContainer,
             )
             comparison.topCategory?.let { category ->
                 Text(
                     text = stringResource(R.string.statistics_top_category, stringResource(category.labelRes)),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = scheme.onPrimaryContainer,
                 )
             }
