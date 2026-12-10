@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -31,9 +32,11 @@ import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.feature.budgets.impl.R
 
 private val CardShape = RoundedCornerShape(24.dp)
-private val FieldMinWidth = 80.dp
-private val FieldMaxWidth = 220.dp
+private val FieldWidth = 170.dp
 private val LimitFontSize = 44.sp
+private val CurrencyFontSize = 28.sp
+private val CurrencyLineHeight = 34.sp
+private val LabelFontSize = 13.sp
 private const val CURRENCY_SYMBOL = "S/"
 private const val LIMIT_PLACEHOLDER = "0.00"
 
@@ -47,6 +50,11 @@ internal fun BudgetLimitCard(
     val colors = CoinflowTheme.extendedColors.summaryCard
     val limitLabel = stringResource(R.string.budget_form_limit)
     val limitStyle = MaterialTheme.typography.displaySmall.copy(fontSize = LimitFontSize)
+    val currencyStyle = MaterialTheme.typography.headlineSmall.copy(
+        fontSize = CurrencyFontSize,
+        lineHeight = CurrencyLineHeight,
+        fontWeight = FontWeight.Medium,
+    )
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(
@@ -58,9 +66,18 @@ internal fun BudgetLimitCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(text = limitLabel, style = MaterialTheme.typography.bodyMedium, color = colors.secondaryContent)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(text = CURRENCY_SYMBOL, style = MaterialTheme.typography.headlineSmall, color = colors.accent)
+            Text(
+                text = limitLabel,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = LabelFontSize),
+                color = colors.secondaryContent,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = CURRENCY_SYMBOL,
+                    style = currencyStyle,
+                    color = colors.accent,
+                    modifier = Modifier.alignByBaseline(),
+                )
                 BasicTextField(
                     value = limit,
                     onValueChange = onLimitChange,
@@ -69,7 +86,8 @@ internal fun BudgetLimitCard(
                     cursorBrush = SolidColor(colors.accent),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
                     modifier = Modifier
-                        .widthIn(min = FieldMinWidth, max = FieldMaxWidth)
+                        .alignByBaseline()
+                        .width(FieldWidth)
                         .semantics { contentDescription = limitLabel },
                     decorationBox = { field ->
                         if (limit.isEmpty()) {

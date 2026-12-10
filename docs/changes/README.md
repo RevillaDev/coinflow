@@ -32,3 +32,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-07 | [Liquid motion timing](2026-12-07-liquid-motion-timing.md) | Done |
 | 2026-12-07 | [Release configuration](2026-12-07-release-config.md) | Done |
 | 2026-12-09 | [Release signing](2026-12-09-release-signing.md) | Done |
+| 2026-12-09 | [Budget limit card](2026-12-09-budget-limit-card.md) | Done |
