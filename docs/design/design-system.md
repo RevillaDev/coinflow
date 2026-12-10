@@ -93,6 +93,7 @@ A new color pair must be added to that test. Chart colors and the near-limit bar
 | `headlineSmall` | Space Grotesk | 24 / SemiBold | Screen titles |
 | `titleSmall` | Inter | 15 / SemiBold | Section headers |
 | `bodyMedium` | Inter | 14 / Regular–SemiBold | Lists, fields |
+| `bodySmall` | Inter | 13 / Regular–SemiBold | Secondary text: summaries, form labels, card details, hints |
 | `labelMedium` | Inter | 12 / Regular | Secondary labels |
 | `labelSmall` | Inter | 11 / Medium | Chart axes |
 

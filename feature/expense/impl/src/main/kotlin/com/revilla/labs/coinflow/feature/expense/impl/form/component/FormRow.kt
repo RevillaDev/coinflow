@@ -46,7 +46,7 @@ internal fun FormRow(
         FormRowIcon(icon = icon)
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.width(LabelWidth),
         )

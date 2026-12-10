@@ -1,5 +1,6 @@
 package com.revilla.labs.coinflow.feature.statistics.impl.statistics
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
@@ -9,6 +10,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.CategoryShare
@@ -143,11 +147,30 @@ class StatisticsScreenTest {
         composeRule.onNode(hasText("Últimos 6 meses") and isHeading()).performScrollTo().assertIsDisplayed()
     }
 
+    @Test
+    fun theComparisonUsesTheSecondarySize() {
+        show(statistics)
+
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("19% menos que en noviembre."))
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Comida es tu mayor gasto este mes."))
+    }
+
+    private fun fontSizeOf(text: String): TextUnit {
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        return layouts.first().layoutInput.style.fontSize
+    }
+
     private fun show(uiState: StatisticsUiState) {
         composeRule.setContent {
             CoinflowTheme {
                 StatisticsScreen(uiState = uiState, onAction = { action -> actions += action })
             }
         }
+    }
+
+    private companion object {
+        val SECONDARY_TEXT_SIZE = 13.sp
     }
 }

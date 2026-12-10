@@ -36,7 +36,6 @@ private val FieldWidth = 170.dp
 private val AmountFontSize = 48.sp
 private val CurrencyFontSize = 28.sp
 private val CurrencyLineHeight = 34.sp
-private val LabelFontSize = 13.sp
 private const val CURRENCY_SYMBOL = "S/"
 private const val AMOUNT_PLACEHOLDER = "0.00"
 
@@ -68,7 +67,7 @@ internal fun AmountCard(
         ) {
             Text(
                 text = amountLabel,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = LabelFontSize),
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.secondaryContent
             )
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

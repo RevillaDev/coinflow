@@ -55,13 +55,13 @@ internal fun OverallBudgetCard(
         ) {
             Text(
                 text = stringResource(R.string.budgets_overall_title, month.monthName()),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.secondaryContent,
             )
             if (overall != null) {
                 Text(
                     text = stringResource(R.string.budgets_used, overall.usedPercentage),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.accent,
                 )
@@ -75,7 +75,7 @@ internal fun OverallBudgetCard(
             )
             Text(
                 text = stringResource(R.string.budgets_no_overall_hint),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.secondaryContent,
             )
         } else {
@@ -87,7 +87,7 @@ internal fun OverallBudgetCard(
                 )
                 Text(
                     text = stringResource(R.string.budgets_overall_of, AmountFormatter.format(overall.budget.limit)),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = colors.secondaryContent,
                     modifier = Modifier.padding(bottom = 3.dp),
                 )
