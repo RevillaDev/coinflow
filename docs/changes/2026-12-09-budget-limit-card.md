@@ -1,7 +1,7 @@
 # Budget limit card
 
 - Date: 2026-12-09
-- Status: In progress
+- Status: Done
 - Branch: `bugfix/budget-limit-card` (from `release/1.0`)
 - Modules: `:feature:budgets:impl`
 - Related ADRs: —
@@ -30,6 +30,17 @@ Two should fail: the width (220 dp today) and the baseline. The row test probabl
 
 Suggested commit: `test(budgets): expect the limit card to match the amount card`
 
+Red result: the width was 220 dp, against 170, and the baselines were 6.7 dp apart. The row test passed, as expected.
+
 ## Implementation (green)
 
-- Pending.
+`BudgetLimitCard` now follows `AmountCard`:
+
+- The limit field is a fixed 170 dp wide, with the text aligned left. The row is centered as a block, and the 80/220 dp bounds are gone.
+- "S/" and the field use `alignByBaseline()`.
+- "S/" is Space Grotesk 28 sp Medium, and the "Límite del mes" label is 13 sp.
+- The limit keeps its 44 sp, smaller than the amount's 48 sp, so limits in the thousands fit in the 170 dp field.
+
+The two cards are now almost the same composable. Extracting a shared `MoneyInputCard` is left for after 1.0, so this fix stays small.
+
+Suggested commit: `fix(budgets): match the limit card to the amount card`
