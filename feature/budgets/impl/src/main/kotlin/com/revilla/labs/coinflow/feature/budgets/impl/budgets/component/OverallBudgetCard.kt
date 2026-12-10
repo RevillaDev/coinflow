@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Budget
 import com.revilla.labs.coinflow.core.model.BudgetProgress
@@ -30,6 +31,9 @@ import com.revilla.labs.coinflow.feature.budgets.impl.R
 import java.time.YearMonth
 
 private val CardShape = RoundedCornerShape(22.dp)
+
+private val AmountFontSize = 26.sp
+private val AmountLineHeight = 32.sp
 
 @Composable
 internal fun OverallBudgetCard(
@@ -82,7 +86,7 @@ internal fun OverallBudgetCard(
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = AmountFormatter.format(overall.spent),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = AmountFontSize, lineHeight = AmountLineHeight),
                     color = colors.content,
                 )
                 Text(

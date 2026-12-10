@@ -1,7 +1,7 @@
 # Design sizes
 
 - Date: 2026-12-09
-- Status: In progress
+- Status: Done
 - Branch: `bugfix/design-sizes` (from `release/1.0`)
 - Modules: `:feature:home:impl`, `:feature:budgets:impl`, `:feature:statistics:impl`
 - Related ADRs: 0008
@@ -29,6 +29,13 @@ All five should fail.
 
 Suggested commit: `test(ui): expect the remaining text sizes from the design`
 
+Red result: all five failed. Home 24 sp, overall amount 24 sp, category name 15 sp, and no "S/ 2,184" in the donut.
+
 ## Implementation (green)
 
-- Pending.
+- `DailyStatCard`: the value uses `headlineSmall` (Space Grotesk) at 20 sp, with a 26 sp line height.
+- `OverallBudgetCard`: the spent amount uses `headlineSmall` at 26 sp, with a 32 sp line height.
+- `CategoryBudgetRow`: the category name uses `bodyMedium` semibold (14 sp), not `titleSmall`.
+- `DonutChart`: the total uses `headlineSmall` at 17 sp, with a 22 sp line height. It shows whole soles through the new `statistics_whole_amount` string ("S/ %1$s") and `wholeSoles()`. The donut's spoken description is unchanged.
+
+Suggested commit: `fix(ui): match the remaining text sizes to the design`
