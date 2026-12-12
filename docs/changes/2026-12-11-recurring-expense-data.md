@@ -105,6 +105,34 @@ Red result: 5 failures, as expected. The two migration tests failed earlier than
 
 Suggested commit: `feat(database): store recurring expenses and migrate to version 2`
 
+Green result: all 21 instrumented tests in `:core:database` pass, including both migration tests.
+
 ## Cycle 3 — Repository
+
+- `RecurringExpenseRepository` in `:core:domain`: observe all (by day of month), observe one, add, update, delete.
+- Deleting a recurring expense also clears the link of the expenses it generated (`ExpenseDao.clearRecurringExpense`), so they stay in the history as normal expenses.
+- `RoomRecurringExpenseRepository` and `RecurringExpenseMappers` in `:core:data`. The expense mappers carry `recurringExpenseId` both ways.
+- Test support:
+  - `FakeRecurringExpenseDao` in `:core:data`'s tests;
+  - `FakeExpenseDao` gains `clearRecurringExpense` (since cycle 2 the `:core:data` tests did not compile without it);
+  - in `:core:testing`, `FakeRecurringExpenseRepository` and the `aRecurringExpense()` builder, plus `recurringExpenseId` on `anExpense()`.
+
+### Tests first (red)
+
+The stubs:
+
+- the repository observes nothing, returns id 0 and ignores writes;
+- the recurring expense mappers drop `lastRegisteredMonth` and `isPaused`;
+- the expense mappers drop the link.
+
+8 tests should fail:
+
+- `RecurringExpenseMappersTest`, 2 tests, both ways with every value;
+- `ExpenseMappersTest.the recurring expense link survives both ways`;
+- `RoomRecurringExpenseRepositoryTest`, 5 tests: add, observe by day, observe by id, update, delete and unlink.
+
+Suggested commit: `test(data): add failing tests for the recurring expense repository`
+
+### Implementation (green)
 
 - Pending.

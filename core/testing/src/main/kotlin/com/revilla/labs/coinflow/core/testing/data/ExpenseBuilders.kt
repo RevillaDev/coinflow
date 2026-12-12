@@ -13,6 +13,7 @@ fun anExpense(
     paymentMethod: PaymentMethod = PaymentMethod.CASH,
     date: LocalDate = TestCalendar.today,
     note: String = "",
+    recurringExpenseId: Long? = null,
 ): Expense = Expense(
     id = id,
     amount = Money(amount),
@@ -20,4 +21,5 @@ fun anExpense(
     paymentMethod = paymentMethod,
     date = date,
     note = note,
+    recurringExpenseId = recurringExpenseId,
 )
