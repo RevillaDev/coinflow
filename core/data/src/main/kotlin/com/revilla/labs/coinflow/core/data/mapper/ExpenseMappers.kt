@@ -15,6 +15,7 @@ fun ExpenseEntity.toExpense(): Expense = Expense(
     paymentMethod = paymentMethod,
     date = date,
     note = note,
+    recurringExpenseId = recurringExpenseId,
 )
 
 fun Expense.toEntity(): ExpenseEntity = ExpenseEntity(
@@ -24,6 +25,7 @@ fun Expense.toEntity(): ExpenseEntity = ExpenseEntity(
     paymentMethod = paymentMethod,
     date = date,
     note = note,
+    recurringExpenseId = recurringExpenseId,
 )
 
 fun CategoryTotal.toCategorySpending(): CategorySpending = CategorySpending(category, Money(totalMinorUnits))

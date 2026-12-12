@@ -1,7 +1,7 @@
 # Recurring expense data
 
 - Date: 2026-12-11
-- Status: In progress
+- Status: Done
 - Branch: `feature/recurring-expense-data`
 - Modules: `:core:model`, `:core:database`, `:core:domain`, `:core:data`, `:core:testing`
 - Related ADRs: 0005, 0012
@@ -133,6 +133,12 @@ The stubs:
 
 Suggested commit: `test(data): add failing tests for the recurring expense repository`
 
+Red result: the 8 new tests failed; the other 13 in `:core:data` passed.
+
 ### Implementation (green)
 
-- Pending.
+- The mappers carry every value: `lastRegisteredMonth` and `isPaused` for recurring expenses, `recurringExpenseId` for expenses.
+- `RoomRecurringExpenseRepository` maps the DAO flows to the model. To delete, it first clears the link from the generated expenses, then removes the recurring expense. These are two writes without a transaction: if the second one fails, only a link is lost, and the expenses stay.
+- `DataModule` binds `RecurringExpenseRepository`.
+
+Suggested commit: `feat(data): add the recurring expense repository`

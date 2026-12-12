@@ -12,8 +12,8 @@ fun RecurringExpenseEntity.toRecurringExpense(): RecurringExpense = RecurringExp
     paymentMethod = paymentMethod,
     dayOfMonth = dayOfMonth,
     startMonth = startMonth,
-    lastRegisteredMonth = null,
-    isPaused = false,
+    lastRegisteredMonth = lastRegisteredMonth,
+    isPaused = isPaused,
 )
 
 fun RecurringExpense.toEntity(): RecurringExpenseEntity = RecurringExpenseEntity(
@@ -24,6 +24,6 @@ fun RecurringExpense.toEntity(): RecurringExpenseEntity = RecurringExpenseEntity
     paymentMethod = paymentMethod,
     dayOfMonth = dayOfMonth,
     startMonth = startMonth,
-    lastRegisteredMonth = null,
-    isPaused = false,
+    lastRegisteredMonth = lastRegisteredMonth,
+    isPaused = isPaused,
 )
