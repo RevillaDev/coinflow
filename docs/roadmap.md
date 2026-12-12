@@ -56,13 +56,25 @@ Each feature includes: `:feature:<name>:api` and `:impl`, ViewModel tests (Actio
 |---|---|---|---|
 | 5.1 | `feature/accessibility-polish` | Contrast audit, content descriptions, respect "remove animations", empty states | ✅ |
 | 5.2 | `feature/release-config` | App icon, R8 rules check, version name | ✅ |
-| 5.3 | `release/1.0` (created by the developer) | Stabilization with `bugfix/` branches, then publish | 🔄 |
+| 5.3 | `release/1.0` (created by the developer) | Stabilization with `bugfix/` branches, then publish. Integrated into `main`; publishing waits for Play Console access | ✅ |
 
-## After 1.0
+## Phase 6 — Release 1.1: settings and recurring expenses
 
-| Item | Notes |
-|---|---|
-| Recurring expenses | Third quick action ("Recurring expense") in the liquid menu |
-| Custom categories | Categories move from an enum to a Room table |
-| CSV export and backup | Local file export/import |
-| Home screen widget | Month summary |
+Decisions: [ADR 0012](adr/0012-release-1-1-recurring-expenses.md). Design: canvas row "Después de 1.0" (Ajustes, Gastos fijos, Nuevo gasto fijo).
+
+| # | Branch | Scope | Tests | Status |
+|---|---|---|---|---|
+| 6.1 | `feature/recurring-expense-data` | `RecurringExpense` model, Room table and DAO, link from generated expenses, migration 1 → 2, repository | DAO, migration and repository tests | ⬜ |
+| 6.2 | `feature/recurring-expense-registration` | Use case that registers due charges (catch-up, last day of short months, paused), run when the app starts | JVM use case tests with `TestCalendar` | ⬜ |
+| 6.3 | `feature/settings` | Settings hub with rows for recurring expenses and the privacy note; gear button in the Home header | ViewModel and UI tests | ⬜ |
+| 6.4 | `feature/recurring-expenses` | List: month total, upcoming charges, paused items; open one to edit | ViewModel and UI tests | ⬜ |
+| 6.5 | `feature/recurring-expense-form` | New and edit form (amount, category, name, day, payment method), pause and delete; third quick action "Gasto fijo" | ViewModel and UI tests | ⬜ |
+| 6.6 | `release/1.1` (created by the developer) | Version 1.1.0 (versionCode 2), stabilization with `bugfix/` branches, publish | — | ⬜ |
+
+## After 1.1
+
+| Version | Item | Notes |
+|---|---|---|
+| 1.2 | Custom categories | Categories move from an enum to a Room table |
+| 1.3 | CSV export and backup | Local file export and import |
+| 1.4 | Home screen widget | Month summary (4×2) and today (2×2) |
