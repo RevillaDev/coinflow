@@ -22,6 +22,9 @@ interface ExpenseDao {
     @Query("DELETE FROM expenses WHERE id = :id")
     suspend fun deleteById(id: Long)
 
+    @Query("UPDATE expenses SET recurring_expense_id = recurring_expense_id WHERE recurring_expense_id = :recurringExpenseId")
+    suspend fun clearRecurringExpense(recurringExpenseId: Long)
+
     @Query("SELECT * FROM expenses WHERE id = :id")
     fun observeById(id: Long): Flow<ExpenseEntity?>
 

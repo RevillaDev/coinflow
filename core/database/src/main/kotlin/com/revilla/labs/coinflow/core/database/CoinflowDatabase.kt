@@ -7,12 +7,14 @@ import com.revilla.labs.coinflow.core.database.converter.DateConverters
 import com.revilla.labs.coinflow.core.database.converter.ModelConverters
 import com.revilla.labs.coinflow.core.database.dao.BudgetDao
 import com.revilla.labs.coinflow.core.database.dao.ExpenseDao
+import com.revilla.labs.coinflow.core.database.dao.RecurringExpenseDao
 import com.revilla.labs.coinflow.core.database.entity.BudgetEntity
 import com.revilla.labs.coinflow.core.database.entity.ExpenseEntity
+import com.revilla.labs.coinflow.core.database.entity.RecurringExpenseEntity
 
 @Database(
-    entities = [ExpenseEntity::class, BudgetEntity::class],
-    version = 1,
+    entities = [ExpenseEntity::class, BudgetEntity::class, RecurringExpenseEntity::class],
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(DateConverters::class, ModelConverters::class)
@@ -21,6 +23,8 @@ abstract class CoinflowDatabase : RoomDatabase() {
     abstract fun expenseDao(): ExpenseDao
 
     abstract fun budgetDao(): BudgetDao
+
+    abstract fun recurringExpenseDao(): RecurringExpenseDao
 
     companion object {
         const val NAME = "coinflow.db"
