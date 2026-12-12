@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Budget
 import com.revilla.labs.coinflow.core.model.BudgetProgress
@@ -30,6 +31,9 @@ import com.revilla.labs.coinflow.feature.budgets.impl.R
 import java.time.YearMonth
 
 private val CardShape = RoundedCornerShape(22.dp)
+
+private val AmountFontSize = 26.sp
+private val AmountLineHeight = 32.sp
 
 @Composable
 internal fun OverallBudgetCard(
@@ -55,13 +59,13 @@ internal fun OverallBudgetCard(
         ) {
             Text(
                 text = stringResource(R.string.budgets_overall_title, month.monthName()),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.secondaryContent,
             )
             if (overall != null) {
                 Text(
                     text = stringResource(R.string.budgets_used, overall.usedPercentage),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.accent,
                 )
@@ -75,19 +79,19 @@ internal fun OverallBudgetCard(
             )
             Text(
                 text = stringResource(R.string.budgets_no_overall_hint),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 color = colors.secondaryContent,
             )
         } else {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = AmountFormatter.format(overall.spent),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = AmountFontSize, lineHeight = AmountLineHeight),
                     color = colors.content,
                 )
                 Text(
                     text = stringResource(R.string.budgets_overall_of, AmountFormatter.format(overall.budget.limit)),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = colors.secondaryContent,
                     modifier = Modifier.padding(bottom = 3.dp),
                 )

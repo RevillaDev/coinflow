@@ -1,5 +1,6 @@
 package com.revilla.labs.coinflow.feature.transactions.impl.transactions
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
@@ -11,6 +12,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.Expense
@@ -164,6 +168,21 @@ class TransactionsScreenTest {
         composeRule.onNode(hasText("Movimientos") and isHeading()).assertIsDisplayed()
     }
 
+    @Test
+    fun theCountAndTotalUseTheSecondarySize() {
+        show(history)
+
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("4 movimientos"))
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("−S/ 30.50"))
+    }
+
+    private fun fontSizeOf(text: String): TextUnit {
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        return layouts.first().layoutInput.style.fontSize
+    }
+
     private fun show(uiState: TransactionsUiState) {
         composeRule.setContent {
             CoinflowTheme {
@@ -176,6 +195,7 @@ class TransactionsScreenTest {
         Expense(id, Money(amount), category, PaymentMethod.CARD, date, note)
 
     private companion object {
+        val SECONDARY_TEXT_SIZE = 13.sp
         const val SEARCH = "Buscar movimientos"
     }
 }

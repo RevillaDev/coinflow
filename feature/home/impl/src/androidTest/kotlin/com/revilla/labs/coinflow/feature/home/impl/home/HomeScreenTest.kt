@@ -1,5 +1,6 @@
 package com.revilla.labs.coinflow.feature.home.impl.home
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
@@ -9,6 +10,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.CategoryShare
@@ -194,11 +198,38 @@ class HomeScreenTest {
         composeRule.onNode(hasText("Últimos movimientos") and isHeading()).performScrollTo().assertIsDisplayed()
     }
 
+    @Test
+    fun theMonthSummaryLabelUsesTheSecondarySize() {
+        show(month)
+
+        assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("Resumen del mes"))
+    }
+
+    @Test
+    fun theDailyStatsUseTheDesignSize() {
+        show(month)
+
+        assertEquals(DAILY_STAT_SIZE, fontSizeOf("S/ 48.00"))
+        assertEquals(DAILY_STAT_SIZE, fontSizeOf("S/ 99.30"))
+    }
+
+    private fun fontSizeOf(text: String): TextUnit {
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+            .config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
+        return layouts.first().layoutInput.style.fontSize
+    }
+
     private fun show(uiState: HomeUiState) {
         composeRule.setContent {
             CoinflowTheme {
                 HomeScreen(uiState = uiState, onAction = { action -> actions += action })
             }
         }
+    }
+
+    private companion object {
+        val DAILY_STAT_SIZE = 20.sp
+        val SECONDARY_TEXT_SIZE = 13.sp
     }
 }

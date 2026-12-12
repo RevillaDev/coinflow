@@ -54,9 +54,9 @@ fun SummaryCard(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(text = title, style = MaterialTheme.typography.bodyMedium, color = colors.secondaryContent)
+        Text(text = title, style = MaterialTheme.typography.bodySmall, color = colors.secondaryContent)
         Text(text = amount, style = MaterialTheme.typography.displaySmall, color = colors.content)
-        Text(text = budgetDescription, style = MaterialTheme.typography.bodyMedium, color = colors.secondaryContent)
+        Text(text = budgetDescription, style = MaterialTheme.typography.bodySmall, color = colors.secondaryContent)
         LinearProgressIndicator(
             progress = { displayedProgress },
             modifier = Modifier
@@ -75,11 +75,11 @@ fun SummaryCard(
         ) {
             Text(
                 text = remaining,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.accent,
             )
-            Text(text = daysLeft, style = MaterialTheme.typography.bodyMedium, color = colors.secondaryContent)
+            Text(text = daysLeft, style = MaterialTheme.typography.bodySmall, color = colors.secondaryContent)
         }
     }
 }
