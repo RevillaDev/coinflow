@@ -35,3 +35,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-09 | [Budget limit card](2026-12-09-budget-limit-card.md) | Done |
 | 2026-12-09 | [Secondary text at 13 sp](2026-12-09-typography-13sp.md) | Done |
 | 2026-12-09 | [Design sizes](2026-12-09-design-sizes.md) | Done |
+| 2026-12-11 | [Backup rules](2026-12-11-backup-rules.md) | Done |
