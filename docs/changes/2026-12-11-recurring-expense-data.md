@@ -43,6 +43,15 @@ The stub has no checks and always answers the 1st, so 7 fail. The first one pass
 
 Suggested commit: `test(model): add failing tests for recurring expenses`
 
+Red result: 8 tests, 7 failures, as expected.
+
 ### Implementation (green)
+
+- `init` rejects a non-positive amount, a blank name and a day outside 1 to 31.
+- `chargeDateIn(month)` is `month.atDay(minOf(dayOfMonth, month.lengthOfMonth()))`.
+
+Suggested commit: `feat(model): add recurring expenses with the last-day rule`
+
+## Cycle 2 — Database
 
 - Pending.
