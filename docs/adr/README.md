@@ -17,3 +17,4 @@ File name: `NNNN-short-title.md`. Start from [0000-template.md](0000-template.md
 | 0009 | [Branching model: main, feature, release, bugfix, hotfix](0009-git-flow-branching.md) | Accepted |
 | 0010 | [Single Source of Truth at the root composable, born from navigation](0010-ssot-root-composable-navigation.md) | Accepted |
 | 0011 | [Release 1.0 scope decisions](0011-release-1-0-scope.md) | Accepted |
+| 0012 | [Release 1.1: settings and recurring expenses](0012-release-1-1-recurring-expenses.md) | Accepted |
