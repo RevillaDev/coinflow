@@ -1,5 +1,6 @@
 package com.revilla.labs.coinflow.core.database
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
@@ -16,6 +17,7 @@ import com.revilla.labs.coinflow.core.database.entity.RecurringExpenseEntity
     entities = [ExpenseEntity::class, BudgetEntity::class, RecurringExpenseEntity::class],
     version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 @TypeConverters(DateConverters::class, ModelConverters::class)
 abstract class CoinflowDatabase : RoomDatabase() {

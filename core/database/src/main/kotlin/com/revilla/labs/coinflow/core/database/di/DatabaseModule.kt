@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.revilla.labs.coinflow.core.database.CoinflowDatabase
 import com.revilla.labs.coinflow.core.database.dao.BudgetDao
 import com.revilla.labs.coinflow.core.database.dao.ExpenseDao
+import com.revilla.labs.coinflow.core.database.dao.RecurringExpenseDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -26,4 +27,7 @@ object DatabaseModule {
 
     @Provides
     fun provideBudgetDao(database: CoinflowDatabase): BudgetDao = database.budgetDao()
+
+    @Provides
+    fun provideRecurringExpenseDao(database: CoinflowDatabase): RecurringExpenseDao = database.recurringExpenseDao()
 }

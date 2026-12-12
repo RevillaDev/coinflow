@@ -91,6 +91,20 @@ Both fail in red. Room's own check stops them, because no migration from 1 to 2 
 
 Suggested commit: `test(database): add failing tests for recurring expenses and migration 2`
 
+Red result: 5 failures, as expected. The two migration tests failed earlier than planned: `MigrationTestHelper` could not find the exported schemas in the test assets. The Room Gradle plugin does not add them on this AGP version.
+
 ### Implementation (green)
+
+- `RecurringExpenseDao`:
+  - `deleteById` deletes by id;
+  - `observeAll` orders by `day_of_month`, then `id`.
+- `ExpenseDao.clearRecurringExpense` sets `recurring_expense_id` to `NULL`.
+- `CoinflowDatabase` declares `AutoMigration(from = 1, to = 2)`. Room writes it from `1.json` and `2.json`: it creates the new table and adds the nullable column and its index to `expenses`.
+- `DatabaseModule` provides `RecurringExpenseDao`.
+- The `coinflow.android.room` convention plugin adds `schemas/` to the `androidTest` assets of library modules, so `MigrationTestHelper` can read every exported version. `docs/build-logic.md` notes it.
+
+Suggested commit: `feat(database): store recurring expenses and migrate to version 2`
+
+## Cycle 3 — Repository
 
 - Pending.

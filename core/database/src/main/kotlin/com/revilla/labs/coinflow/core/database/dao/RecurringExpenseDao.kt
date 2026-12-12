@@ -16,12 +16,12 @@ interface RecurringExpenseDao {
     @Update
     suspend fun update(recurringExpense: RecurringExpenseEntity)
 
-    @Query("DELETE FROM recurring_expenses WHERE id = :id AND 0")
+    @Query("DELETE FROM recurring_expenses WHERE id = :id")
     suspend fun deleteById(id: Long)
 
     @Query("SELECT * FROM recurring_expenses WHERE id = :id")
     fun observeById(id: Long): Flow<RecurringExpenseEntity?>
 
-    @Query("SELECT * FROM recurring_expenses ORDER BY id DESC")
+    @Query("SELECT * FROM recurring_expenses ORDER BY day_of_month ASC, id ASC")
     fun observeAll(): Flow<List<RecurringExpenseEntity>>
 }
