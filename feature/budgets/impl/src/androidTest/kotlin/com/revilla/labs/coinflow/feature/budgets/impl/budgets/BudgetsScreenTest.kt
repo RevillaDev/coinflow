@@ -153,6 +153,20 @@ class BudgetsScreenTest {
         assertEquals(SECONDARY_TEXT_SIZE, fontSizeOf("de S/ 3,000.00"))
     }
 
+    @Test
+    fun theOverallAmountUsesTheDesignSize() {
+        show(budgets)
+
+        assertEquals(OVERALL_AMOUNT_SIZE, fontSizeOf("S/ 2,184.50"))
+    }
+
+    @Test
+    fun aCategoryBudgetNameUsesTheListSize() {
+        show(budgets)
+
+        assertEquals(LIST_TEXT_SIZE, fontSizeOf("Comida"))
+    }
+
     private fun fontSizeOf(text: String): TextUnit {
         val layouts = mutableListOf<TextLayoutResult>()
         composeRule.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
@@ -172,6 +186,8 @@ class BudgetsScreenTest {
         BudgetProgress(Budget(id = id, month = december, scope = scope, limit = Money(limit)), Money(spent))
 
     private companion object {
+        val OVERALL_AMOUNT_SIZE = 26.sp
+        val LIST_TEXT_SIZE = 14.sp
         val SECONDARY_TEXT_SIZE = 13.sp
     }
 }

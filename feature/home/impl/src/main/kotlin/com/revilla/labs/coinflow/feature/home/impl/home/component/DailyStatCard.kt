@@ -11,9 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Money
 import com.revilla.labs.coinflow.core.ui.format.AmountFormatter
+
+private val ValueFontSize = 20.sp
+private val ValueLineHeight = 26.sp
 
 @Composable
 internal fun DailyStatCard(
@@ -34,7 +38,7 @@ internal fun DailyStatCard(
         )
         Text(
             text = AmountFormatter.format(amount),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineSmall.copy(fontSize = ValueFontSize, lineHeight = ValueLineHeight),
             color = MaterialTheme.colorScheme.onSurface,
         )
     }

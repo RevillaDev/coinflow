@@ -84,7 +84,8 @@ internal fun CategoryBudgetRow(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     text = stringResource(category.labelRes),
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
                     color = scheme.onSurface,
                 )
                 Text(

@@ -21,16 +21,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 import com.revilla.labs.coinflow.core.model.Category
 import com.revilla.labs.coinflow.core.model.CategoryShare
 import com.revilla.labs.coinflow.core.model.Money
-import com.revilla.labs.coinflow.core.ui.format.AmountFormatter
 import com.revilla.labs.coinflow.core.ui.presentation.colorsFor
 import com.revilla.labs.coinflow.feature.statistics.impl.R
 
 private val DonutSize = 140.dp
 private val RingWidth = 20.dp
+private val TotalFontSize = 17.sp
+private val TotalLineHeight = 22.sp
 private const val START_ANGLE_DEGREES = -90f
 private const val FULL_CIRCLE_DEGREES = 360f
 private const val GAP_DEGREES = 1.5f
@@ -83,8 +85,8 @@ internal fun DonutChart(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = AmountFormatter.format(total),
-                style = MaterialTheme.typography.titleSmall,
+                text = stringResource(R.string.statistics_whole_amount, total.wholeSoles()),
+                style = MaterialTheme.typography.headlineSmall.copy(fontSize = TotalFontSize, lineHeight = TotalLineHeight),
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
