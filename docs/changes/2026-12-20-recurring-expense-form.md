@@ -129,3 +129,17 @@ The stub always shows the default state, which is still loading, and ignores act
 19 of 20 fail.
 
 Suggested commit: `test(recurring): add failing tests for the recurring expense form view model`
+
+Red result: 19 of 20 failed, as expected.
+
+### Implementation (green)
+
+- A new form starts with today's day and its first charge, and is loaded right away. An edit loads the stored recurring expense once with `observeRecurringExpense(id).first()`, keeps it, and goes back if it is missing.
+- `startMonthFor(day)`:
+  - uses `RecurringExpense.firstChargeMonth` for a new one and for one never charged;
+  - keeps the stored start month otherwise.
+- The next charge preview follows the same rule. After a registered month, it is the month that follows.
+- Saving trims the name and builds the `RecurringExpense`. On an edit it keeps `lastRegisteredMonth` and `isPaused`.
+- Saving, pausing, resuming and deleting go back on success and show an error on failure, as in the budget form.
+
+Suggested commit: `feat(recurring): add the recurring expense form view model`
