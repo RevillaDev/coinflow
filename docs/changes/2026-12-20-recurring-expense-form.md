@@ -1,7 +1,7 @@
 # Recurring expense form
 
 - Date: 2026-12-20
-- Status: In progress
+- Status: Done
 - Branch: `feature/recurring-expense-form`
 - Modules: `:core:designsystem`, `:core:model`, `:core:domain`, `:feature:recurring:impl`, `:app`
 - Related ADRs: 0003, 0012
@@ -214,3 +214,19 @@ The label string exists, but `QuickAction` does not have the new entry yet. `Coi
 - gains one test: the "Gasto fijo" quick action opens the new recurring expense without the bottom bar. It fails.
 
 Suggested commit: `test(app): add a failing test for the recurring expense quick action`
+
+Red result: 1 of 8 failed, as expected (the 7 earlier `CoinflowAppTest` tests pass).
+
+### Implementation (green)
+
+- `QuickAction.NEW_RECURRING_EXPENSE` opens `AddRecurringExpenseKey`. The liquid menu puts it in the top slot, as in the canvas.
+
+Suggested commit: `feat(app): add the recurring expense quick action`
+
+## Checks before merging
+
+On the emulator:
+- create a recurring expense for today's day and check that it appears in Movimientos right away;
+- create one for a later day and check that it does not;
+- reopen the app after changing the emulator date past its day, and check that the charge is registered once;
+- pause it, move the date past another charge day, resume it, and check that the skipped month is not registered.

@@ -68,7 +68,7 @@ Decisions: [ADR 0012](adr/0012-release-1-1-recurring-expenses.md). Design: canva
 | 6.2 | `feature/recurring-expense-registration` | Use case that registers due charges (catch-up, last day of short months, paused), run when the app starts | JVM use case tests with `TestCalendar` | ✅ |
 | 6.3 | `feature/settings` | Settings hub with rows for recurring expenses and the privacy note; gear button in the Home header | ViewModel and UI tests | ✅ |
 | 6.4 | `feature/recurring-expenses` | List: month total, upcoming charges, paused items; open one to edit | ViewModel and UI tests | ✅ |
-| 6.5 | `feature/recurring-expense-form` | New and edit form (amount, category, name, day, payment method), pause and delete; third quick action "Gasto fijo" | ViewModel and UI tests | 🔄 |
+| 6.5 | `feature/recurring-expense-form` | New and edit form (amount, category, name, day, payment method), pause and delete; third quick action "Gasto fijo" | ViewModel and UI tests | ✅ |
 | 6.6 | `release/1.1` (created by the developer) | Version 1.1.0 (versionCode 2), stabilization with `bugfix/` branches, publish | — | ⬜ |
 
 ## After 1.1
