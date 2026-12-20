@@ -4,11 +4,23 @@ import com.revilla.labs.coinflow.core.domain.repository.RecurringExpenseReposito
 import com.revilla.labs.coinflow.core.model.RecurringExpense
 import javax.inject.Inject
 
-@Suppress("UnusedPrivateProperty", "UnusedParameter")
 class SaveRecurringExpenseUseCase @Inject constructor(
     private val recurringExpenseRepository: RecurringExpenseRepository,
     private val registerDueRecurringExpenses: RegisterDueRecurringExpensesUseCase,
 ) {
 
-    suspend operator fun invoke(recurringExpense: RecurringExpense): Long = 0
+    suspend operator fun invoke(recurringExpense: RecurringExpense): Long {
+        val id = if (recurringExpense.id == NEW_RECURRING_EXPENSE_ID) {
+            recurringExpenseRepository.addRecurringExpense(recurringExpense)
+        } else {
+            recurringExpenseRepository.updateRecurringExpense(recurringExpense)
+            recurringExpense.id
+        }
+        registerDueRecurringExpenses()
+        return id
+    }
+
+    private companion object {
+        const val NEW_RECURRING_EXPENSE_ID = 0L
+    }
 }

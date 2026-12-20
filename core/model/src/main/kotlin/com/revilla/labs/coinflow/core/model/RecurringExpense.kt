@@ -31,6 +31,10 @@ data class RecurringExpense(
     companion object {
         private val DAYS_OF_MONTH = 1..31
 
-        fun firstChargeMonth(dayOfMonth: Int, today: LocalDate): YearMonth = YearMonth.from(today).plusMonths(1)
+        fun firstChargeMonth(dayOfMonth: Int, today: LocalDate): YearMonth {
+            val currentMonth = YearMonth.from(today)
+            val chargeThisMonth = currentMonth.atDay(minOf(dayOfMonth, currentMonth.lengthOfMonth()))
+            return if (chargeThisMonth >= today) currentMonth else currentMonth.plusMonths(1)
+        }
     }
 }

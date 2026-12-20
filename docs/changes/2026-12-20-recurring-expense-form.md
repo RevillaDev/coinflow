@@ -69,3 +69,14 @@ The stubs return next month, 0, nothing and `null`.
 In all, 12 of 15 fail.
 
 Suggested commit: `test(domain): add failing tests for saving, pausing and deleting a recurring expense`
+
+Red result: 12 of 15 failed, as expected.
+
+### Implementation (green)
+
+- `firstChargeMonth` compares this month's charge date, with the last-day rule, against today.
+- `SaveRecurringExpenseUseCase` adds or updates, then calls `RegisterDueRecurringExpensesUseCase`.
+- `SetRecurringExpensePausedUseCase` reads the recurring expense with `observeRecurringExpense(id).first()` and does nothing if it is missing. When resuming, it takes the last month whose charge date has passed. That month is ignored when it is before the start month, and `lastRegisteredMonth` keeps the later of the two.
+- `DeleteRecurringExpenseUseCase` and `ObserveRecurringExpenseUseCase` call the repository.
+
+Suggested commit: `feat(domain): save, pause, resume and delete recurring expenses`
