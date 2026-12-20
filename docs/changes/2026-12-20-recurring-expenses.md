@@ -84,3 +84,12 @@ The stub always shows the default state, which is still loading, and ignores act
 All 6 fail.
 
 Suggested commit: `test(recurring): add failing tests for the recurring expenses view model`
+
+Red result: 6 of 6 failed, as expected.
+
+### Implementation (green)
+
+- `uiState` maps each overview into a loaded `RecurringExpensesUiState` and turns it into LiveData with `asLiveData`.
+- `onAction` sends the matching event to the `Channel`.
+
+Suggested commit: `feat(recurring): show the recurring expenses overview and navigate from the list`
