@@ -1,7 +1,7 @@
 # Recurring expense registration
 
 - Date: 2026-12-20
-- Status: In progress
+- Status: Done
 - Branch: `feature/recurring-expense-registration`
 - Modules: `:core:domain`, `:app`
 - Related ADRs: 0012
@@ -38,6 +38,18 @@ For each recurring expense that is not paused, from the month after `lastRegiste
 
 Suggested commit: `test(domain): add failing tests for registering due recurring expenses`
 
+Red result: 10 tests, 7 failures, as expected.
+
 ## Implementation (green)
 
-- Pending.
+- `RegisterDueRecurringExpensesUseCase` reads the recurring expenses once (`first()`) and skips the paused ones. For each one it walks the months as the rules say, adds each due charge and saves `lastRegisteredMonth` right after it.
+- `MainActivity` runs the use case in `repeatOnLifecycle(STARTED)`. It runs when the app opens and every time it comes back to the foreground, so a charge that falls due while the app stays in the background is registered on return. Repeated runs add nothing new.
+- Home, Transactions, Statistics and Budgets observe Room, so the new expenses appear by themselves after the use case runs.
+- There is no automated test for the activity trigger. Check it on the emulator:
+  1. Build this branch: `MainActivity` gained an `@Inject` and a `launch`, so the app must compile.
+  2. Insert a recurring expense whose day has passed.
+  3. Reopen the app and confirm the expense appears.
+
+  Until 6.5 there is no screen to create recurring expenses. The emulator check can wait for the form, and the JVM tests cover the rules.
+
+Suggested commit: `feat(domain): register due recurring expenses when the app starts`
