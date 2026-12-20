@@ -80,3 +80,52 @@ Red result: 12 of 15 failed, as expected.
 - `DeleteRecurringExpenseUseCase` and `ObserveRecurringExpenseUseCase` call the repository.
 
 Suggested commit: `feat(domain): save, pause, resume and delete recurring expenses`
+
+Result: 15 of 15 pass.
+
+## Cycle 2 — ViewModel
+
+One view model for new and edit, like the budget form. `RecurringExpenseFormViewModel` is created with an assisted `recurringExpenseId`, which is `null` for a new one.
+
+- `RecurringExpenseFormUiState`:
+  - the fields: amount, category, name, day of the month and payment method;
+  - the next charge date for the note;
+  - `isPaused`, `isEditing`, the day picker and the delete confirmation;
+  - `isSaving` and `isLoading`.
+  - Saving is enabled with an amount, a category and a name that is not blank.
+- `RecurringExpenseFormAction`: field changes, the day picker, save, pause, resume, delete with confirmation, and back.
+- `RecurringExpenseFormEvent`: `NavigateBack` and `ShowError(messageRes)`.
+- Rules:
+  - A new one starts with today's day. Its `startMonth` is `RecurringExpense.firstChargeMonth(day, today)`.
+  - An edit keeps its id, `lastRegisteredMonth` and pause. If it was never charged, a new day also moves its `startMonth`, so changing the day to one that already passed does not charge it today.
+  - Pausing and resuming are stored right away and go back to the list.
+  - Delete asks first.
+  - Save and delete failures show an error.
+
+### Tests first (red)
+
+The stub always shows the default state, which is still loading, and ignores actions. `RecurringExpenseFormViewModelTest`, 20 tests:
+
+- a new one starts empty with today's day and its first charge;
+- amount, category and name enable saving;
+- a blank name keeps saving disabled: passes (guard);
+- the day picker shows and hides;
+- a day still ahead charges first this month;
+- a day that already passed charges first next month;
+- the payment method;
+- saving a new one stores it and navigates back;
+- the name is saved without surrounding spaces;
+- a zero amount shows an error and saves nothing;
+- a failed save shows an error;
+- editing starts with the stored values;
+- editing a missing one navigates back;
+- saving an edit keeps its id, registered month and pause;
+- a new day for one never charged moves its first charge;
+- pausing, and resuming, store and navigate back;
+- deleting asks first, and dismissing keeps it;
+- confirming the delete removes it and navigates back;
+- back navigates back.
+
+19 of 20 fail.
+
+Suggested commit: `test(recurring): add failing tests for the recurring expense form view model`
