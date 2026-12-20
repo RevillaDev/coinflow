@@ -38,6 +38,14 @@ class FakeExpenseDao : ExpenseDao {
         expenses.update { stored -> stored.filterNot { expense -> expense.id == id } }
     }
 
+    override suspend fun clearRecurringExpense(recurringExpenseId: Long) {
+        expenses.update { stored ->
+            stored.map { expense ->
+                if (expense.recurringExpenseId == recurringExpenseId) expense.copy(recurringExpenseId = null) else expense
+            }
+        }
+    }
+
     override fun observeById(id: Long): Flow<ExpenseEntity?> =
         expenses.map { stored -> stored.firstOrNull { expense -> expense.id == id } }
 

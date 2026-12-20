@@ -10,7 +10,7 @@ import java.time.LocalDate
 
 @Entity(
     tableName = "expenses",
-    indices = [Index(value = ["date"])],
+    indices = [Index(value = ["date"]), Index(value = ["recurring_expense_id"])],
 )
 data class ExpenseEntity(
     @PrimaryKey(autoGenerate = true)
@@ -22,4 +22,6 @@ data class ExpenseEntity(
     val paymentMethod: PaymentMethod,
     val date: LocalDate,
     val note: String,
+    @ColumnInfo(name = "recurring_expense_id")
+    val recurringExpenseId: Long? = null,
 )

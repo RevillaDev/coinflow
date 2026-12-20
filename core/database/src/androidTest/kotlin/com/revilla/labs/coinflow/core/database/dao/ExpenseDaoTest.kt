@@ -154,6 +154,24 @@ class ExpenseDaoTest {
         )
     }
 
+    @Test
+    fun anExpenseKeepsTheRecurringExpenseItCameFrom() = runTest {
+        val id = expenseDao.insert(expense(recurringExpenseId = 7))
+
+        assertEquals(7L, expenseDao.observeById(id).first()?.recurringExpenseId)
+    }
+
+    @Test
+    fun clearingARecurringExpenseKeepsItsExpensesWithoutTheLink() = runTest {
+        val generated = expenseDao.insert(expense(recurringExpenseId = 7))
+        val other = expenseDao.insert(expense(recurringExpenseId = 8))
+
+        expenseDao.clearRecurringExpense(7)
+
+        assertNull(expenseDao.observeById(generated).first()?.recurringExpenseId)
+        assertEquals(8L, expenseDao.observeById(other).first()?.recurringExpenseId)
+    }
+
     private fun expense(
         id: Long = 0,
         amountMinorUnits: Long = 3_590,
@@ -161,6 +179,7 @@ class ExpenseDaoTest {
         paymentMethod: PaymentMethod = PaymentMethod.CASH,
         date: LocalDate = LocalDate.of(2026, 12, 5),
         note: String = "",
+        recurringExpenseId: Long? = null,
     ) = ExpenseEntity(
         id = id,
         amountMinorUnits = amountMinorUnits,
@@ -168,5 +187,6 @@ class ExpenseDaoTest {
         paymentMethod = paymentMethod,
         date = date,
         note = note,
+        recurringExpenseId = recurringExpenseId,
     )
 }

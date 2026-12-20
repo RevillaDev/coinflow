@@ -35,6 +35,14 @@ class ExpenseMappersTest {
     )
 
     @Test
+    fun `the recurring expense link survives both ways`() {
+        val linked = expense.copy(recurringExpenseId = 4)
+
+        assertEquals(4L, linked.toEntity().recurringExpenseId)
+        assertEquals(linked, linked.toEntity().toExpense())
+    }
+
+    @Test
     fun `an expense entity becomes an expense with every value`() {
         assertEquals(expense, entity.toExpense())
     }

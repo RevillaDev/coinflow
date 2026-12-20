@@ -9,6 +9,7 @@ data class Expense(
     val paymentMethod: PaymentMethod,
     val date: LocalDate,
     val note: String,
+    val recurringExpenseId: Long? = null,
 ) {
     init {
         require(amount > Money.ZERO) { "An expense amount must be positive, was ${amount.minorUnits}" }
