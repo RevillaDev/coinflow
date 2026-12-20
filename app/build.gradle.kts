@@ -41,6 +41,7 @@ dependencies {
     implementation(project(":feature:settings:api"))
     implementation(project(":feature:settings:impl"))
     implementation(project(":feature:recurring:api"))
+    implementation(project(":feature:recurring:impl"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

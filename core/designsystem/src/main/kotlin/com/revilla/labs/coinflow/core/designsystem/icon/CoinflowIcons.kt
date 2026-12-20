@@ -102,6 +102,14 @@ object CoinflowIcons {
         strokeIcon("Recurring", "M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3")
     }
 
+    val Pause: ImageVector by lazy {
+        strokeIcon("Pause", "M9 6v12M15 6v12")
+    }
+
+    val Info: ImageVector by lazy {
+        strokeIcon("Info", "M12 16v-4M12 8h.01M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0")
+    }
+
     val Shield: ImageVector by lazy {
         strokeIcon("Shield", "M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z")
     }

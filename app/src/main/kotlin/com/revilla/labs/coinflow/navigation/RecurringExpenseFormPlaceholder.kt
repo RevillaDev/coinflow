@@ -18,7 +18,7 @@ import com.revilla.labs.coinflow.R
 import com.revilla.labs.coinflow.core.designsystem.theme.CoinflowTheme
 
 @Composable
-internal fun RecurringExpensesPlaceholder(modifier: Modifier = Modifier) {
+internal fun RecurringExpenseFormPlaceholder(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -28,7 +28,7 @@ internal fun RecurringExpensesPlaceholder(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = stringResource(R.string.recurring_expenses_placeholder),
+            text = stringResource(R.string.recurring_expense_form_placeholder),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -38,8 +38,8 @@ internal fun RecurringExpensesPlaceholder(modifier: Modifier = Modifier) {
 
 @PreviewLightDark
 @Composable
-private fun RecurringExpensesPlaceholderPreview() {
+private fun RecurringExpenseFormPlaceholderPreview() {
     CoinflowTheme {
-        RecurringExpensesPlaceholder()
+        RecurringExpenseFormPlaceholder()
     }
 }

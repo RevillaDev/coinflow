@@ -1,7 +1,7 @@
 # Recurring expenses list
 
 - Date: 2026-12-20
-- Status: In progress
+- Status: Done
 - Branch: `feature/recurring-expenses`
 - Modules: `:core:model`, `:core:domain`, `:feature:recurring:api`, `:feature:recurring:impl`, `:app`
 - Related ADRs: 0002, 0003, 0012
@@ -129,3 +129,29 @@ The screen stub draws nothing. `RecurringExpensesScreenTest`, 14 tests:
 All 14 fail.
 
 Suggested commit: `test(recurring): add failing tests for the recurring expenses screen`
+
+Red result: 14 of 14 failed, as expected.
+
+### Implementation (green)
+
+- `RecurringExpensesScreen` scrolls and puts together these pieces from the `component/` package:
+  - `RecurringExpensesTopBar`;
+  - `RecurringTotalCard`, with the summary card colors and the due text in the accent color, in bold;
+  - `UpcomingChargesSection` with `RecurringExpenseRow` and `NextChargeChip`;
+  - `RecurringNote`, or `RecurringEmptyCard` when there are no recurring expenses.
+- `RecurringExpensesDimensions` holds the sizes of the artboards:
+  - 16dp between sections;
+  - a total card with 22dp corners and a 32sp total;
+  - 40dp tiles;
+  - chips with 8dp corners and 11sp text;
+  - an empty-state tile of 56dp.
+- Dates show as "10 dic", the short Spanish month without the dot.
+- `CoinflowIcons` gains `Pause` and `Info`.
+- `recurringEntries` and `RecurringNavigationModule`:
+  - back calls `goBack`;
+  - plus and the empty state button navigate to `AddRecurringExpenseKey`;
+  - a row navigates to `EditRecurringExpenseKey`.
+- `:app` depends on `:feature:recurring:impl`. Its placeholder moves from the list to the form keys (`RecurringExpenseFormPlaceholderModule`) until 6.5.
+- The paused chip uses `onSurfaceVariant` for its text. In light mode it is slightly lighter than the canvas gray (`#5D6678` instead of `#424B5E`); in dark mode it is the same.
+
+Suggested commit: `feat(recurring): add the recurring expenses screen`
