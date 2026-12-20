@@ -25,7 +25,7 @@ class RegisterDueRecurringExpensesUseCase @Inject constructor(
 
     private suspend fun registerDueCharges(recurringExpense: RecurringExpense, today: LocalDate) {
         var registered = recurringExpense
-        var month = registered.lastRegisteredMonth?.plusMonths(1) ?: registered.startMonth
+        var month = registered.nextChargeMonth
         while (month <= YearMonth.from(today) && registered.chargeDateIn(month) <= today) {
             expenseRepository.addExpense(registered.chargeIn(month))
             registered = registered.copy(lastRegisteredMonth = month)

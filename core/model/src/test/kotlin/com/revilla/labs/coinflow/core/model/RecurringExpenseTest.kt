@@ -65,10 +65,35 @@ class RecurringExpenseTest {
         assertEquals(LocalDate.of(2028, 2, 29), recurring.chargeDateIn(YearMonth.of(2028, 2)))
     }
 
+    @Test
+    fun `without a registered month the next charge is in the start month`() {
+        val recurring = recurringExpenseOf(startMonth = YearMonth.of(2027, 1))
+
+        assertEquals(YearMonth.of(2027, 1), recurring.nextChargeMonth)
+        assertEquals(LocalDate.of(2027, 1, 10), recurring.nextChargeDate)
+    }
+
+    @Test
+    fun `after a registered month the next charge is in the month that follows`() {
+        val recurring = recurringExpenseOf(lastRegisteredMonth = YearMonth.of(2026, 12))
+
+        assertEquals(YearMonth.of(2027, 1), recurring.nextChargeMonth)
+        assertEquals(LocalDate.of(2027, 1, 10), recurring.nextChargeDate)
+    }
+
+    @Test
+    fun `the next charge falls on the last day of a short month`() {
+        val recurring = recurringExpenseOf(dayOfMonth = 31, lastRegisteredMonth = YearMonth.of(2027, 1))
+
+        assertEquals(LocalDate.of(2027, 2, 28), recurring.nextChargeDate)
+    }
+
     private fun recurringExpenseOf(
         name: String = "Streaming",
         amount: Money = Money(4_490),
         dayOfMonth: Int = 10,
+        startMonth: YearMonth = YearMonth.of(2026, 12),
+        lastRegisteredMonth: YearMonth? = null,
     ) = RecurringExpense(
         id = 1,
         name = name,
@@ -76,8 +101,8 @@ class RecurringExpenseTest {
         category = Category.LEISURE,
         paymentMethod = PaymentMethod.CARD,
         dayOfMonth = dayOfMonth,
-        startMonth = YearMonth.of(2026, 12),
-        lastRegisteredMonth = null,
+        startMonth = startMonth,
+        lastRegisteredMonth = lastRegisteredMonth,
         isPaused = false,
     )
 }
