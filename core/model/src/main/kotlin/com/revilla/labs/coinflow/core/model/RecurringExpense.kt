@@ -22,6 +22,12 @@ data class RecurringExpense(
 
     fun chargeDateIn(month: YearMonth): LocalDate = month.atDay(minOf(dayOfMonth, month.lengthOfMonth()))
 
+    val nextChargeMonth: YearMonth
+        get() = startMonth
+
+    val nextChargeDate: LocalDate
+        get() = chargeDateIn(startMonth)
+
     private companion object {
         val DAYS_OF_MONTH = 1..31
     }
