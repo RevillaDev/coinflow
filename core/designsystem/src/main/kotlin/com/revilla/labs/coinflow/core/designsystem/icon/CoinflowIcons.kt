@@ -110,6 +110,18 @@ object CoinflowIcons {
         strokeIcon("Info", "M12 16v-4M12 8h.01M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0")
     }
 
+    val Card: ImageVector by lazy {
+        strokeIcon("Card", "M5 6h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3 10h18M7 15h3")
+    }
+
+    val Trash: ImageVector by lazy {
+        strokeIcon("Trash", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13")
+    }
+
+    val Play: ImageVector by lazy {
+        strokeIcon("Play", "M8 5v14l11-7z")
+    }
+
     val Shield: ImageVector by lazy {
         strokeIcon("Shield", "M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z")
     }

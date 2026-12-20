@@ -152,6 +152,6 @@ Red result: 14 of 14 failed, as expected.
   - plus and the empty state button navigate to `AddRecurringExpenseKey`;
   - a row navigates to `EditRecurringExpenseKey`.
 - `:app` depends on `:feature:recurring:impl`. Its placeholder moves from the list to the form keys (`RecurringExpenseFormPlaceholderModule`) until 6.5.
-- The paused chip uses `onSurfaceVariant` for its text. In light mode it is slightly lighter than the canvas gray (`#5D6678` instead of `#424B5E`); in dark mode it is the same.
+- The paused chip first used `onSurfaceVariant` for its text, slightly lighter than the canvas gray in light mode. The recurring expense form change record adds `extendedColors.mutedContent` with the canvas gray, and the chip uses it.
 
 Suggested commit: `feat(recurring): add the recurring expenses screen`

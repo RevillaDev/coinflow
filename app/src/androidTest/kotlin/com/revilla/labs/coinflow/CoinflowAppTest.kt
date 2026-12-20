@@ -15,6 +15,7 @@ import com.revilla.labs.coinflow.feature.budgets.api.AddBudgetKey
 import com.revilla.labs.coinflow.feature.budgets.api.BudgetsKey
 import com.revilla.labs.coinflow.feature.expense.api.AddExpenseKey
 import com.revilla.labs.coinflow.feature.home.api.HomeKey
+import com.revilla.labs.coinflow.feature.recurring.api.AddRecurringExpenseKey
 import com.revilla.labs.coinflow.feature.statistics.api.StatisticsKey
 import com.revilla.labs.coinflow.feature.transactions.api.TransactionsKey
 import org.junit.Before
@@ -32,6 +33,9 @@ class CoinflowAppTest {
     private val budgetsStandIn: EntryBuilder = { _ -> entry<BudgetsKey> { Text(BUDGETS) } }
     private val newBudgetStandIn: EntryBuilder = { _ -> entry<AddBudgetKey> { Text(NEW_BUDGET) } }
     private val newExpenseStandIn: EntryBuilder = { _ -> entry<AddExpenseKey> { Text(NEW_EXPENSE) } }
+    private val newRecurringExpenseStandIn: EntryBuilder = { _ ->
+        entry<AddRecurringExpenseKey> { Text(NEW_RECURRING_EXPENSE) }
+    }
 
     @Before
     fun showApp() {
@@ -45,6 +49,7 @@ class CoinflowAppTest {
                         budgetsStandIn,
                         newBudgetStandIn,
                         newExpenseStandIn,
+                        newRecurringExpenseStandIn,
                     ),
                 )
             }
@@ -96,6 +101,16 @@ class CoinflowAppTest {
     }
 
     @Test
+    fun recurringExpenseQuickActionOpensNewRecurringExpense() {
+        composeRule.onNodeWithContentDescription(EXPAND_MENU).performClick()
+
+        composeRule.onNodeWithText(RECURRING_QUICK_ACTION).performClick()
+
+        composeRule.onNodeWithText(NEW_RECURRING_EXPENSE).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(HOME).assertDoesNotExist()
+    }
+
+    @Test
     fun goingBackFromAQuickActionReturnsToTheTabItCameFromWithTheMenuClosed() {
         composeRule.onNodeWithContentDescription(BUDGETS).performClick()
         composeRule.onNodeWithContentDescription(EXPAND_MENU).performClick()
@@ -128,5 +143,7 @@ class CoinflowAppTest {
         const val NEW_EXPENSE = "Nuevo gasto"
         const val BUDGET_QUICK_ACTION = "Presupuesto"
         const val NEW_BUDGET = "Nuevo presupuesto"
+        const val RECURRING_QUICK_ACTION = "Gasto fijo"
+        const val NEW_RECURRING_EXPENSE = "Nuevo gasto fijo"
     }
 }

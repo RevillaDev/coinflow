@@ -6,7 +6,7 @@
     <string name="destination_budgets">Presupuestos</string>
     <string name="quick_action_new_expense">Nuevo gasto</string>
     <string name="quick_action_new_budget">Presupuesto</string>
+    <string name="quick_action_new_recurring_expense">Gasto fijo</string>
     <string name="quick_actions_expand">Abrir accesos rápidos</string>
     <string name="quick_actions_collapse">Cerrar accesos rápidos</string>
-    <string name="recurring_expense_form_placeholder">El formulario de gastos fijos llega en el próximo paso.</string>
 </resources>

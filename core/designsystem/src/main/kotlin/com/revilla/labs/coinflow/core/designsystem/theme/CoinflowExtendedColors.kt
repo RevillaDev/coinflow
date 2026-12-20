@@ -11,6 +11,7 @@ data class CoinflowExtendedColors(
     val onWarningContainer: Color,
     val errorContainer: Color,
     val onErrorContainer: Color,
+    val mutedContent: Color,
     val budgetNearLimit: Color,
     val budgetOverLimit: Color,
     val brandGradient: BrandGradient,

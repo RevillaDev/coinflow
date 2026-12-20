@@ -73,6 +73,7 @@ An adaptive vector icon: a white coin ring crossed by a wave on the brand gradie
 | Summary card container, content, secondary, track, accent | `CoinflowTheme.extendedColors.summaryCard` |
 | Warning, warning container | `extendedColors.warning`, `warningContainer`, `onWarningContainer` |
 | Error chip | `extendedColors.errorContainer`, `onErrorContainer` |
+| Muted content (paused chip, unselected segment text) | `extendedColors.mutedContent` (`#424B5E` / `#A3ADBF`) |
 | Budget bars | `colorScheme.primary` (on track), `extendedColors.budgetNearLimit`, `budgetOverLimit` |
 | Brand gradient | `extendedColors.brandGradient.start` / `.end` |
 | Category colors | `extendedColors.categories.food` … `.leisure` (`container`, `content`, `chart`) |

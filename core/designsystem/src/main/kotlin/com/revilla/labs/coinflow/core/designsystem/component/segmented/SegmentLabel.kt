@@ -31,7 +31,7 @@ internal fun SegmentLabel(
     modifier: Modifier = Modifier,
 ) {
     val labelColor by animateColorAsState(
-        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else CoinflowTheme.extendedColors.mutedContent,
         animationSpec = tween(durationMillis = LABEL_COLOR_DURATION_MILLIS),
         label = "segmentLabelColor",
     )
