@@ -49,3 +49,13 @@ The stubs return the start month and an empty overview.
 - the overview follows changes: fails.
 
 Suggested commit: `test(domain): add failing tests for the recurring expenses overview`
+
+Red result: 8 of 10 failed, as expected (2 in `RecurringExpenseTest`, 6 in the use case test).
+
+### Implementation (green)
+
+- `nextChargeMonth` is `lastRegisteredMonth?.plusMonths(1) ?: startMonth`, and `nextChargeDate` is `chargeDateIn(nextChargeMonth)`.
+- The use case splits the active and paused recurring expenses, sorts the active ones by next charge date and name, and the paused ones by name. The days until the next charge use `ChronoUnit.DAYS`, and are never below 0.
+- `RegisterDueRecurringExpensesUseCase` now starts from `nextChargeMonth` instead of repeating the same rule.
+
+Suggested commit: `feat(domain): build the recurring expenses overview with the next charge`
