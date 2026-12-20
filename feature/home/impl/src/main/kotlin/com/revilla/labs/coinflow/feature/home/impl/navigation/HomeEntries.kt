@@ -13,6 +13,7 @@ import com.revilla.labs.coinflow.feature.home.impl.home.HomeEvent
 import com.revilla.labs.coinflow.feature.home.impl.home.HomeScreen
 import com.revilla.labs.coinflow.feature.home.impl.home.HomeUiState
 import com.revilla.labs.coinflow.feature.home.impl.home.HomeViewModel
+import com.revilla.labs.coinflow.feature.settings.api.SettingsKey
 import com.revilla.labs.coinflow.feature.statistics.api.StatisticsKey
 import com.revilla.labs.coinflow.feature.transactions.api.TransactionsKey
 
@@ -23,6 +24,7 @@ fun EntryProviderScope<NavKey>.homeEntries(navigator: Navigator) {
         ObserveEvents(viewModel.events) { event ->
             when (event) {
                 HomeEvent.NavigateToStatistics -> navigator.navigateToTopLevel(StatisticsKey)
+                HomeEvent.NavigateToSettings -> navigator.navigate(SettingsKey)
                 HomeEvent.NavigateToTransactions -> navigator.navigateToTopLevel(TransactionsKey)
                 is HomeEvent.NavigateToEditExpense -> navigator.navigate(EditExpenseKey(event.expenseId))
             }

@@ -11,4 +11,5 @@ dependencies {
     implementation(project(":feature:expense:api"))
     implementation(project(":feature:statistics:api"))
     implementation(project(":feature:transactions:api"))
+    implementation(project(":feature:settings:api"))
 }

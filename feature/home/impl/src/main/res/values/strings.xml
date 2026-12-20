@@ -1,6 +1,7 @@
 <resources>
     <string name="home_month_summary">Resumen del mes</string>
     <string name="home_change_month">Cambiar mes</string>
+    <string name="home_settings">Ajustes</string>
     <string name="home_spent_this_month">Gastado este mes</string>
     <string name="home_budget_of">de %1$s presupuestados</string>
     <string name="home_no_budget">Sin presupuesto general este mes</string>

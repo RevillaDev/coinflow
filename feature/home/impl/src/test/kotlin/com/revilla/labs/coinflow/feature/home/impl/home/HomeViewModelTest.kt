@@ -186,6 +186,15 @@ class HomeViewModelTest {
         assertEquals(listOf(HomeEvent.NavigateToEditExpense(expenseId = 7)), events)
     }
 
+    @Test
+    fun `tapping settings navigates to settings`() = runTest {
+        val events = collectEvents()
+
+        viewModel.onAction(HomeAction.SettingsClicked)
+
+        assertEquals(listOf(HomeEvent.NavigateToSettings), events)
+    }
+
     private fun TestScope.collectEvents(): List<HomeEvent> {
         val events = mutableListOf<HomeEvent>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.events.toList(events) }
