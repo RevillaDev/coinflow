@@ -26,7 +26,7 @@ import java.time.LocalDate
 internal fun NextChargeChip(nextChargeDate: LocalDate, isPaused: Boolean, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val container = if (isPaused) colors.surfaceVariant else colors.secondaryContainer
-    val content = if (isPaused) colors.onSurfaceVariant else colors.onSecondaryContainer
+    val content = if (isPaused) CoinflowTheme.extendedColors.mutedContent else colors.onSecondaryContainer
     Row(
         modifier = modifier
             .clip(RecurringExpensesDimensions.ChipShape)

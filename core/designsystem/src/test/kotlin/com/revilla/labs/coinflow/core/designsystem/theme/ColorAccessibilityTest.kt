@@ -64,6 +64,8 @@ class ColorAccessibilityTest {
             ColorPair("warning on surface", extended.warning, scheme.surface),
             ColorPair("onWarningContainer on warningContainer", extended.onWarningContainer, extended.warningContainer),
             ColorPair("onErrorContainer on errorContainer", extended.onErrorContainer, extended.errorContainer),
+            ColorPair("mutedContent on surfaceVariant", extended.mutedContent, scheme.surfaceVariant),
+            ColorPair("mutedContent on surface", extended.mutedContent, scheme.surface),
         ) + categoryPairs
     }
 
