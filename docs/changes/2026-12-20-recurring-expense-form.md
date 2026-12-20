@@ -143,3 +143,35 @@ Red result: 19 of 20 failed, as expected.
 - Saving, pausing, resuming and deleting go back on success and show an error on failure, as in the budget form.
 
 Suggested commit: `feat(recurring): add the recurring expense form view model`
+
+Result: 20 of 20 pass.
+
+## Cycle 3 — Screen and navigation
+
+- New canvas artboards, light and dark:
+  - **Editar gasto fijo**: the same form as "Nuevo gasto fijo", with the note about the next charge, "Guardar cambios", and a row with "Pausar" (tonal) and "Eliminar" (outlined in the error color);
+  - **Día de cobro**: a dialog with a 7-column grid of days 1 to 31, the selected day in the primary color, the last-day note and "Cancelar".
+- A paused recurring expense shows "Reanudar" instead of "Pausar", and the note "Está pausado: no se registra ningún cobro hasta que lo reanudes."
+- The payment method row opens a menu with the three methods.
+- The delete confirmation is an `AlertDialog`, like the budget one.
+
+### Tests first (red)
+
+The screen stub draws nothing. `RecurringExpenseFormScreenTest`, 21 tests:
+
+- the new form's title;
+- amount, category, name and payment changes are reported;
+- the amount error;
+- the chosen category is selected;
+- the day row and the day picker (choose, cancel);
+- the first-charge note;
+- save is disabled until the form is complete, and reported when enabled;
+- a new form has no pause or delete: passes (guard);
+- an edit shows its title, the next-charge note and "Guardar cambios";
+- pause, and resume with the paused note;
+- delete, confirm and cancel;
+- back.
+
+20 of 21 fail.
+
+Suggested commit: `test(recurring): add failing tests for the recurring expense form screen`
