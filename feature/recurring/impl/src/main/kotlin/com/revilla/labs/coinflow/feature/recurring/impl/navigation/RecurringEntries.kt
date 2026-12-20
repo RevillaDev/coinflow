@@ -29,4 +29,10 @@ fun EntryProviderScope<NavKey>.recurringEntries(navigator: Navigator) {
         }
         RecurringExpensesScreen(uiState = uiState, onAction = viewModel::onAction)
     }
+    entry<AddRecurringExpenseKey> {
+        RecurringExpenseFormEntry(recurringExpenseId = null, navigator = navigator)
+    }
+    entry<EditRecurringExpenseKey> { key ->
+        RecurringExpenseFormEntry(recurringExpenseId = key.recurringExpenseId, navigator = navigator)
+    }
 }

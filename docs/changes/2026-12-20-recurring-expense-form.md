@@ -175,3 +175,26 @@ The screen stub draws nothing. `RecurringExpenseFormScreenTest`, 21 tests:
 20 of 21 fail.
 
 Suggested commit: `test(recurring): add failing tests for the recurring expense form screen`
+
+Red result: 20 of 21 failed, as expected.
+
+### Implementation (green)
+
+- `RecurringExpenseFormScreen` has a top bar, a scrolling body and a bottom area:
+  - the body holds the amount card, the category pills (they scroll to the screen edge), the name, day and payment rows, and the note;
+  - the bottom area holds save and, on an edit, pause or resume and delete.
+- Components in `form/component/`, one per file:
+  - `RecurringExpenseFormTopBar` and `RecurringAmountCard`;
+  - `RecurringCategorySection` and `RecurringCategoryPill`;
+  - `RecurringFormRow`, `RecurringFormRowValue`, and the name, day and payment rows built on them;
+  - `RecurringFormNote`;
+  - `SaveRecurringExpenseButton`, `PauseResumeButton` and `DeleteRecurringExpenseButton`;
+  - `DayOfMonthPickerDialog` with `DayOfMonthCell`, and `DeleteRecurringExpenseDialog`.
+  - `RecurringExpenseFormDimensions` holds the sizes of the artboards.
+- The payment menu keeps whether it is open in `rememberSaveable`, as UI-only state; the chosen method goes through `PaymentMethodSelected`.
+- The name placeholder uses `mutedContent`.
+- `CoinflowIcons` gains `Card`, `Trash` and `Play`.
+- `RecurringExpenseFormEntry` creates the view model with its assisted factory. It navigates back and shows errors as a `Toast`, like the budget form. `recurringEntries` registers `AddRecurringExpenseKey` and `EditRecurringExpenseKey`.
+- The `:app` placeholder (`RecurringExpenseFormPlaceholderModule`, `RecurringExpenseFormPlaceholder` and its string) is removed.
+
+Suggested commit: `feat(recurring): add the recurring expense form screen`
