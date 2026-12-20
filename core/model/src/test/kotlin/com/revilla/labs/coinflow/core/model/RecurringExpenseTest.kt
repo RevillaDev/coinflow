@@ -88,6 +88,26 @@ class RecurringExpenseTest {
         assertEquals(LocalDate.of(2027, 2, 28), recurring.nextChargeDate)
     }
 
+    @Test
+    fun `the first charge is this month when its day is still ahead`() {
+        assertEquals(YearMonth.of(2026, 12), RecurringExpense.firstChargeMonth(10, LocalDate.of(2026, 12, 7)))
+    }
+
+    @Test
+    fun `the first charge is this month when its day is today`() {
+        assertEquals(YearMonth.of(2026, 12), RecurringExpense.firstChargeMonth(7, LocalDate.of(2026, 12, 7)))
+    }
+
+    @Test
+    fun `the first charge is next month when its day already passed`() {
+        assertEquals(YearMonth.of(2027, 1), RecurringExpense.firstChargeMonth(3, LocalDate.of(2026, 12, 7)))
+    }
+
+    @Test
+    fun `the first charge uses the last day of a short month`() {
+        assertEquals(YearMonth.of(2027, 2), RecurringExpense.firstChargeMonth(31, LocalDate.of(2027, 2, 28)))
+    }
+
     private fun recurringExpenseOf(
         name: String = "Streaming",
         amount: Money = Money(4_490),
