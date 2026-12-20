@@ -64,6 +64,7 @@ fun HomeScreen(
                 HomeHeader(
                     month = uiState.selectedMonth,
                     onMonthSelectorClick = { onAction(HomeAction.MonthSelectorClicked) },
+                    onSettingsClick = { onAction(HomeAction.SettingsClicked) },
                 )
                 MonthSummaryCard(
                     spent = uiState.spent,

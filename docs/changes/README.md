@@ -39,4 +39,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-11 | [Roadmap 1.1](2026-12-11-roadmap-1-1.md) | Done |
 | 2026-12-11 | [Recurring expense data](2026-12-11-recurring-expense-data.md) | Done |
 | 2026-12-20 | [Recurring expense registration](2026-12-20-recurring-expense-registration.md) | Done |
-| 2026-12-20 | [Settings](2026-12-20-settings.md) | In progress |
+| 2026-12-20 | [Settings](2026-12-20-settings.md) | Done |

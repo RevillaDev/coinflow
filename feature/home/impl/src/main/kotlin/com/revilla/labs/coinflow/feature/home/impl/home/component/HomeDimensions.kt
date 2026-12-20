@@ -9,4 +9,5 @@ internal object HomeDimensions {
     val CardShape = RoundedCornerShape(18.dp)
     val CardPadding = 16.dp
     val IconButtonSize = 44.dp
+    val IconButtonShape = RoundedCornerShape(14.dp)
 }
