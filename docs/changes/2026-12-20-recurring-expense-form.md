@@ -198,3 +198,19 @@ Red result: 20 of 21 failed, as expected.
 - The `:app` placeholder (`RecurringExpenseFormPlaceholderModule`, `RecurringExpenseFormPlaceholder` and its string) is removed.
 
 Suggested commit: `feat(recurring): add the recurring expense form screen`
+
+Result: 21 of 21 pass.
+
+## Cycle 4 — Quick action
+
+The canvas Home menu already shows three actions: "Nuevo gasto" on the left, "Gasto fijo" on top and "Presupuesto" on the right. `LiquidMotion` already places three actions in those slots, in that order.
+
+- `QuickAction.NEW_RECURRING_EXPENSE` between `NEW_EXPENSE` and `NEW_BUDGET`, with `AddRecurringExpenseKey`, the `Recurring` icon and the label "Gasto fijo".
+
+### Tests first (red)
+
+The label string exists, but `QuickAction` does not have the new entry yet. `CoinflowAppTest`:
+- gains a stand-in for `AddRecurringExpenseKey`;
+- gains one test: the "Gasto fijo" quick action opens the new recurring expense without the bottom bar. It fails.
+
+Suggested commit: `test(app): add a failing test for the recurring expense quick action`
