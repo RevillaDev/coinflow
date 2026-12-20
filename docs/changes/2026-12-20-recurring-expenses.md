@@ -93,3 +93,39 @@ Red result: 6 of 6 failed, as expected.
 - `onAction` sends the matching event to the `Channel`.
 
 Suggested commit: `feat(recurring): show the recurring expenses overview and navigate from the list`
+
+Result: 6 of 6 pass.
+
+## Cycle 3 — Screen and navigation
+
+- The canvas gains the "Gastos fijos · vacío" artboards (light and dark). The card shows S/ 0.00 and "Aún no tienes gastos fijos". Below it, a card invites the user to add the first recurring expense, with a "Nuevo gasto fijo" button.
+- `AddRecurringExpenseKey` and `EditRecurringExpenseKey(recurringExpenseId)` in `:feature:recurring:api`, for the form in 6.5.
+- `RecurringExpensesScreen` follows the canvas "GastosFijos" artboard:
+  - the header with back, title and the plus button;
+  - the dark card with the monthly total and when the next charge is due ("en 3 días", "mañana" or "hoy"; "Ningún gasto fijo activo" when all are paused);
+  - "Próximos cobros" with today's date;
+  - the rows, with the category tile, "Mensual · día N", the amount and a chip with the next charge date or "Pausado";
+  - the note about how charges are registered.
+
+### Tests first (red)
+
+The screen stub draws nothing. `RecurringExpensesScreenTest`, 14 tests:
+
+- the title is a heading;
+- the card shows the total and "2 activos · el próximo vence en 3 días";
+- "mañana" for 1 day and singular "1 activo";
+- "hoy" for 0 days;
+- "Ningún gasto fijo activo" when all are paused;
+- "Próximos cobros" and "Hoy, 7 dic";
+- a row shows "Mensual · día 10", "S/ 44.90" and "10 dic"; the next one shows "1 ene";
+- a paused row shows "Pausado";
+- tapping a row reports `RecurringExpenseClicked(1)`;
+- tapping plus reports `AddClicked`;
+- tapping back reports `BackClicked`;
+- the note is shown;
+- the empty state;
+- the empty state button reports `AddClicked`.
+
+All 14 fail.
+
+Suggested commit: `test(recurring): add failing tests for the recurring expenses screen`
