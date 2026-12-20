@@ -59,3 +59,28 @@ Red result: 8 of 10 failed, as expected (2 in `RecurringExpenseTest`, 6 in the u
 - `RegisterDueRecurringExpensesUseCase` now starts from `nextChargeMonth` instead of repeating the same rule.
 
 Suggested commit: `feat(domain): build the recurring expenses overview with the next charge`
+
+Result: 11 of 11 in `RecurringExpenseTest` and 7 of 7 in the use case test pass, and so do the 10 `RegisterDueRecurringExpensesUseCaseTest` tests.
+
+## Cycle 2 — ViewModel
+
+- New `:feature:recurring:impl` module (`coinflow.android.feature`), included in `settings.gradle.kts`.
+- `RecurringExpensesUiState(today, monthlyTotal, activeCount, daysUntilNextCharge, recurringExpenses, isLoading)`.
+- `RecurringExpensesAction`: `BackClicked`, `AddClicked` and `RecurringExpenseClicked(recurringExpenseId)`.
+- `RecurringExpensesEvent`: `NavigateBack`, `NavigateToNewRecurringExpense` and `NavigateToEditRecurringExpense(recurringExpenseId)`.
+- `RecurringExpensesViewModel` turns the overview into the state with `asLiveData` and sends one event for each action.
+
+### Tests first (red)
+
+The stub always shows the default state, which is still loading, and ignores actions. `RecurringExpensesViewModelTest`, 6 tests:
+
+- empty list, loaded, with today's date;
+- the overview of the recurring expenses (S/ 134.80, 2 active, 5 days, order Streaming, Internet, Pasaje);
+- the list follows changes;
+- back → `NavigateBack`;
+- add → `NavigateToNewRecurringExpense`;
+- a recurring expense → `NavigateToEditRecurringExpense(7)`.
+
+All 6 fail.
+
+Suggested commit: `test(recurring): add failing tests for the recurring expenses view model`
