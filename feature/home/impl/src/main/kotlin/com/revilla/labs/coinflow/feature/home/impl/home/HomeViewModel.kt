@@ -40,6 +40,7 @@ class HomeViewModel @Inject constructor(
     fun onAction(action: HomeAction) {
         when (action) {
             HomeAction.MonthSelectorClicked -> isMonthPickerVisible.value = true
+            HomeAction.SettingsClicked -> Unit
             is HomeAction.MonthSelected -> selectMonth(action.month)
             HomeAction.MonthPickerDismissed -> isMonthPickerVisible.value = false
             HomeAction.SeeCategoryDetailClicked -> _events.trySend(HomeEvent.NavigateToStatistics)

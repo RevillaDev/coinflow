@@ -23,6 +23,7 @@ fun EntryProviderScope<NavKey>.homeEntries(navigator: Navigator) {
         ObserveEvents(viewModel.events) { event ->
             when (event) {
                 HomeEvent.NavigateToStatistics -> navigator.navigateToTopLevel(StatisticsKey)
+                HomeEvent.NavigateToSettings -> Unit
                 HomeEvent.NavigateToTransactions -> navigator.navigateToTopLevel(TransactionsKey)
                 is HomeEvent.NavigateToEditExpense -> navigator.navigate(EditExpenseKey(event.expenseId))
             }

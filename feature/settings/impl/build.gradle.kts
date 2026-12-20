@@ -8,4 +8,5 @@ android {
 
 dependencies {
     implementation(project(":feature:settings:api"))
+    implementation(project(":feature:recurring:api"))
 }

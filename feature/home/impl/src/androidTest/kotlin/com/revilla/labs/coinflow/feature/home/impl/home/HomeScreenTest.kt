@@ -142,6 +142,15 @@ class HomeScreenTest {
     }
 
     @Test
+    fun tappingSettingsReportsIt() {
+        show(month)
+
+        composeRule.onNodeWithContentDescription("Ajustes").performClick()
+
+        assertEquals(listOf(HomeAction.SettingsClicked), actions)
+    }
+
+    @Test
     fun tappingSeeAllReportsIt() {
         show(month)
 
