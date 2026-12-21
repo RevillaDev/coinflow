@@ -42,3 +42,4 @@ One file per task or feature, created before work starts and updated until it is
 | 2026-12-20 | [Settings](2026-12-20-settings.md) | Done |
 | 2026-12-20 | [Recurring expenses list](2026-12-20-recurring-expenses.md) | Done |
 | 2026-12-20 | [Recurring expense form](2026-12-20-recurring-expense-form.md) | Done |
+| 2026-12-20 | [Version 1.1](2026-12-20-version-1-1.md) | Done |

@@ -12,7 +12,7 @@ How to build and sign a version for Google Play.
 
 ## Building the bundle
 
-1. Check `versionCode` and `versionName` in `app/build.gradle.kts`. Every upload needs a higher `versionCode`: 1.0.0 is 1, and 1.0.1 would be 2.
+1. Check `versionCode` and `versionName` in `app/build.gradle.kts`. Every upload needs a higher `versionCode`: 1.0.0 was 1 and 1.1.0 is 2. A fix release after 1.1.0 would be 1.1.1 with 3.
 2. Android Studio › Build › Generate Signed App Bundle or APK › Android App Bundle. Choose the upload key, then the `release` variant. The wizard's key replaces the debug signing.
 3. The bundle and R8's `mapping.txt` land in `app/release/`, which git ignores.
 4. Check the signature without opening the key:
